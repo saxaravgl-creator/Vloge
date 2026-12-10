@@ -651,3 +651,81 @@ This section supersedes earlier live-state statements in §§15–16 where they 
 - RW-05 owner Obsidian installation/runtime QA: **AWAITING OWNER**.
 - Exhaustive atomic source-document enumeration and full UI-to-handler-to-persistence-to-feedback proof for all 121 action paths: **REMAINS OPEN**.
 - Stage 1–7: **NOT CERTIFIED COMPLETE**.
+
+
+---
+
+## 18. Append-only live branch inventory and consolidation readiness — 2026-12-10
+
+This section records a fresh read-only audit of the owner fork and the current Cycle 6 implementation candidate. It supersedes no historical source evidence; exact live refs below are the observed values at this audit.
+
+### 18.1 Branch ancestry and exact comparison
+
+Live GitHub compare results in `saxaravgl-creator/2esds`:
+
+| Comparison | Ahead | Behind | Merge base |
+|---|---:|---:|---|
+| `delivery/android-installable` → `feature/android-gallery-ux` | 354 | 0 | `ea672539fa6c3fe5b19bf9bac6d89c7493fc35ca` |
+| `feature/android-gallery-ux` → `mistral/stage-1-7-completion` | 6 | 0 | `179475398da4fa8141d4f8ce69e860f9bc78f1d5` |
+| `delivery/android-installable` → `mistral/stage-1-7-completion` | 360 | 0 | `ea672539fa6c3fe5b19bf9bac6d89c7493fc35ca` |
+
+Observed branch heads:
+- `delivery/android-installable`: `ea672539fa6c3fe5b19bf9bac6d89c7493fc35ca`
+- `feature/android-gallery-ux`: `179475398da4fa8141d4f8ce69e860f9bc78f1d5`
+- `mistral/stage-1-7-completion`: `1a9504880944d7718c9dac8a5f2ab587855c758d`
+
+**Conclusion:** the base branch is an ancestor of the feature branch, and the feature branch is an ancestor of Mistral. Mistral is not an unrelated tree requiring manual directory/file copying. It is the same product history plus six additional commits. No base-only commit was found in the live comparison.
+
+### 18.2 Six commits added after the feature baseline
+
+The six commits between `179475398...` and `1a950488...` are:
+
+1. `bac89bd836fdf81007b0bc582e71bd197b7ff7e9` — require explicit confirmation for permanent delete and version restore.
+2. `1c3818b6e74f33d740173806f8e9df8e4084cf17` — package-workflow retrigger commit.
+3. `01ac75ff1377bd739adeb064b29f81d7f3dd9ae1` — coalesce repeated identical failure feedback.
+4. `4b686f5c94222154287bed0315b1ceaeca768863` — honor hidden-category state in the quick bar.
+5. `b81a1ef994fa0ffa6ecb2d93c2fa0fb2029fa6ae` — Desktop card drag-and-drop onto category chips, including bulk selection.
+6. `1a9504880944d7718c9dac8a5f2ab587855c758d` — show category names and empty categories in the bulk-move selector (F-M21).
+
+The feature-to-Mistral compare reports 12 changed paths across the compiled bundle, action policy/registration, navigation renderer, persistence, feedback coalescer and regression tests. These six commits are already present in the Mistral branch; do not cherry-pick or copy them again.
+
+### 18.3 Product-tree and installable-package inventory
+
+The recursive tree for Mistral HEAD returned 353 entries and includes the complete product/build structure: `src/`, `tests/`, `schemas/`, `docs/`, `scripts/`, `.github/workflows/`, `package.json`, lockfile, build config, root `main.js`, `manifest.json`, `styles.css`, `versions.json`, and `dist/`.
+
+Live manifest readback on Mistral:
+- plugin ID: `2esds`
+- version: `0.1.3`
+- minimum Obsidian: `1.5.0`
+- `isDesktopOnly: false`
+
+The tree includes `dist/2ESDS-Android-install-0.1.3.zip`. Cycle 6 report records its SHA-256 as:
+`322688ea32d6d1c06947f3e0a66a40379576e541769a2a4535179570b8c0423b`.
+
+The ZIP's six-entry layout and internal hashes are documented in [Cycle 6 report](../INTEGRATION_AUDIT/CYCLE_6_REPORT_2026-12-10_FM25_FIXED.md) and [Cycle 6 checksum manifest](../PACKAGE/SHA256SUMS-CYCLE6.txt). This branch inventory confirms the artifact path exists; this audit did not independently download/rebuild the ZIP or rerun the local test suite. Treat the hash and package validation as Cycle 6 execution-agent evidence, not a new independent test result.
+
+### 18.4 Pull requests and overlap
+
+- Fork PR [saxaravgl-creator/2esds#2](https://github.com/saxaravgl-creator/2esds/pull/2): OPEN / DRAFT / NOT MERGED; base `delivery/android-installable`; head `mistral/stage-1-7-completion` at `1a950488...`; 161 changed files; 22,139 additions / 900 deletions; GitHub currently reports mergeable.
+- Upstream PR [MyFajr/2esds#28](https://github.com/MyFajr/2esds/pull/28): OPEN / NOT MERGED; same base SHA `ea672539...`; head `feature/android-gallery-ux` at `179475398...`; 157 changed files; 21,467 additions / 896 deletions.
+
+PR #2 is a separate fork PR whose head extends the exact feature head used by upstream PR #28 by six commits. The two PRs are not the same GitHub object or repository. Do not treat GitHub's `mergeable: true` as approval, and do not merge both into the same delivery line without an explicit coordination decision.
+
+### 18.5 Exact-SHA Actions finding
+
+Live workflow-run queries for Mistral HEAD `1a950488...` returned no runs for `pull_request`, `push`, or `workflow_dispatch`.
+
+The current Mistral `.github/workflows/ci.yml` defines `pull_request.branches` as `foundation/phase-1-project-foundation` and `feature/**`; it does not include `delivery/**`. Therefore the CI workflow's PR filter does not match PR #2's base branch `delivery/android-installable`. The Package workflow does include `delivery/**` for pull requests and runs `npm run check:full`, but no Package run for this exact SHA was found in the live query.
+
+The reported local `npm run check:full` result remains 98 test files / 1093 tests, EXIT 0, as documented in Cycle 6. It is not a GitHub Actions result. Exact-SHA CI remains NOT VERIFIED / deferred under the owner preference recorded in §17.2. The CI filter gap is recorded as a possible focused workflow correction; it was not changed in this audit.
+
+### 18.6 Consolidation decision and safe next sequence
+
+- **Candidate source of truth:** `mistral/stage-1-7-completion` at `1a950488...`. It already contains the intended product history and six follow-up commits, with the installable 0.1.3 package path present.
+- **No manual file merge or cherry-pick is required** between `feature/android-gallery-ux` and Mistral. Mistral is a direct descendant.
+- **Do not merge yet.** Keep PR #2 OPEN / DRAFT for independent diff review, exact package/evidence reconciliation and owner approval. Do not push implementation to the default branch, change repository settings, delete/rewrite branches, release or tag.
+- If approved after review, PR #2 is the existing integration path into `delivery/android-installable`; then re-run the required package/quality checks on the resulting exact delivery HEAD and verify the final ZIP/checksum. The default branch remains a separate decision and is not changed by this plan.
+- Keep Vloge as the evidence/documentation repository; do not merge its files into the product source tree.
+- Owner installation/runtime QA (RW-05), exhaustive source-document atomic enumeration and the full UI-to-handler-to-persistence-to-feedback evidence for all 121 applicable action paths remain open. Stage 1–7 remains **NOT CERTIFIED COMPLETE**.
+
+**Audit outcome:** one coherent installable product candidate exists on Mistral; official primary-branch consolidation and merge have **NOT** been executed.
