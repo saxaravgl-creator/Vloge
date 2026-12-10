@@ -104,5 +104,29 @@ production build PASS; `validate` PASS — Package OK: 2esds@0.1.3 (minApp 1.5.0
 1. F-M4 retry metadata boundary (PARTIAL, documented).
 2. F-M5 full 236-document atomic enumeration (PARTIAL).
 3. F-M6 host/device QA (NOT RUN, owner-waived, non-blocking).
-4. CI run on the exact new SHA via GitHub Actions and the installable artifact: to be recorded after push
-   (local package validation PASS recorded above; no CI SUCCESS claim is made until a live run exists).
+4. Exact-SHA CI/Package evidence: CLOSED for final official delivery HEAD `11b0c3b683bafc0e26bb9038f0539a0cc0334743`; CI PASS (98 files / 1103 tests) and Package PASS. See §7. This does not close F-M5/F-M6 or certify every action path.
+
+## 7. Follow-up repairs and final delivery verification (2026-12-10)
+
+The post-audit UI repair work was merged into the official delivery branch through:
+- [PR #36](https://github.com/MyFajr/2esds/pull/36), merge commit `c76328557b99e63e247c7fa6a31dc568ff68ec73`.
+- [PR #37](https://github.com/MyFajr/2esds/pull/37), final merge commit `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
+
+Repairs implemented and regression-covered:
+1. Semantic navigation landmark plus `aria-current="page"`; no incomplete ARIA tablist semantics.
+2. Width-adaptive bottom bar / medium side rail / expanded side navigation, with nested-route active state retained.
+3. Menu import entry points for Palette, Background and mixed bundle; Home import now uses the mixed bundle action.
+4. Persistent-write gating for all three import actions when durable storage is unavailable.
+5. Settings controls for per-library density, object sort, category sort and search scope; persisted sort/search settings are applied by the renderer.
+6. Backup creation and two-step preview + explicit Replace confirmation for restore.
+7. Trash action feedback count aligned to the global mixed-type Trash screen.
+
+Verification on final official delivery HEAD `11b0c3b...`:
+- [CI run 48545220330](https://github.com/MyFajr/2esds/actions/runs/48545220330): PASS — 98 test files / 1103 tests.
+- [Package run 48545220405](https://github.com/MyFajr/2esds/actions/runs/48545220405): PASS — source build, manifest/version, exact inventory, reproducibility, SHA-256, ZIP integrity and artifact upload.
+- Final installable ZIP: [official raw download](https://raw.githubusercontent.com/MyFajr/2esds/delivery/android-installable/dist/2ESDS-Android-install-0.1.3.zip).
+- ZIP SHA-256: `e69b78c4b7c73f67f0e6fe691ecee8dbff473183c8ff3880f9d3490d345cc315`.
+- Independent readback: `unzip -t` passed; all five embedded SHA-256 entries returned OK; manifest remains 0.1.3, min Obsidian 1.5.0, `isDesktopOnly: false`.
+
+These repairs close the specific UI/navigation/persistence-gate findings described above. They do not close F-M5 (full atomic enumeration of all 236 documents), F-M6 (physical host/device QA), or the complete end-to-end evidence obligation for every applicable canonical action. The overall Stage 1–7 verdict therefore remains **NOT CERTIFIED COMPLETE**.
+
