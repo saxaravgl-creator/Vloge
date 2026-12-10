@@ -35,3 +35,10 @@ Deep-audit G01–G23 (первоисточник: STAGE_1_7_DEEP_AUDIT_AND_RESID
 | F-M15 | Closure | Атомарная матрица требований (§3.5) | **CLOSED** | [Матрица 285 строк](STAGE_1_7_REQUIREMENT_ATOMIC_MATRIX_285_2026-12-10.md): 10 приоритетных документов ТЗ; VERIFIED 272 / PARTIAL 2 / NOT_IMPLEMENTED 2 / OUT_OF_SCOPE 8 / ARCHIVAL 1; каждая нераспознанная строка (24+5) верифицирована индивидуально целевыми grep-ами; сводные счётчики вычислены из строк |
 | F-M16 | Closure | Индивидуальная верификация 121 действия (§3.4) | **CLOSED** | [121 individual verification](STAGE_1_7_ACTION_121_INDIVIDUAL_VERIFICATION_2026-12-10.md): TESTED 120 / DEPRECATED_ALIAS 1 / NO_HANDLER_FOUND 0; алиас доказан register-actions.ts:1606-1607 |
 | F-M17 | Info | Воспроизведение пакета на `1c3818b` (§3.6) | **RECORDED** | ZIP SHA-256 `ead78bec07f05fa3350aa6d4e1307ea1a03081d563a03f5b4fde5a5dc43582a7` — согласован 3 независимыми методами (sha256sum / openssl / hashlib); unzip -t 0 ошибок; diff -r идентично; fresh main.js `ba0b9d3c…`; committed dist устарел намеренно (RW-08); не является Actions-артефактом/релизом |
+
+## Amendment 3 (2026-12-10, UTC 04:56 — цикл 2: код-фиксы RW-01/RW-04)
+
+| ID | Severity | Finding | Status | Fix / closure evidence |
+|---|---|---|---|---|
+| F-M18 | Residual closed (P2) | Повторяющиеся идентичные сбои не объединялись в одну сводку (RQ-SPEC57-127 / RW-01) | **CLOSED (FIXED)** | `FeedbackCoalescer` в коммите `01ac75ff` (+6 unit-тестов); подключён в `main-view-renderer.ts:1263`; гейт EXIT=0 (98 файлов / 1088 тестов) |
+| F-M19 | Defect found & fixed | `isHiddenFromQuickBar` персистился, но не читался ни одним UI-путём — быстрая полоса игнорировала флаг (RQ-SPEC57-046 / RW-04) | **CLOSED (FIXED)** | Сеттер `setCategoryHiddenFromQuickBar` (`library-repository.ts:1560`) + фильтр чипов (`main-view-renderer.ts:817-829`) + регрессионный тест в коммите `4b686f5c`; гейт EXIT=0 |

@@ -12,3 +12,10 @@ Append-only. Обновляй только дописыванием снизу.
 - Пакет: ZIP SHA-256 `ead78bec07f05fa3350aa6d4e1307ea1a03081d563a03f5b4fde5a5dc43582a7`, 3 метода согласованы; локальное воспроизведение, не релиз
 - Блокировки: RW-05 (QA устройства, DEFERRED_BY_OWNER), RW-06 (PR #28 permission), RW-07 (fork Actions)
 - Запреты действуют: без merge, без Stage 8, без release/tag, без push в дефолтные ветки продукта, без force-push/удаления веток, без трогания committed dist
+
+## Секция 2 — цикл 2 (2026-12-10, UTC 04:56)
+
+- HEAD ветки `mistral/stage-1-7-completion`: `4b686f5c` (RW-01 `01ac75ff` + RW-04 `4b686f5c`, оба запушены)
+- Гейт: `check:full` EXIT=0 — 98 test files / 1088 tests
+- RW-01 CLOSED (коалесцер повторных сбоев), RW-04 CLOSED (isHiddenFromQuickBar: сеттер + фильтр + тест), RW-03 ACCEPTED (дизайн-референс)
+- Отчёт цикла: INTEGRATION_AUDIT/CYCLE_2_REPORT_2026-12-10_RW01_RW04.md

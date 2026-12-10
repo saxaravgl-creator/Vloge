@@ -14,3 +14,11 @@ Append-only реестр честных остатков. Статусы: NOT_IM
 | RW-08 | package.yml | Закоммиченный `dist/2esds/main.js` @ `1c3818b` устарел (`d0191143…` vs fresh `ba0b9d3c…`) | ACCEPTED (owner-authorized) | dist обновляется только на owner-authorized-ветке по package.yml; трогать committed dist запрещено |
 | RW-09 | F-M4 | Per-action retry-семантика не продвигается | ACCEPTED (documented) | §8.4 запрещает массовое продвижение retry; контракты живут в 13 feedback-профилях |
 | RW-10 | §3.6 | Локальное воспроизведение пакета — не Actions-артефакт | ACCEPTED (honest boundary) | ZIP SHA-256 `ead78bec…3582a7` подтверждён 3 методами; публикация релиза запрещена ТЗ |
+
+## Amendment 1 (2026-12-10, UTC 04:56 — цикл 2)
+
+| ID | Изменение | Статус | Доказательство |
+|---|---|---|---|
+| RW-01 | Реализован FeedbackCoalescer + подключение в рендерере + 6 тестов | **CLOSED** | Коммит `01ac75ff` (ветка `mistral/stage-1-7-completion`); `src/features/shared-ui/feedback-coalescer.ts`, `main-view-renderer.ts:140,1263`, `tests/unit/shared-ui/feedback-coalescer.test.ts`; `check:full` EXIT=0 (98 файлов / 1088 тестов) |
+| RW-04 | Закрыт реальный пробел: isHiddenFromQuickBar не читался UI; добавлены сеттер, фильтр быстрой полосы и регрессионный тест | **CLOSED** | Коммит `4b686f5c`; `library-repository.ts:1560`, `main-view-renderer.ts:817-829`, тест в `tests/unit/gallery/albums-and-selection.test.ts` (RQ-SPEC57-046) |
+| RW-03 | Уточнение: дизайн-референс (нефальсифицируемое утверждение), реализация навигации покрыта существующими тестами | ACCEPTED (reference) | Код-правка невозможна по построению; см. [CYCLE_2_REPORT](CYCLE_2_REPORT_2026-12-10_RW01_RW04.md) |
