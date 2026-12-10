@@ -371,3 +371,29 @@ This addendum supersedes only stale live GitHub metadata in earlier sections. It
 - No merge, release or tag was performed by this revalidation.
 
 **Revalidation note:** this is a dated correction to the earlier live-state tables. Always fetch branch/PR/CI state again before acting because these values can move after this addendum.
+
+
+## 13. Append-only coordination correction — 2026-12-10
+
+A final review of the Mistral instructions found and corrected an important branch-target mismatch. Earlier guide text said to branch from the repository default and open the implementation PR against the default branch. That would have omitted the active product continuation work and conflicted with the current product integration topology.
+
+### Correct branch/base protocol (supersedes the old wording in earlier coordination guide snapshots)
+
+- Re-fetch PR #28 before branching.
+- At this snapshot, fork and upstream `feature/android-gallery-ux` both point to `179475398da4fa8141d4f8ce69e860f9bc78f1d5`.
+- At this snapshot, fork and upstream `delivery/android-installable` both point to `ea672539fa6c3fe5b19bf9bac6d89c7493fc35ca`.
+- If unchanged, create Mistral's implementation branch from `feature/android-gallery-ux`, not from `foundation/phase-1-project-foundation`.
+- Target the implementation PR to `delivery/android-installable`, or to the live integration base that PR #28 targets after re-fetch.
+- If either ref has moved, use the live PR #28 base/head and record the exact chosen SHAs before editing. Never assume a snapshot ref remains current.
+
+The fork's `docs/AI/MISTRAL_STAGE_1_7_START_HERE.md` and `AGENTS.md` have now been updated and read back with this correction.
+
+### Latest owner-fork coordination PR readback after the correction
+
+- [saxaravgl-creator/2esds PR #1](https://github.com/saxaravgl-creator/2esds/pull/1) remains OPEN / DRAFT / NOT MERGED.
+- Head branch `coordination/mistral-stage-1-7-handoff`, head SHA `64618b3c6643e1c5dbd9b04536e4331200714e45`.
+- Base `foundation/phase-1-project-foundation`.
+- 10 commits, 4 changed files, 195 additions / 2 deletions at this readback.
+- This PR contains only instructions, rules, coordination status and a pointer to the Vloge master; no product implementation.
+
+No product code, product PR #28, merge, release or tag was changed by this correction.
