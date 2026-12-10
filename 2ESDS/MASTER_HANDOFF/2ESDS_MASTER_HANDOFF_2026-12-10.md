@@ -330,3 +330,44 @@ The 2026-12-10 HANDOFF text reports the full task publication blob as `da514bd79
 ---
 
 **Resume from section 8 only after re-fetching live GitHub state. Preserve all earlier history. Add dated addenda for future updates; never silently replace the source archive.**
+
+
+---
+
+## 12. Append-only live revalidation addendum — 2026-12-10 (after initial master publication)
+
+This addendum supersedes only stale live GitHub metadata in earlier sections. It does not erase the original snapshot or historical source records.
+
+### 12.1 Product repository re-fetch
+
+- Upstream `MyFajr/2esds` product branch `feature/android-gallery-ux` read back at `179475398da4fa8141d4f8ce69e860f9bc78f1d5`.
+- Owner fork `saxaravgl-creator/2esds` branch `feature/android-gallery-ux` read back at the same SHA.
+- Upstream and fork default branch `foundation/phase-1-project-foundation` both read back at `4b053bc893bbbd0cfa7a0cdfab160a482b8be886`.
+- Product PR [#28](https://github.com/MyFajr/2esds/pull/28) re-fetched: OPEN, not merged, non-draft; base `delivery/android-installable`; head `feature/android-gallery-ux`; head SHA `179475398da4fa8141d4f8ce69e860f9bc78f1d5`; base SHA `ea672539fa6c3fe5b19bf9bac6d89c7493fc35ca`.
+- CI [run 48389466766](https://github.com/MyFajr/2esds/actions/runs/48389466766) and Package [run 48389471709](https://github.com/MyFajr/2esds/actions/runs/48389471709) both re-fetched as completed / success on the same product SHA. The initial master records the detailed 96/96 files and 1076/1076 tests result from the corresponding CI evidence; this addendum re-confirms the workflow conclusion but does not independently re-parse raw job logs.
+- Additional Package run [48389468255](https://github.com/MyFajr/2esds/actions/runs/48389468255) also completed / success on that SHA.
+
+### 12.2 Owner fork coordination PR re-fetch
+
+- [saxaravgl-creator/2esds PR #1](https://github.com/saxaravgl-creator/2esds/pull/1) remains OPEN / DRAFT / NOT MERGED.
+- Base: `foundation/phase-1-project-foundation`; head: `coordination/mistral-stage-1-7-handoff`.
+- Latest readback after the companion master pointer and coordination-status append: head SHA `54e6f5dde2dd53081eb90155d78ed0e81a28bbec`; 8 commits; 4 changed files; 194 additions / 2 deletions.
+- The branch contains the Mistral guide, AGENTS rules, coordination status and a pointer to this Vloge master. The pointer explicitly avoids maintaining a second competing master document.
+
+### 12.3 Vloge master/inventory PR re-fetch
+
+- [Vloge PR #1](https://github.com/saxaravgl-creator/Vloge/pull/1) remains OPEN / DRAFT / NOT MERGED.
+- Base: `main`; head: `coordination/2esds-master-handoff-2026-12-10`.
+- Latest readback: head SHA `65ad90745c49c6efa4addb1cd3f23b798e8c5e21`; 4 commits; 2 changed files; 586 additions / 0 deletions.
+- The two files are the MASTER HANDOFF and the 236-file source-document inventory. No product code is in this PR.
+
+### 12.4 Reconfirmed execution boundary
+
+- Mistral implementation branch/PR/completion was not found or verified in this revalidation. The guide and coordination documents are prepared; implementation remains NOT VERIFIED.
+- Full atomic Stage 1–7 requirement matrix remains NOT COMPLETE in the latest source reports.
+- Full F07 per-action behavior/placement/persistence/feedback trace remains PARTIAL; 121/121 registry/profile/outcome or scoped handler test evidence is not full end-to-end UI proof.
+- F06 global schema coverage remains PARTIAL.
+- Physical Android/Desktop host runtime remains NOT VERIFIED / OWNER-WAIVED / NON-BLOCKING under the current task; do not infer host acceptance from CI/Package.
+- No merge, release or tag was performed by this revalidation.
+
+**Revalidation note:** this is a dated correction to the earlier live-state tables. Always fetch branch/PR/CI state again before acting because these values can move after this addendum.
