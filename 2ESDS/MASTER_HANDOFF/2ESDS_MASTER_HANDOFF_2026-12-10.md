@@ -580,3 +580,30 @@ RW-05 remains **AWAITING OWNER INSTALLATION / REAL HOST QA NOT RUN**. The assist
 - PR #2 and PR #28 remain open; no merge, release, tag, default-branch product change or Stage 8 action was performed.
 
 **Overall status remains: Stage 1–7 NOT CERTIFIED COMPLETE.** Cycle 6 package/F-M25 closure is reported by the execution agent; owner-only runtime and repository-settings actions remain open, and full interaction-audit evidence remains incomplete.
+
+
+---
+
+## 16. Live follow-up after owner authorization — 2026-12-10
+
+### 16.1 Fork PR #2 description refreshed
+
+- Updated [saxaravgl-creator/2esds#2](https://github.com/saxaravgl-creator/2esds/pull/2) in place; preserved the previous description below a new Cycle 6 checkpoint.
+- The new checkpoint identifies head `1a9504880944d7718c9dac8a5f2ab587855c758d`, locally reported `check:full` EXIT 0 (98 files / 1093 tests), and Cycle 6 ZIP SHA-256 `322688ea32d6d1c06947f3e0a66a40379576e541769a2a4535179570b8c0423b`.
+- Explicitly labels the gate as local evidence, not GitHub Actions. Live queries for both `push` and `pull_request` events on this SHA returned no runs.
+- PR #2 remains OPEN / DRAFT / NOT MERGED. No merge or branch change was made.
+
+### 16.2 RW-06 prepared text corrected
+
+- Updated the heading of `2ESDS/INTEGRATION_AUDIT/RW06_PROPOSED_PR28_DESCRIPTION_2026-12-10.md` to identify the Cycle 6 update and corrected its audit-report link to the full Stage 1–7 audit report.
+- Vloge main commit: `bd2d44213454aed55ceabd4ea2d5cd7aafd74218`.
+- Upstream PR [MyFajr/2esds#28](https://github.com/MyFajr/2esds/pull/28) was re-read and remains OPEN / NOT MERGED; its body still begins with Cycle 04. The connected fork-owner identity has no upstream triage/write permission, so the upstream body was not changed.
+
+### 16.3 Remaining actions and boundaries
+
+- RW-05: owner installation and any desired real Obsidian Android/Desktop runtime check; no assistant access to the owner's device/vault.
+- RW-06: upstream PR #28 description must be updated by MyFajr or an upstream maintainer, using the prepared append block.
+- RW-07: enable/register GitHub Actions in the fork and trigger a run on the exact implementation SHA. The connected GitHub tools expose run inspection but no supported repository Actions-settings mutation; no settings were changed.
+- Engineering/audit: complete the full atomic source-document enumeration and full UI-to-handler-to-persistence-to-feedback evidence for all 121 actions. Existing 285-row matrix and 121-action reports do not certify these exhaustive paths.
+
+**Current status:** PR #2 description refreshed; RW-06 draft corrected; PR #2 and PR #28 remain open; no CI run exists for the implementation SHA; RW-05/06/07 and exhaustive audit work remain open. **Stage 1–7 NOT CERTIFIED COMPLETE.**
