@@ -1,4 +1,4 @@
-# 2ESDS — установка плагина из финального пакета (цикл 5, 2026-12-10)
+# 2ESDS — установка плагина из финального пакета (цикл 6, 2026-12-10)
 
 Пакет собран строго из HEAD ветки `mistral/stage-1-7-completion` @ `1a9504880944d7718c9dac8a5f2ab587855c758d`
 (цикл 6: исправлен F-M25 — вложенные контрольные суммы соответствуют сборке, раскладка каноническая `2esds/`).
@@ -8,6 +8,9 @@
 > typecheck, eslint, production-сборка, validate-package — EXIT=0.
 
 ## 1. Что скачать
+
+**Актуальная версия: Cycle 6.** Файлы и контрольная сумма Cycle 5 устарели и не должны использоваться.
+
 
 - [2ESDS-Android-install-0.1.3.zip](2ESDS-Android-install-0.1.3.zip) — установочный пакет (цикл 6, F-M25 FIXED)
 - [SHA256SUMS-CYCLE6.txt](SHA256SUMS-CYCLE6.txt) — контрольные суммы этого пакета
@@ -20,7 +23,7 @@
 
 ## 3. Проверка целостности перед установкой
 
-1. Скачайте ZIP и SHA256SUMS-CYCLE5.txt в одну папку.
+1. Скачайте ZIP и SHA256SUMS-CYCLE6.txt в одну папку.
 2. Сверьте сумму архива:
    - Linux/macOS: `sha256sum 2ESDS-Android-install-0.1.3.zip`
    - Windows (PowerShell): `Get-FileHash 2ESDS-Android-install-0.1.3.zip -Algorithm SHA256`
