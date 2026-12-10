@@ -1,24 +1,39 @@
-# SHA-256 — official 2ESDS Android install 0.1.3
+# SHA-256 — official 2ESDS Android install 0.1.3 (final delivery)
 
 **Official source:** `MyFajr/2esds`
 **Branch:** `delivery/android-installable`
-**Source merge commit:** `39c6330ee8546a7c65d262f2f8c25d1975150d69`
-**Package run:** [48527572356](https://github.com/MyFajr/2esds/actions/runs/48527572356)
+**Final delivery HEAD:** `11b0c3b683bafc0e26bb9038f0539a0cc0334743`
+**Final Package run:** [48545220405](https://github.com/MyFajr/2esds/actions/runs/48545220405)
+**Final CI run:** [48545220330](https://github.com/MyFajr/2esds/actions/runs/48545220330)
 
 ## Installable ZIP
 
 ```
-89a1fcfe9d04fbabbb635b0f7ea93ecead24e132c4513ecbf1e2147500fb53fa  2ESDS-Android-install-0.1.3.zip
+e69b78c4b7c73f67f0e6fe691ecee8dbff473183c8ff3880f9d3490d345cc315  2ESDS-Android-install-0.1.3.zip
 ```
 
-This is the SHA-256 of the actual plugin ZIP inside the successful official upstream Package artifact. The GitHub Actions artifact-container digest is a different value and is not substituted for this ZIP hash.
+This is the SHA-256 of the actual plugin ZIP inside the successful final official upstream Package artifact. The GitHub Actions artifact-container digest is a different value and is not substituted for this ZIP hash.
 
 ## Files inside the package
 
-The ZIP also contains its own `SHA256SUMS.txt` at the extraction root. It lists the checksums for `2esds/main.js`, `2esds/manifest.json`, `2esds/styles.css`, `2esds/versions.json` and `INSTALL-ANDROID.txt`. Run the check from the extracted `2ESDS-Android-install/` root:
+The ZIP also contains its own `SHA256SUMS.txt` at the extraction root. It lists these exact checksums:
+
+```
+8d6f3d9fa0a02fae3318a02cfdc61e8fb5846bdd1ce9418988596ba3d1ff5f89  2esds/main.js
+a2f404f662d61f802bc394ffda1e183f0d32a45562e84a6c38e0feb4d1a4c189  2esds/manifest.json
+524d99f2eb41ef6a728b833fae5f3dbc5e7b15059987779dc9b15f811761501a  2esds/styles.css
+6574632dbe3c70dcd2a43d28ff0ecfde731806f931e5acf5882029481aad4108  2esds/versions.json
+1ce9f29fcaf5b671822eb449638e0630acbd5065f66df76e310eb336b48e1ea0  INSTALL-ANDROID.txt
+```
+
+Run the check from the extracted `2ESDS-Android-install/` root:
 
 ```sh
 sha256sum -c SHA256SUMS.txt
 ```
 
-The official Package workflow independently verified every entry, checksum, reproducible build and six-file ZIP structure on the exact source SHA.
+The final official Package workflow independently verified every entry, checksum, reproducible build and six-file ZIP structure on the final delivery commit. The installer ZIP was also downloaded from that exact Package artifact and independently checked in the working environment: `unzip -t` passed and all five checksum entries returned `OK`.
+
+## Historical hash
+
+The earlier 2026-12-10 package at HEAD `39c6330ee8546a7c65d262f2f8c25d1975150d69` had installer SHA-256 `89a1fcfe9d04fbabbb635b0f7ea93ecead24e132c4513ecbf1e2147500fb53fa`. It is superseded by the final delivery commit and hash above.
