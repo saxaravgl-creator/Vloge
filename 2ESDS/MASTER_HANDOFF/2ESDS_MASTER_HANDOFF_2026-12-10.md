@@ -80,8 +80,9 @@ Both gates passed on the same HEAD `179475398da4fa8141d4f8ce69e860f9bc78f1d5`:
 ### Vloge documentation PR #1
 
 - [Vloge PR #1](https://github.com/saxaravgl-creator/Vloge/pull/1): `docs(2esds): add consolidated master handoff and source inventory`.
-- State: **OPEN / DRAFT / NOT MERGED**, mergeable at latest readback.
-- Head branch: `coordination/2esds-master-handoff-2026-12-10`; head SHA `bd2848bf95485005eb8279c988e5ded7637a3c43`.
+- State: **OPEN / DRAFT / NOT MERGED**.
+- Head branch: `coordination/2esds-master-handoff-2026-12-10`; latest head SHA `7bdc50f33cc60c199bcad8aa8495693b3990a38a`.
+- Compare against `main`: 3 commits ahead / 0 behind; exactly two new files. GitHub's mergeable flag was inconsistent across consecutive reads (true, then false); inspect the live PR before any merge. No merge was attempted.
 - 2 files changed: this MASTER HANDOFF and the complete 236-file source inventory.
 - No product code changed. Keep it open for review; do not merge automatically.
 
