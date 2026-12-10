@@ -1,4 +1,4 @@
-# RW-06 — точное подготовленное изменение описания PR #28 (цикл 5, 2026-12-10)
+# RW-06 — точное подготовленное изменение описания PR #28 (актуализация Cycle 6, 2026-12-10)
 
 ## 1. Целевой объект
 
@@ -44,7 +44,7 @@ Independent Stage 1–7 completion pass on the fork branch
 - Final installable package reproduced from HEAD: ZIP SHA-256
   `322688ea32d6d1c06947f3e0a66a40379576e541769a2a4535179570b8c0423b`
   ([package + checksums + owner install instruction](https://github.com/saxaravgl-creator/Vloge/tree/main/2ESDS/PACKAGE)).
-- Full audit trail (Vloge): [cycle 6 report](https://github.com/saxaravgl-creator/Vloge/blob/main/2ESDS/INTEGRATION_AUDIT/CYCLE_5_REPORT_2026-12-10_FINAL_HANDOFF.md),
+- Full audit trail (Vloge): [full Stage 1–7 audit report](https://github.com/saxaravgl-creator/Vloge/blob/main/2ESDS/EXECUTION_REPORTS/STAGE_1_7_FULL_UI_INTERACTION_AUDIT_REPORT_2026-12-10.md),
   [residual register](https://github.com/saxaravgl-creator/Vloge/blob/main/2ESDS/INTEGRATION_AUDIT/RESIDUAL_WORK_REGISTER.md),
   [findings register](https://github.com/saxaravgl-creator/Vloge/blob/main/2ESDS/INTEGRATION_AUDIT/STAGE_1_7_FINDINGS_REGISTER_2026-12-10.md).
 - Still owner-blocked: physical Android/Desktop QA (RW-05), this PR description edit (RW-06),
