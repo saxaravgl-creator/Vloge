@@ -41,3 +41,13 @@ Append-only. Обновляй только дописыванием снизу.
 - PR #2: head = `1a95048`, ahead 360 / behind 0 — синхронизирован; PR #28: OPEN, head `179475398da4…`
 - Stage 1–7 НЕ завершены: RW-05/06/07 на стороне владельца
 - Отчёт цикла: INTEGRATION_AUDIT/CYCLE_4_REPORT_2026-12-10_FM21_REAUDIT.md
+
+## Секция 5 — цикл 5: финальная подготовка к установке (2026-12-10)
+
+- HEAD `1a9504880944d7718c9dac8a5f2ab587855c758d`; дерево чистое; local == origin == head PR #2 (ahead 360/behind 0)
+- Гейт: `check:full` EXIT=0 — 98 файлов / 1093 теста; матрица VERIFIED 275 / PARTIAL 1 / NOT_IMPLEMENTED 0
+- Финальный пакет из HEAD: ZIP `fa8dee2b…f4559` (3 метода), 6 файлов, unzip -t 0, diff -r идентично; F-M24: хэш `91ef0eac…` цикла 4 признан недействительным (ошибка `zip -` vs `zip -@`), исправлено
+- Пакет опубликован в Vloge/2ESDS/PACKAGE/ (ZIP + SHA256SUMS-CYCLE5 + INSTALL-OWNER с порядком отката; физическое тестирование НЕ выполнялось)
+- RW-06: append-изменение описания PR #28 подготовлено (нужна роль triage+ на MyFajr/2esds); RW-07: точная причина — Actions на форке отключены по умолчанию (файлы workflows есть на дефолтной ветке, total_count 0)
+- Stage 1–7 НЕ завершены; RW-05/06/07 — действия владельца
+- Отчёт цикла: INTEGRATION_AUDIT/CYCLE_5_REPORT_2026-12-10_FINAL_HANDOFF.md

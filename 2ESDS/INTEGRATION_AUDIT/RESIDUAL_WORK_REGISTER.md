@@ -38,3 +38,13 @@ Append-only реестр честных остатков. Статусы: NOT_IM
 | RW-07 | Повторная live-верификация: `actions/workflows` на форке — пустой список; `actions/runs` → 0; dispatch-вызов блокируется политикой среды исполнения | BLOCKED (fork Actions) — подтверждено | Файлы workflows на ветке есть (ci/package/release); включение Actions — настройка владельца; см. [CYCLE_4_REPORT, §3](CYCLE_4_REPORT_2026-12-10_FM21_REAUDIT.md) |
 | RW-05 | Остатся отложенным до установки плагина владельцем; автоматическая часть — 1093 теста + build + validate EXIT=0 на `1a95048` | DEFERRED_BY_OWNER | [CYCLE_4_REPORT, §1, §5](CYCLE_4_REPORT_2026-12-10_FM21_REAUDIT.md) |
 | Кодовые остатки | READY-пунктов в реестре не осталось: RW-01/02/04 CLOSED, RW-03/08/09/10 ACCEPTED (documented границы) | — | Матрица-дельта: VERIFIED 275 / PARTIAL 1 / NOT_IMPLEMENTED 0 ([CYCLE_4_REPORT, §2](CYCLE_4_REPORT_2026-12-10_FM21_REAUDIT.md)) |
+
+## Amendment 4 (2026-12-10 — цикл 5: финальная подготовка к передаче владельцу)
+
+| ID | Изменение | Статус | Доказательство |
+|---|---|---|---|
+| RW-05 | Финальный пакет собран строго из HEAD `1a95048` (ZIP `fa8dee2b…`, 3 метода, структура 6 файлов, unzip -t 0, diff -r идентично) и опубликован в Vloge вместе с пошаговой инструкцией установки/отката | DEFERRED_BY_OWNER — готово к установке | [PACKAGE/](../PACKAGE/INSTALL-OWNER-2026-12-10.md); [CYCLE_5_REPORT, §2–3](CYCLE_5_REPORT_2026-12-10_FINAL_HANDOFF.md) |
+| RW-06 | Точное append-изменение описания PR #28 подготовлено; права токена подтверждены live: `{pull:true, push:false, triage:false}` | BLOCKED (permission) | [RW06_PROPOSED_PR28_DESCRIPTION](RW06_PROPOSED_PR28_DESCRIPTION_2026-12-10.md); применяется только владельцем upstream |
+| RW-07 | Точная диагностика: файлы workflows есть даже на дефолтной ветке форка, но Actions на форке отключены по умолчанию → GitHub не регистрирует ни одного workflow (total_count 0, runs 0) | BLOCKED (fork Actions) | Действие владельца: Settings → Actions → General → Allow all actions; [CYCLE_5_REPORT, §5](CYCLE_5_REPORT_2026-12-10_FINAL_HANDOFF.md) |
+| RW-08 | dist/2esds/main.js не тронут (`d0191143…`); противоречие с корневым main.js снято как раздельные артефакты | ACCEPTED (owner-authorized) | [CYCLE_5_REPORT, §6](CYCLE_5_REPORT_2026-12-10_FINAL_HANDOFF.md) |
+| RW-10 | Пакет опубликован как файл репозитория отчётов Vloge — НЕ Release, НЕ Tag (запрет ТЗ §3.6 соблюдён) | ACCEPTED (honest boundary) | [PACKAGE/2ESDS-Android-install-0.1.3.zip](../PACKAGE/2ESDS-Android-install-0.1.3.zip) |
