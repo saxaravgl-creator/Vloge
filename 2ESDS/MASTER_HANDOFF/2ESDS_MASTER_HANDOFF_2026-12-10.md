@@ -813,3 +813,38 @@ The ZIP hash and official-source links are recorded in [SHA256SUMS-OFFICIAL-DELI
 - Stage 8, releases and tags remain out of scope and were not started.
 
 **Final consolidation outcome:** one official product repository, one canonical installable branch (`MyFajr/2esds:delivery/android-installable`), one reproducibly verified version 0.1.3 ZIP and one updated owner installation guide. Only real device/host QA and the explicitly listed audit evidence gaps remain.
+
+
+---
+
+## 20. Новое owner-authorized задание — Gallery UX, preview, ZIP import и сквозной UI QA (2026-12-11)
+
+Владелец передал новые воспроизводимые проблемы по библиотеке 2ESDS и двум скриншотам Palette Library / details-preview. Новое задание создано и является следующим активным follow-up после финальной установки Stage 1–7 в official delivery branch.
+
+**Task:** [2ESDS_GALLERY_UX_INTERACTION_IMPORT_LOCALIZATION_REMEDIATION_2026-12-11.md](https://github.com/saxaravgl-creator/Vloge/blob/coordination/2esds-master-handoff-2026-12-10/2ESDS/EXECUTION_TASKS/2ESDS_GALLERY_UX_INTERACTION_IMPORT_LOCALIZATION_REMEDIATION_2026-12-11.md)
+
+**Продуктовый baseline при создании задания:**
+- MyFajr/2esds, delivery/android-installable.
+- HEAD: 11b0c3b683bafc0e26bb9038f0539a0cc0334743.
+- Версия 0.1.3.
+- Exact-SHA CI PASS: 98 test files / 1,103 tests — https://github.com/MyFajr/2esds/actions/runs/48545220330.
+- Exact-SHA Package PASS — https://github.com/MyFajr/2esds/actions/runs/48545220405.
+- PR #36 и #37 merged; эти результаты являются baseline, а не доказательством устранения новых замечаний.
+
+**Новые направления remediation:**
+1. Gallery-style Palette и Background catalogs: категории как визуальные папки, индивидуальные карточки, объекты без категории.
+2. Большой полноценный preview с семантическими цветами и Callouts, Previous/Next/Apply/Favorite/Trash/Close.
+3. Реальная сортировка, отдельные режимы Grid/List и density; стабильное сохранение query/filter/selection state.
+4. Checkbox у каждой Palette/Background в любое время; открытие preview по нажатию на тело карточки.
+5. Переработка внутренней bottom navigation 2ESDS.
+6. Открытие 2ESDS в центральной вкладке Obsidian, а не в правой sidebar. В коде baseline обнаружен путь activateMainView(), который сначала запрашивает getRightLeaf(false); новая задача требует исправить его.
+7. Полная русская локализация видимого UI, включая ZIP/nested ZIP wizard и feedback.
+8. Сквозная проверка import → repository → durable storage → authoritative reload → catalog display, в особенности для Background.
+9. UI-origin E2E/DOM/integration tests для всех применимых controls; одного наличия Action ID/handler недостаточно.
+
+**Отдельный тестовый ZIP:** 15 разных Palette + 3 Palette categories (две непустые, одна пустая) + 1 Background. SHA-256: 98d8f279ed15040494b297a0584fc15c5167e6859d52f30b90109c2ba1118635. Архив создан в формате 2ESDS ZIP; все записи и package checksums сверены при генерации. Fixture предназначен для воспроизводимой проверки каталога, сортировки, категорий, selection и импорта обоих типов.
+
+**Граница QA:** физические Android/Desktop Obsidian проверки владельца явно исключены из новой задачи и не являются блокером. Выполняются source, unit, integration, DOM/UI-harness, accessibility-structure и responsive simulation tests. Нельзя выдавать их за проверку реального host/device.
+
+**Текущий статус:** ТЗ опубликовано; remediation implementation ещё не выполнялась в рамках этого задания. Следующий исполнитель начинает с live re-fetch delivery HEAD, воспроизводит проблемы на fixture, реализует исправления и публикует evidence/PR. Не объявлять Stage 1–7 полностью сертифицированными на основании предыдущего CI.
+
