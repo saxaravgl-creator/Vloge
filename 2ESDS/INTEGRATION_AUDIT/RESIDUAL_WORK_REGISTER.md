@@ -29,3 +29,12 @@ Append-only реестр честных остатков. Статусы: NOT_IM
 |---|---|---|---|
 | RW-02 | Реализован Desktop drag&drop: карточки перетаскиваемы, dragstart пишет payload (выделение или одиночный id), чипы категорий стали drop-целями; одиночный перенос dispatch-ит `action.object.move-category` (расширен явным `ctx.input.id`/`ctx.input.categoryId`), перенос выделения — `action.selection.move-category`; +4 DnD-теста | **CLOSED** | Коммит `b81a1ef994fa0ffa6ecb2d93c2fa0fb2029fa6ae`; `main-view-renderer.ts:142,844-865,1076,1296`, `register-actions.ts:451-462`, тесты `albums-and-selection.test.ts:3375`; `check:full` EXIT=0 (98 файлов / 1092 теста); полный разбор — [CYCLE_3_REPORT](CYCLE_3_REPORT_2026-12-10_RW02.md) |
 | RW-03…RW-10 | Re-audit всех ACCEPTED/BLOCKED/DEFERRED пунктов по требованию владельца | без изменений | Таблица обоснований по каждому пункту — [CYCLE_3_REPORT, §4](CYCLE_3_REPORT_2026-12-10_RW02.md); RW-07 перепроверен live: `actions/runs` → `total_count: 0` |
+
+## Amendment 3 (2026-12-10 — цикл 4)
+
+| ID | Изменение | Статус | Доказательство |
+|---|---|---|---|
+| RW-06 | Повторная live-верификация прав токена на upstream: `GET /repos/MyFajr/2esds → permissions` = `{pull:true, push:false, triage:false, maintain:false, admin:false}` | BLOCKED (permission) — подтверждено | Редактирование описания PR #28 требует triage; разблокировка только владельцем upstream; см. [CYCLE_4_REPORT, §3](CYCLE_4_REPORT_2026-12-10_FM21_REAUDIT.md) |
+| RW-07 | Повторная live-верификация: `actions/workflows` на форке — пустой список; `actions/runs` → 0; dispatch-вызов блокируется политикой среды исполнения | BLOCKED (fork Actions) — подтверждено | Файлы workflows на ветке есть (ci/package/release); включение Actions — настройка владельца; см. [CYCLE_4_REPORT, §3](CYCLE_4_REPORT_2026-12-10_FM21_REAUDIT.md) |
+| RW-05 | Остатся отложенным до установки плагина владельцем; автоматическая часть — 1093 теста + build + validate EXIT=0 на `1a95048` | DEFERRED_BY_OWNER | [CYCLE_4_REPORT, §1, §5](CYCLE_4_REPORT_2026-12-10_FM21_REAUDIT.md) |
+| Кодовые остатки | READY-пунктов в реестре не осталось: RW-01/02/04 CLOSED, RW-03/08/09/10 ACCEPTED (documented границы) | — | Матрица-дельта: VERIFIED 275 / PARTIAL 1 / NOT_IMPLEMENTED 0 ([CYCLE_4_REPORT, §2](CYCLE_4_REPORT_2026-12-10_FM21_REAUDIT.md)) |

@@ -29,3 +29,15 @@ Append-only. Обновляй только дописыванием снизу.
 - Счётчик тестов объяснён: 1081 → 1087 (+6 коалесцер) → 1088 (+1 quickbar) → 1092 (+4 DnD)
 - Stage 1–7 НЕ объявлены завершёнными: RW-05/06/07 ждут владельца, RW-08/09/10/03 — documented границы
 - Отчёт цикла: INTEGRATION_AUDIT/CYCLE_3_REPORT_2026-12-10_RW02.md
+
+## Секция 4 — цикл 4 (2026-12-10)
+
+- HEAD ветки `mistral/stage-1-7-completion`: `1a9504880944d7718c9dac8a5f2ab587855c758d` (F-M21)
+- Гейт: `check:full` EXIT=0 — 98 test files / 1093 tests; TODO/FIXME-скан src: 0
+- Матрица-дельта: RQ-SPEC57-127/046/239 → VERIFIED; счётчики VERIFIED 275 / PARTIAL 1 / NOT_IMPLEMENTED 0
+- F-M21 найден и исправлен: bulk-move select (имена вместо сырых id, пустые категории включены), коммит `1a95048` + тест
+- RW-06 подтверждён live (push:false на upstream MyFajr/2esds), RW-07 подтверждён live (0 workflows на форке, dispatch блокирует среда)
+- Пакет на `1a95048`: ZIP SHA-256 `91ef0eac…6bb1a` (2 метода), unzip -t 0 ошибок, manifest/styles/versions идентичны циклу 1
+- PR #2: head = `1a95048`, ahead 360 / behind 0 — синхронизирован; PR #28: OPEN, head `179475398da4…`
+- Stage 1–7 НЕ завершены: RW-05/06/07 на стороне владельца
+- Отчёт цикла: INTEGRATION_AUDIT/CYCLE_4_REPORT_2026-12-10_FM21_REAUDIT.md
