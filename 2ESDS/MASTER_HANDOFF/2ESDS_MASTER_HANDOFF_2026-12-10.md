@@ -607,3 +607,47 @@ RW-05 remains **AWAITING OWNER INSTALLATION / REAL HOST QA NOT RUN**. The assist
 - Engineering/audit: complete the full atomic source-document enumeration and full UI-to-handler-to-persistence-to-feedback evidence for all 121 actions. Existing 285-row matrix and 121-action reports do not certify these exhaustive paths.
 
 **Current status:** PR #2 description refreshed; RW-06 draft corrected; PR #2 and PR #28 remain open; no CI run exists for the implementation SHA; RW-05/06/07 and exhaustive audit work remain open. **Stage 1–7 NOT CERTIFIED COMPLETE.**
+
+
+---
+
+## 17. Live continuation — PR #28, Actions clarification, and consolidation plan (2026-12-10)
+
+This section supersedes earlier live-state statements in §§15–16 where they conflict with the later verified observations below. Earlier history is retained.
+
+### 17.1 Upstream PR #28 description updated
+
+- With the owner's explicit authorization, the Cycle 6 checkpoint was appended to [MyFajr/2esds#28](https://github.com/MyFajr/2esds/pull/28) using the connected MyFajr GitHub account.
+- The previous Cycle 04 description was retained; the new Cycle 6 section records implementation HEAD `1a9504880944d7718c9dac8a5f2ab587855c758d`, local `check:full` report (98 files / 1093 tests, EXIT 0), Cycle 6 ZIP SHA-256 `322688ea32d6d1c06947f3e0a66a40379576e541769a2a4535179570b8c0423b`, audit links and remaining work.
+- The PR was re-fetched after the update and remained OPEN / NOT MERGED. No merge, close, release or tag was performed.
+
+### 17.2 GitHub Actions: enabled, but manual runs selected a different ref
+
+- The fork workflow `.github/workflows/ci.yml` was verified as **active**. The repository setting `Allow all actions and reusable workflows` was already selected by the owner; no settings change was needed.
+- The workflow's automatic `push` branch filters include `foundation/phase-1-project-foundation` and `feature/**`; its `pull_request` base filters include the same patterns. The workflow also declares `workflow_dispatch`.
+- The owner manually requested workflow runs and GitHub confirmed the requests. Live run-list inspection found three completed CI runs, all **SUCCESS**, but all on branch `foundation/phase-1-project-foundation`, SHA `4b053bc893bbbd0cfa7a0cdfab160a482b8be886`:
+  - [Run 48518791966](https://github.com/saxaravgl-creator/2esds/actions/runs/48518791966)
+  - [Run 48519189950](https://github.com/saxaravgl-creator/2esds/actions/runs/48519189950)
+  - [Run 48519678604](https://github.com/saxaravgl-creator/2esds/actions/runs/48519678604)
+- No workflow run was found for target implementation SHA `1a9504880944d7718c9dac8a5f2ab587855c758d` when queried for `workflow_dispatch`. Therefore these green runs are real GitHub CI, but they do **not** validate the Cycle 6 implementation branch. RW-07 is narrowed to obtaining/verifying a run on the exact implementation SHA, or explicitly accepting local validation without that CI evidence.
+- The owner reported selecting `mistral/stage-1-7-completion` in the UI. The recorded run metadata nevertheless points to the foundation branch. Do not blame the owner or assert why the UI selection did not take effect; the discrepancy remains unresolved.
+- The owner chose not to spend more time troubleshooting Actions. Treat exact-SHA CI as deferred/non-blocking unless later requested. Do not repeatedly ask the owner to retry manual runs.
+
+### 17.3 Consolidation into one installable plugin — decision and status
+
+- The owner asked whether branches/files should be combined to produce one complete Obsidian plugin. The agreed target outcome is one coherent product source tree, one clearly designated primary branch, one reproducible installable ZIP, and one authoritative set of package/checksum/install records.
+- Current verified fork PR #2 is OPEN / DRAFT / NOT MERGED, base `delivery/android-installable`, head `mistral/stage-1-7-completion`, head SHA `1a9504880944d7718c9dac8a5f2ab587855c758d`; GitHub currently reports it mergeable. This does not itself prove the branch is ready to merge.
+- No branch merge or source-tree consolidation has been performed in this continuation. Do not merge blindly or combine the Vloge documentation repository into the plugin source repository. Vloge remains the documentation/evidence repository.
+- Proposed safe sequence: inventory and compare base/head; inspect changed files and conflict risk; verify that the head contains the intended complete product source and package scripts; reconcile any missing base-only changes; run available checks; produce and hash one final ZIP; then, only after review, merge PR #2 or otherwise designate the final branch. Preserve PR #28's separate upstream purpose and do not merge it as a substitute for consolidating the fork.
+- The owner's requested end state is one installable plugin, not merely a set of merged Git branches. Installation/runtime validation in the owner's Obsidian vault remains a separate owner-side check (RW-05).
+
+### 17.4 Current status
+
+- PR #28 Cycle 6 description: **UPDATED**; PR remains OPEN / NOT MERGED.
+- Fork GitHub Actions workflow: **ACTIVE**; three successful runs exist, but on the foundation branch, not the Cycle 6 implementation SHA.
+- Exact-SHA CI for `1a950488...`: **NOT VERIFIED; DEFERRED / NON-BLOCKING by owner preference**.
+- PR #2: **OPEN / DRAFT / NOT MERGED**; mergeability reported true, but consolidation review not yet performed.
+- One-branch/one-package consolidation: **PLANNED, NOT EXECUTED**.
+- RW-05 owner Obsidian installation/runtime QA: **AWAITING OWNER**.
+- Exhaustive atomic source-document enumeration and full UI-to-handler-to-persistence-to-feedback proof for all 121 action paths: **REMAINS OPEN**.
+- Stage 1–7: **NOT CERTIFIED COMPLETE**.
