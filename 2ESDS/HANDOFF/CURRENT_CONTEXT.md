@@ -19,3 +19,13 @@ Append-only. Обновляй только дописыванием снизу.
 - Гейт: `check:full` EXIT=0 — 98 test files / 1088 tests
 - RW-01 CLOSED (коалесцер повторных сбоев), RW-04 CLOSED (isHiddenFromQuickBar: сеттер + фильтр + тест), RW-03 ACCEPTED (дизайн-референс)
 - Отчёт цикла: INTEGRATION_AUDIT/CYCLE_2_REPORT_2026-12-10_RW01_RW04.md
+
+## Секция 3 — цикл 3 (2026-12-10)
+
+- HEAD ветки `mistral/stage-1-7-completion`: `b81a1ef994fa0ffa6ecb2d93c2fa0fb2029fa6ae` (RW-02)
+- Гейт: `check:full` EXIT=0 — 98 test files / 1092 tests
+- RW-02 CLOSED: Desktop drag&drop реализован кодом и 4 тестами (RQ-SPEC57-239); dispatch тех же канонических команд, без нового confirmation-гейта
+- Re-audit RW-03…RW-10 выполнен, статусы без изменений; RW-07 подтверждён live (0 runs на форке)
+- Счётчик тестов объяснён: 1081 → 1087 (+6 коалесцер) → 1088 (+1 quickbar) → 1092 (+4 DnD)
+- Stage 1–7 НЕ объявлены завершёнными: RW-05/06/07 ждут владельца, RW-08/09/10/03 — documented границы
+- Отчёт цикла: INTEGRATION_AUDIT/CYCLE_3_REPORT_2026-12-10_RW02.md

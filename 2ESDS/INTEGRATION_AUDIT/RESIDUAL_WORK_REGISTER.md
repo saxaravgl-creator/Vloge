@@ -22,3 +22,10 @@ Append-only реестр честных остатков. Статусы: NOT_IM
 | RW-01 | Реализован FeedbackCoalescer + подключение в рендерере + 6 тестов | **CLOSED** | Коммит `01ac75ff` (ветка `mistral/stage-1-7-completion`); `src/features/shared-ui/feedback-coalescer.ts`, `main-view-renderer.ts:140,1263`, `tests/unit/shared-ui/feedback-coalescer.test.ts`; `check:full` EXIT=0 (98 файлов / 1088 тестов) |
 | RW-04 | Закрыт реальный пробел: isHiddenFromQuickBar не читался UI; добавлены сеттер, фильтр быстрой полосы и регрессионный тест | **CLOSED** | Коммит `4b686f5c`; `library-repository.ts:1560`, `main-view-renderer.ts:817-829`, тест в `tests/unit/gallery/albums-and-selection.test.ts` (RQ-SPEC57-046) |
 | RW-03 | Уточнение: дизайн-референс (нефальсифицируемое утверждение), реализация навигации покрыта существующими тестами | ACCEPTED (reference) | Код-правка невозможна по построению; см. [CYCLE_2_REPORT](CYCLE_2_REPORT_2026-12-10_RW01_RW04.md) |
+
+## Amendment 2 (2026-12-10 — цикл 3)
+
+| ID | Изменение | Статус | Доказательство |
+|---|---|---|---|
+| RW-02 | Реализован Desktop drag&drop: карточки перетаскиваемы, dragstart пишет payload (выделение или одиночный id), чипы категорий стали drop-целями; одиночный перенос dispatch-ит `action.object.move-category` (расширен явным `ctx.input.id`/`ctx.input.categoryId`), перенос выделения — `action.selection.move-category`; +4 DnD-теста | **CLOSED** | Коммит `b81a1ef994fa0ffa6ecb2d93c2fa0fb2029fa6ae`; `main-view-renderer.ts:142,844-865,1076,1296`, `register-actions.ts:451-462`, тесты `albums-and-selection.test.ts:3375`; `check:full` EXIT=0 (98 файлов / 1092 теста); полный разбор — [CYCLE_3_REPORT](CYCLE_3_REPORT_2026-12-10_RW02.md) |
+| RW-03…RW-10 | Re-audit всех ACCEPTED/BLOCKED/DEFERRED пунктов по требованию владельца | без изменений | Таблица обоснований по каждому пункту — [CYCLE_3_REPORT, §4](CYCLE_3_REPORT_2026-12-10_RW02.md); RW-07 перепроверен live: `actions/runs` → `total_count: 0` |

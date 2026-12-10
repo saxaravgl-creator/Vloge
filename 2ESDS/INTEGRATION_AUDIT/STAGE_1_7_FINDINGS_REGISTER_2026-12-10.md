@@ -42,3 +42,9 @@ Deep-audit G01–G23 (первоисточник: STAGE_1_7_DEEP_AUDIT_AND_RESID
 |---|---|---|---|---|
 | F-M18 | Residual closed (P2) | Повторяющиеся идентичные сбои не объединялись в одну сводку (RQ-SPEC57-127 / RW-01) | **CLOSED (FIXED)** | `FeedbackCoalescer` в коммите `01ac75ff` (+6 unit-тестов); подключён в `main-view-renderer.ts:1263`; гейт EXIT=0 (98 файлов / 1088 тестов) |
 | F-M19 | Defect found & fixed | `isHiddenFromQuickBar` персистился, но не читался ни одним UI-путём — быстрая полоса игнорировала флаг (RQ-SPEC57-046 / RW-04) | **CLOSED (FIXED)** | Сеттер `setCategoryHiddenFromQuickBar` (`library-repository.ts:1560`) + фильтр чипов (`main-view-renderer.ts:817-829`) + регрессионный тест в коммите `4b686f5c`; гейт EXIT=0 |
+
+## Amendment 4 (2026-12-10 — цикл 3: RW-02 реализован)
+
+| ID | Severity | Finding | Status | Fix / closure evidence |
+|---|---|---|---|---|
+| F-M20 | Residual closed (Desktop) | Desktop drag&drop карточки/выделения на категорию отсутствовал в коде (RQ-SPEC57-239 / RW-02); ранее отложен в Desktop-цикл по возражению владельца «отложенное тестирование ≠ нельзя реализовать» | **CLOSED (IMPLEMENTED)** | Коммит `b81a1ef`: dragstart на карточках (`main-view-renderer.ts:1076`) с payload = активное выделение или одиночный id; чипы категорий — drop-цели (`main-view-renderer.ts:844-865`); dispatch тех же канонических команд (`action.object.move-category` расширен явным input `register-actions.ts:451-462`, `action.selection.move-category` для bulk); +4 теста через реальный DOM-поток харнесса (`albums-and-selection.test.ts:3375`); гейт EXIT=0 (98/1092); DnD не в `HANDLER_CONFIRMATION_GATES` — без лишнего confirmation-гейта |
