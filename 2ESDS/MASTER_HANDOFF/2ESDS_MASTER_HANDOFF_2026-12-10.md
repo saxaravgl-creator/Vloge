@@ -397,3 +397,148 @@ The fork's `docs/AI/MISTRAL_STAGE_1_7_START_HERE.md` and `AGENTS.md` have now be
 - This PR contains only instructions, rules, coordination status and a pointer to the Vloge master; no product implementation.
 
 No product code, product PR #28, merge, release or tag was changed by this correction.
+
+
+---
+
+## 14. Append-only current execution addendum — 2026-12-10 (cycles 1–6)
+
+This addendum records the later Mistral/Grok execution reports and supersedes earlier operational snapshots only where explicitly stated. The original history above is preserved. Product, fork, PR and documentation branches must not be conflated.
+
+### 14.1 Evidence basis and confidence
+
+The latest reported execution checkpoint is **Cycle 6**. The report, residual register, package checksum manifest and owner-action note were fetched from the Vloge main branch while preparing this addendum. The master handoff itself is being updated on the coordination branch.
+
+The implementation and test results below are **reported by the execution agent and linked to its evidence**. This update does not independently execute the source build, tests, ZIP verification or physical Obsidian runtime. Treat the linked exact-SHA reports and GitHub objects as the evidence to inspect; do not upgrade a report claim into a host/device test claim.
+
+Primary latest evidence:
+- [Cycle 6 report — F-M25 fixed and package revalidated](https://github.com/saxaravgl-creator/Vloge/blob/main/2ESDS/INTEGRATION_AUDIT/CYCLE_6_REPORT_2026-12-10_FM25_FIXED.md)
+- [Residual Work Register — Amendment 5](https://github.com/saxaravgl-creator/Vloge/blob/main/2ESDS/INTEGRATION_AUDIT/RESIDUAL_WORK_REGISTER.md)
+- [Cycle 6 SHA-256 manifest](https://github.com/saxaravgl-creator/Vloge/blob/main/2ESDS/PACKAGE/SHA256SUMS-CYCLE6.txt)
+- [Owner actions for RW-06 and RW-07](https://github.com/saxaravgl-creator/Vloge/blob/main/2ESDS/INTEGRATION_AUDIT/OWNER_ACTIONS_RW06_RW07_2026-12-10.md)
+- [Owner installation guide](https://github.com/saxaravgl-creator/Vloge/blob/main/2ESDS/PACKAGE/INSTALL-OWNER-2026-12-10.md)
+
+### 14.2 Current implementation branch, commit and PR distinction
+
+- Execution branch reported by the agent: `mistral/stage-1-7-completion`.
+- Latest reported implementation HEAD: **`1a9504880944d7718c9dac8a5f2ab587855c758d`** (short SHA `1a95048`).
+- The agent reports a clean working tree and `npm run check:full` = **EXIT 0, 98 test files / 1093 tests** on that HEAD.
+- Fork PR [#2](https://github.com/saxaravgl-creator/2esds/pull/2) is reported OPEN and synchronized to `1a95048`.
+- Upstream product PR [#28](https://github.com/MyFajr/2esds/pull/28) is a separate PR. Cycle 6 reports its head remains `179475398da4fa8141d4f8ce69e860f9bc78f1d5`; the Mistral implementation HEAD `1a95048` must **not** be described as already merged into or present on PR #28.
+- No merge, release, tag or Stage 8 action is claimed by Cycle 6.
+
+Latest implementation commit link: [1a95048 — F-M21 bulk-category selector fix](https://github.com/saxaravgl-creator/2esds/commit/1a9504880944d7718c9dac8a5f2ab587855c758d).
+
+### 14.3 Work reported across execution cycles 1–6
+
+The following is a compact index, not a replacement for the individual reports:
+
+1. **Cycle 1:** agent reported G01–G23 revalidation/fixes, a 285-row atomic requirement matrix and individual review of 121 canonical actions. The reported matrix included VERIFIED, PARTIAL, NOT_IMPLEMENTED, OUT_OF_SCOPE and ARCHIVAL outcomes; this was not a blanket Stage 1–7 completion verdict.
+2. **Cycle 2:** RW-01 error-feedback coalescing implemented; RW-04 quick-bar hidden-category behavior fixed; regression tests added.
+3. **Cycle 3:** RW-02 Desktop drag-and-drop implemented with four automated tests; agent explained the historical test-count increments.
+4. **Cycle 4:** additional defect F-M21 in the bulk-move category selector was reported fixed with a regression test; latest reported full gate became 98 files / 1093 tests. RW-06 and RW-07 were rechecked as permission/settings limitations.
+5. **Cycle 5:** agent found that its earlier ZIP command produced an invalid archive and that the bundled checksum file was stale. The Cycle 5 ZIP/hash is superseded and must not be used.
+6. **Cycle 6:** F-M25 was reported fixed. The package was rebuilt from the same implementation HEAD `1a95048`, with fresh internal SHA256SUMS and canonical `2esds/` folder layout.
+
+Important audit limitation: the 121-action registry/handler tests and the reported 121-action review do not automatically prove every complete user-facing path. The authoritative task in section 4 still requires evidence from visible UI entry point through capability/input, handler/use case, persistence, authoritative reload, feedback, cancel/undo/retry and accessibility. Do not mark the entire interaction audit complete unless that end-to-end evidence exists for each applicable action.
+
+### 14.4 Current installable package — Cycle 6 supersedes Cycle 5
+
+The agent reports the following package as the current candidate for owner installation:
+
+- [2ESDS-Android-install-0.1.3.zip](https://github.com/saxaravgl-creator/Vloge/blob/main/2ESDS/PACKAGE/2ESDS-Android-install-0.1.3.zip)
+- [SHA256SUMS-CYCLE6.txt](https://github.com/saxaravgl-creator/Vloge/blob/main/2ESDS/PACKAGE/SHA256SUMS-CYCLE6.txt)
+- [Installation / verification / rollback guide](https://github.com/saxaravgl-creator/Vloge/blob/main/2ESDS/PACKAGE/INSTALL-OWNER-2026-12-10.md)
+
+Reported ZIP SHA-256:
+
+`322688ea32d6d1c06947f3e0a66a40379576e541769a2a4535179570b8c0423b`
+
+Reported package properties:
+- Built from implementation HEAD `1a9504880944d7718c9dac8a5f2ab587855c758d`.
+- Six expected archive entries; canonical layout:
+  - `2ESDS-Android-install/2esds/main.js`
+  - `2ESDS-Android-install/2esds/manifest.json`
+  - `2ESDS-Android-install/2esds/styles.css`
+  - `2ESDS-Android-install/2esds/versions.json`
+  - `2ESDS-Android-install/SHA256SUMS.txt`
+  - `2ESDS-Android-install/INSTALL-ANDROID.txt`
+- Agent reports ZIP integrity, extracted-content diff, deterministic timestamps, three-method SHA-256 agreement, four internal checksum validations (4× OK), and a GitHub download/readback hash match.
+- Manifest reported as plugin ID `2esds`, version `0.1.3`, minimum Obsidian `1.5.0`, `isDesktopOnly: false`.
+
+**Do not use the Cycle 5 ZIP or its hash.** Cycle 6 explicitly replaces them.
+
+### 14.5 Remaining owner actions — RW-05, RW-06 and RW-07
+
+These are the only items still listed as owner-side actions in the latest residual register. They are distinct from remaining engineering/audit completeness work.
+
+#### RW-05 — install and perform real host QA
+
+Status: **DEFERRED_BY_OWNER — package ready for owner installation; real host QA NOT RUN**.
+
+Owner steps:
+1. Download the Cycle 6 ZIP and checksum manifest from section 14.4.
+2. Verify the archive hash before extraction: `322688ea32d6d1c06947f3e0a66a40379576e541769a2a4535179570b8c0423b`.
+3. Follow the installation guide. Copy the four plugin files from the archive's `2esds/` directory into `<vault>/.obsidian/plugins/2esds/`.
+4. Enable 2ESDS in Obsidian and verify it loads without console errors.
+5. Exercise the core Gallery, category, card, search, preview, move, hide/show, persistence/reload and drag-and-drop flows on the relevant Android/Desktop host.
+6. Record Obsidian version, platform/device, exact steps, expected/actual results and console errors. Do not report a host test as passed unless it was actually performed.
+
+The existing project boundary treats physical host QA as owner-deferred/non-blocking for autonomous source work. It remains necessary for real-world runtime acceptance and to close RW-05; CI and DOM/unit tests are not substitutes.
+
+#### RW-06 — update upstream PR #28 description
+
+Status: **BLOCKED — upstream permission**.
+
+The Cycle 6 owner-action note reports the connected `saxaravgl-creator` token has `pull:true`, but `push:false` and `triage:false` on `MyFajr/2esds`. The agent cannot edit the upstream PR description.
+
+Owner/upstream maintainer must do one of the following:
+- Add the prepared “Stage 1–7 continuation” block from [RW06 proposed PR #28 description](https://github.com/saxaravgl-creator/Vloge/blob/main/2ESDS/INTEGRATION_AUDIT/RW06_PROPOSED_PR28_DESCRIPTION_2026-12-10.md) to PR #28; or
+- Grant the connected account the required `triage` role or higher, if that access change is intended.
+
+No permission bypass is allowed. Re-fetch PR #28 before editing because its body/head may have changed.
+
+#### RW-07 — enable GitHub Actions on the owner fork and run CI
+
+Status: **BLOCKED — Actions disabled/not registered on the fork; no successful live run claimed**.
+
+Owner steps:
+1. Open [fork Actions settings](https://github.com/saxaravgl-creator/2esds/settings/actions).
+2. Enable the permitted Actions policy (the agent's guide recommends “Allow all actions and reusable workflows”), then save.
+3. Open the Actions tab, enable the repository workflows if GitHub prompts, and run the CI workflow on branch `mistral/stage-1-7-completion`, or push a commit that triggers it.
+4. Confirm a real workflow run appears and completes. Record its URL and exact tested SHA.
+5. If it fails, give the failure log to the agent for remediation.
+
+Until an actual workflow run exists, do not claim fork CI is enabled or green. The local `check:full` result is useful evidence but is not a GitHub Actions run.
+
+Security follow-up: revoke any GitHub personal access tokens previously exposed in chat and replace them securely. Never paste replacement tokens into chat, reports or commits.
+
+### 14.6 Documentation discrepancy found during this update
+
+The fetched [owner installation guide](https://github.com/saxaravgl-creator/Vloge/blob/main/2ESDS/PACKAGE/INSTALL-OWNER-2026-12-10.md) links to `SHA256SUMS-CYCLE6.txt` in its download section, but a later instruction still says to download `SHA256SUMS-CYCLE5.txt`. This is stale wording and should be corrected to `SHA256SUMS-CYCLE6.txt` before treating the guide as internally consistent. The Cycle 6 report and manifest identify Cycle 6 as authoritative.
+
+### 14.7 Remaining engineering/audit work before any Stage 1–7 completion claim
+
+Do not reduce “RW-05/06/07 are owner actions” to “the whole project is complete.” The authoritative full UI interaction task in section 4 remains the completion standard. Before any final Stage 1–7 completion statement, the responsible agent/reviewer must:
+
+1. Reconcile the different matrix snapshots and totals across Cycle 1 and Cycle 4; identify the canonical current matrix, its exact SHA, and the status of every row.
+2. Verify that every one of the 121 canonical actions has evidence for the full applicable UI-to-persistence-to-feedback path, not only a registered handler or unit test.
+3. Complete the visible UI/control inventory and stage-by-stage verdicts required by the authoritative task.
+4. Reconcile schema/source mapping, exhaustive positive/negative field corpora, Gallery/Preview parity, lifecycle cleanup, keyboard/touch, accessibility, localization and responsive behavior.
+5. Reconcile import/export, backup/restore, migration, corruption/fault recovery, cancellation, security limits and interoperability evidence.
+6. Re-run exact-SHA CI and Package after any source/package change. Confirm the same SHA is tested by every required gate.
+7. Update PR #28 and the handoff only with current exact-SHA evidence. Keep implementation PRs open for independent review; do not self-merge.
+8. Preserve all explicit boundaries: no Stage 8, no release/tag, no default-branch implementation push, no owner-vault mutation and no invented device/host results.
+
+Continue recursively through independent READY engineering/audit tasks without waiting for another prompt. Owner-blocked RW items must not stop unrelated work. If no independent READY task remains, publish a precise checkpoint and list only the owner actions and evidence gaps above; do not invent work or claim completion.
+
+### 14.8 Current resume order
+
+1. Correct the stale Cycle 5 checksum filename in the owner installation guide.
+2. Owner verifies and installs the Cycle 6 package; record real Android/Desktop results for RW-05.
+3. Owner/upstream maintainer resolves RW-06 by updating PR #28 description or granting the documented permission.
+4. Owner enables fork Actions and triggers the first CI run for RW-07.
+5. Agent independently reconciles the full atomic matrix and 121-action end-to-end evidence against the authoritative task; continue any READY fixes.
+6. Re-fetch live branch, PR, Actions and package state; publish the next dated report and append a new handoff addendum with exact SHAs.
+
+**Current overall status:** Cycle 6 package preparation is reported complete; F-M25 is reported CLOSED; local quality gate is reported green on `1a95048`. RW-05/06/07 remain owner actions. Full Stage 1–7 completion and full end-to-end UI audit are **NOT CERTIFIED**.
