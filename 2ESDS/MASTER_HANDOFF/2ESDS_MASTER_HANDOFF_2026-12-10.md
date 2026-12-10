@@ -542,3 +542,41 @@ Continue recursively through independent READY engineering/audit tasks without w
 6. Re-fetch live branch, PR, Actions and package state; publish the next dated report and append a new handoff addendum with exact SHAs.
 
 **Current overall status:** Cycle 6 package preparation is reported complete; F-M25 is reported CLOSED; local quality gate is reported green on `1a95048`. RW-05/06/07 remain owner actions. Full Stage 1–7 completion and full end-to-end UI audit are **NOT CERTIFIED**.
+
+
+---
+
+## 15. Append-only live revalidation and documentation corrections — 2026-12-10 (assistant continuation)
+
+This addendum records changes made after §14. Earlier history is retained. It distinguishes live GitHub observations from execution-agent reports.
+
+### 15.1 Documentation corrections published
+
+Two stale Cycle 5 references were corrected on Vloge `main`:
+
+- `2ESDS/PACKAGE/INSTALL-OWNER-2026-12-10.md`: title now identifies Cycle 6; the download section explicitly says Cycle 6 is authoritative; the integrity-check step now names `SHA256SUMS-CYCLE6.txt` (not Cycle 5). Commit: `283ac36e3af2c7bda8eded894f6f08f6259325a7`.
+- `2ESDS/INTEGRATION_AUDIT/RW06_PROPOSED_PR28_DESCRIPTION_2026-12-10.md`: evidence label advanced to cycles 1–6 and package SHA updated to the Cycle 6 ZIP hash `322688ea32d6d1c06947f3e0a66a40379576e541769a2a4535179570b8c0423b`. Commit: `4c0a4984a7698a6d34cba1cc782c11b6adbc3db7`.
+
+The Cycle 6 package hash and four internal file hashes remain as reported in §14.4 and the Cycle 6 manifest. These documentation edits do not change product source or the package.
+
+### 15.2 Live PR re-fetch and stale metadata
+
+- Fork PR [#2](https://github.com/saxaravgl-creator/2esds/pull/2) is live **OPEN / DRAFT**. Its currently published description still reports an earlier verification checkpoint (`bac89bd`, 97 files / 1081 tests) and says the exact-SHA CI run is pending. This description is stale relative to the Cycle 6 report, which reports HEAD `1a9504880944d7718c9dac8a5f2ab587855c758d` and local `check:full` EXIT 0, 98 files / 1093 tests. The report's claim is not upgraded to a live Actions result.
+- Upstream PR [#28](https://github.com/MyFajr/2esds/pull/28) is live **OPEN / NOT MERGED**. Its body still contains the Cycle 04 checkpoint (`5d900e67...`, 916 tests) and is stale relative to the later evidence. The prepared RW-06 append block is updated in §15.1, but the upstream PR body was not edited.
+- The current connected GitHub account is the fork owner `saxaravgl-creator`; no upstream write permission was demonstrated in this continuation. Do not attempt a permission bypass. RW-06 remains owner/upstream-maintainer action.
+- Branch search confirms the fork branch `mistral/stage-1-7-completion` exists. The Cycle 6 report remains the cited source for its exact HEAD; no claim is made here that a fresh independent local build/test was executed.
+
+### 15.3 Actions and owner-only work
+
+A live query for push-triggered workflow runs on implementation SHA `1a9504880944d7718c9dac8a5f2ab587855c758d` returned no runs. This does not prove whether a workflow could be enabled from repository settings; it does mean no push-run evidence was found for that SHA in this check. RW-07 therefore remains **NOT VERIFIED / OWNER ACTION** until the owner enables/registers Actions and a real run completes with its URL and exact SHA recorded.
+
+RW-05 remains **AWAITING OWNER INSTALLATION / REAL HOST QA NOT RUN**. The assistant cannot truthfully perform installation in the owner's vault or claim Android/Desktop host results. The owner must perform the steps in the corrected installation guide.
+
+### 15.4 Current status and next actions
+
+- Completed in this continuation: corrected Cycle 5 checksum reference in the installation guide; corrected the prepared PR #28 text to Cycle 6 evidence; appended this live-state correction.
+- Still owner/upstream blocked: RW-05 physical installation/host QA; RW-06 upstream PR #28 description update or explicit triage+ permission; RW-07 enable fork Actions and obtain a real workflow run.
+- Still engineering/audit scope: reconcile the canonical atomic requirement matrix and complete evidence for all 121 applicable UI-to-persistence-to-feedback action paths; the existing 285-row/121-action reports do not certify every end-to-end path.
+- PR #2 and PR #28 remain open; no merge, release, tag, default-branch product change or Stage 8 action was performed.
+
+**Overall status remains: Stage 1–7 NOT CERTIFIED COMPLETE.** Cycle 6 package/F-M25 closure is reported by the execution agent; owner-only runtime and repository-settings actions remain open, and full interaction-audit evidence remains incomplete.
