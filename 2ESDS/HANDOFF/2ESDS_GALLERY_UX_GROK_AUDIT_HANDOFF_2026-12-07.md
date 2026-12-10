@@ -1077,3 +1077,50 @@ Task requirements include:
 ## 8. Exact resume point
 
 Start by fetching live branch, PR #28 and recent CI/Package once more. If unchanged, resume from product HEAD `179475398da4fa8141d4f8ce69e860f9bc78f1d5`. Do not repeat completed commits/tests blindly; inspect the 63-commit delta and new test cases, then run the new full source/UI audit. The 2026-12-10 task above is the current authoritative execution instruction.
+
+## 9. Addendum — Mistral Stage 1–7 execution checkpoint (2026-12-10, append-only)
+
+Executor: Mistral (Vibe Code). This addendum records the exact state after the Stage 1–7 full UI interaction
+audit and recursive completion cycle. Nothing above this section was rewritten.
+
+### 9.1 Exact state
+
+- Live baselines re-verified: `feature/android-gallery-ux` @ `179475398da4fa8141d4f8ce69e860f9bc78f1d5`;
+  `delivery/android-installable` @ `ea672539fa6c3fe5b19bf9bac6d89c7493fc35ca`; PR #28 OPEN/MERGEABLE at check time.
+- Work branch (fork saxaravgl-creator/2esds): `mistral/stage-1-7-completion`, implementation commit `bac89bd`
+  («fix(actions): require explicit confirmation for permanent delete and version restore»).
+- Local `npm run check:full` PASS at both `179475398...` (96 files / 1076 tests) and `bac89bd`
+  (**97 files / 1081 tests**); package validate PASS: `2esds@0.1.3`, minApp 1.5.0, main.js 536.5 KiB.
+- Host/device runtime QA: NOT RUN / OWNER-WAIVED / NON-BLOCKING. Not claimed as tested.
+- CI on `bac89bd`: pending branch push; will be recorded in the index deliverable.
+
+### 9.2 Findings closed this cycle
+
+- **F-M1 (P1, FIXED):** `action.trash.delete-permanently` mutated without a confirmation gate
+  (DESTRUCTIVE contract requires confirmation) — handler gate + policy entry added.
+- **F-M2 (P1, FIXED):** `action.object.version.restore` mutated without confirmation and was dispatched
+  directly by the versions overlay — handler gate + policy entry + two-step confirmation panel added.
+- Both closed in commit `bac89bd` with new regression tests
+  (`tests/unit/actions/stage-1-7-confirmation-gates.test.ts`) and updated suites
+  (`albums-and-selection`, `stage7-object-versions`, `aud006`).
+- No P0 findings. Residuals: per-action retry semantics (PARTIAL, §8.4 boundary), full 236-document atomic
+  enumeration (PARTIAL), host/device QA (NOT RUN).
+
+### 9.3 Published deliverables (Vloge main)
+
+1. 2ESDS/EXECUTION_REPORTS/STAGE_1_7_FULL_UI_INTERACTION_AUDIT_REPORT_2026-12-10.md
+2. 2ESDS/INTEGRATION_AUDIT/STAGE_1_7_FULL_ATOMIC_TRACEABILITY_MATRIX_2026-12-10.md
+3. 2ESDS/INTEGRATION_AUDIT/STAGE_1_7_UI_INTERACTION_REGISTER_2026-12-10.md
+4. 2ESDS/INTEGRATION_AUDIT/STAGE_1_7_ACTION_121_BEHAVIOR_MATRIX_2026-12-10.md
+5. 2ESDS/INTEGRATION_AUDIT/STAGE_1_7_ACCESSIBILITY_AND_FEEDBACK_AUDIT_2026-12-10.md
+6. 2ESDS/INTEGRATION_AUDIT/STAGE_1_7_TEST_SCENARIO_MATRIX_2026-12-10.md
+7. 2ESDS/INTEGRATION_AUDIT/STAGE_1_7_DECISION_RESEARCH_LOG_2026-12-10.md
+8. 2ESDS/INTEGRATION_AUDIT/STAGE_1_7_FINDINGS_REGISTER_2026-12-10.md
+9. 2ESDS/EXECUTION_REPORTS/STAGE_1_7_GALLERY_RECURSIVE_PROGRESS_2026-12-10.md
+10. 2ESDS/EXECUTION_REPORTS/STAGE_1_7_FULL_AUDIT_INDEX_2026-12-10.md
+
+### 9.4 Resume point
+
+If interrupted: the branch push and draft PR (base `delivery/android-installable`) are the next READY actions;
+then record live CI/Package on `bac89bd` in the index deliverable, attempt PR #28 description update, and keep
+PR #28 OPEN. No merge, no tag, no Stage 8, no default-branch push, no force-push, no branch deletion.
