@@ -31,3 +31,10 @@ Executor: Mistral (Vibe Code) · Task: [Stage 1–7 full UI interaction audit an
 - Full 236-document atomic enumeration: PARTIAL (requirement-set-based matrix)
 - Host/device runtime QA: NOT RUN (owner-waived)
 - CI/package artifact on `bac89bd`: pending push; PR remains OPEN; no merge, no tag, no Stage 8
+
+## Deep-completion amendment (2026-12-10)
+
+- [Atomic traceability matrix — Part 2](https://github.com/saxaravgl-creator/Vloge/blob/main/2ESDS/INTEGRATION_AUDIT/STAGE_1_7_FULL_ATOMIC_TRACEABILITY_MATRIX_2026-12-10.md): full enumeration of the TZ archive — **237 documents + 6 artifacts**, each with category, structure, domain, verdict and evidence mapping.
+- [121-action behavior matrix — Part 2](https://github.com/saxaravgl-creator/Vloge/blob/main/2ESDS/INTEGRATION_AUDIT/STAGE_1_7_ACTION_121_BEHAVIOR_MATRIX_2026-12-10.md): full per-action trace (handler line, use-case calls, UI sites, availability/confirmation/undo/retry/cancel, tests) for all 121 rows.
+- Package integrity (§16.12): local reproduction at `bac89bd` — ZIP SHA-256 `a38f589ca353a7b2fa92d7a676b55cc8197308e6585e2a5feba39fcd3b85a16c`; `main.js` SHA-256 `ba0b9d3c3d31a4e466c4307696b7b8293199c00b412def471c6426192cf7a26d` (full per-file list in the findings register, F-M14).
+- Recursion stop (§17) reached: remaining open items are infrastructure/owner boundaries only (fork CI F-M10, device QA F-M6, PR #28 edit permission F-M9).

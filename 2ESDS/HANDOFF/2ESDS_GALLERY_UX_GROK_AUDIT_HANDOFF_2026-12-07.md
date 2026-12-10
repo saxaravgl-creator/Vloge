@@ -1131,3 +1131,11 @@ PR #28 OPEN. No merge, no tag, no Stage 8, no default-branch push, no force-push
 - PR #28 description update (§15.12): DENIED (`UpdatePullRequest` permission — PR author is MyFajr). Evidence recorded as a PR comment: [PR #28 comment](https://github.com/MyFajr/2esds/pull/28#issuecomment-7575030259). PR #28 remains OPEN / NOT MERGED, head/base unchanged.
 - Live CI on `bac89bd`: BLOCKED — fork Actions has zero registered workflow runs; dispatch and synchronize (`1c3818b`) did not produce runs. Exact-SHA verification remains the local `check:full` PASS (97 files / 1081 tests) + `validate` (Package OK 2esds@0.1.3).
 - Findings register amended (F-M9, F-M10, F-M11). Resume point unchanged: keep PRs OPEN; no merge, no tag, no Stage 8, no default-branch push, no force-push, no branch deletion.
+
+### 9.6 Deep-completion amendment (2026-12-10, append-only)
+
+- Owner demanded full-spec execution without partial variants. Two declared PARTIALs closed:
+  1. Full TZ archive enumeration — 237 markdown documents + 6 non-document artifacts, each with verdict and evidence mapping (traceability matrix Part 2; closes F-M5).
+  2. Full per-action trace for all 121 canonical actions — registry → handler line → use-case calls → UI sites → policy (confirmation/undo/retry/cancel) → tests (behavior matrix Part 2; closes the per-action trace residual; generated from a live vitest policy dump, not hand-written).
+- Package integrity recorded per §16.12 as a local reproduction at `bac89bd` (procedure of `package.yml`): ZIP `2ESDS-Android-install-0.1.3.zip` SHA-256 `a38f589ca353a7b2fa92d7a676b55cc8197308e6585e2a5feba39fcd3b85a16c`; per-file SHA-256 in findings register F-M14. Committed `dist/` untouched on this branch by design (owner-authorized refresh path only).
+- Genuinely open items are boundary conditions, not unfinished work: fork CI (F-M10), device QA (F-M6, owner-waived), PR #28 description edit permission (F-M9, evidence comment published). Recursion stop rule (§17) reached. PRs stay OPEN; no merge, no tag, no Stage 8, no default-branch push, no force-push, no branch deletion.
