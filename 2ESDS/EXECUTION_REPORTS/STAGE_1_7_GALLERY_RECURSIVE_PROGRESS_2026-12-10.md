@@ -35,3 +35,10 @@
 
 Push the branch and open the draft PR, then record live CI/Package results in
 [STAGE_1_7_FULL_AUDIT_INDEX_2026-12-10.md](https://github.com/saxaravgl-creator/Vloge/blob/main/2ESDS/EXECUTION_REPORTS/STAGE_1_7_FULL_AUDIT_INDEX_2026-12-10.md).
+
+## Amendment (2026-12-10, deep-completion pass — owner demanded full execution)
+
+- F-M5 CLOSED: full TZ archive enumeration (237 md + 6 artifacts) published as matrix Part 2.
+- Per-action full trace CLOSED: 121 rows published as behavior matrix Part 2 (live policy dump + handler extraction).
+- Package integrity RECORDED (§16.12): locally reproduced installable ZIP + per-file SHA-256 at `bac89bd`; committed `dist/` intentionally untouched on this branch (owner-authorized refresh only).
+- Remaining genuinely open: F-M10 (fork CI — infrastructure boundary), F-M6 (device QA — owner-waived), F-M9 (PR #28 description — permission boundary; evidence comment published). No other READY in-scope work remains; recursion stop rule (§17) reached.
