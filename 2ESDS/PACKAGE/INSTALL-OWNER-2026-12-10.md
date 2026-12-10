@@ -1,6 +1,7 @@
 # 2ESDS — установка плагина из финального пакета (цикл 5, 2026-12-10)
 
-Пакет собран строго из HEAD ветки `mistral/stage-1-7-completion` @ `1a9504880944d7718c9dac8a5f2ab587855c758d`.
+Пакет собран строго из HEAD ветки `mistral/stage-1-7-completion` @ `1a9504880944d7718c9dac8a5f2ab587855c758d`
+(цикл 6: исправлен F-M25 — вложенные контрольные суммы соответствуют сборке, раскладка каноническая `2esds/`).
 
 > ⚠️ **Физическое тестирование на устройстве НЕ выполнялось** — Android/Desktop QA остаётся
 > DEFERRED_BY_OWNER до установки плагина владельцем. Автоматические проверки: 1093 unit-теста,
@@ -8,8 +9,8 @@
 
 ## 1. Что скачать
 
-- [2ESDS-Android-install-0.1.3.zip](2ESDS-Android-install-0.1.3.zip) — установочный пакет
-- [SHA256SUMS-CYCLE5.txt](SHA256SUMS-CYCLE5.txt) — контрольные суммы этого пакета
+- [2ESDS-Android-install-0.1.3.zip](2ESDS-Android-install-0.1.3.zip) — установочный пакет (цикл 6, F-M25 FIXED)
+- [SHA256SUMS-CYCLE6.txt](SHA256SUMS-CYCLE6.txt) — контрольные суммы этого пакета
 
 ## 2. Предварительные условия
 
@@ -24,14 +25,18 @@
    - Linux/macOS: `sha256sum 2ESDS-Android-install-0.1.3.zip`
    - Windows (PowerShell): `Get-FileHash 2ESDS-Android-install-0.1.3.zip -Algorithm SHA256`
    - Termux (Android): `sha256sum 2ESDS-Android-install-0.1.3.zip`
-3. Ожидаемая сумма: `fa8dee2b7d20615846c6a0ac7de1078e720eeec7ca081baa4c5e15bb018f4559`.
+3. Ожидаемая сумма: `322688ea32d6d1c06947f3e0a66a40379576e541769a2a4535179570b8c0423b`.
    Расхождение = файл повреждён или подменён — не устанавливайте.
+   (Сумма цикла 5 `fa8dee2b…` устарела — пакет пересобран с исправленным SHA256SUMS.txt и
+   канонической раскладкой `2esds/`.)
 
 ## 4. Установка
 
-1. Распакуйте архив. Внутри — папка `2ESDS-Android-install/` с файлами плагина
-   (`main.js`, `manifest.json`, `styles.css`, `versions.json`).
-2. Создайте в vault папку плагина и скопируйте туда **четыре файла** плагина:
+1. Распакуйте архив. Внутри — папка `2ESDS-Android-install/2esds/` с файлами плагина
+   (`main.js`, `manifest.json`, `styles.css`, `versions.json`), а также `SHA256SUMS.txt`
+   (теперь соответствует именно этой сборке — F-M25 исправлен) и `INSTALL-ANDROID.txt`.
+2. Создайте в vault папку плагина и скопируйте туда **четыре файла** плагина из
+   `2ESDS-Android-install/2esds/`:
    - Android/Desktop путь: `<vault>/.obsidian/plugins/2esds/`
    - (создайте `plugins/2esds/`, если их нет)
 3. В Obsidian: **Настройки → Сторонние плагины** — выключите «Ограниченный режим»
@@ -39,8 +44,8 @@
 4. Нажмите «Перезагрузить плагины» (или перезапустите Obsidian).
 5. Включите **2ESDS** в списке сторонних плагинов.
 
-Примечание: вложенный в архив `SHA256SUMS.txt` описывает устаревшую dist-сборку (F-M25) —
-для проверки используйте SHA256SUMS-CYCLE5.txt (см. суммы в разделе 2 инструкции к пакету).
+Встроенная проверка сумм внутри пакета: из `2ESDS-Android-install/2esds/` выполните
+`sha256sum -c ../SHA256SUMS.txt` — все четыре файла должны ответить `OK` (F-M25 исправлен).
 
 ## 5. Проверка успешной установки
 

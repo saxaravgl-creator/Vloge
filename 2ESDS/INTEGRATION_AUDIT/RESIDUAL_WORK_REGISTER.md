@@ -48,3 +48,11 @@ Append-only реестр честных остатков. Статусы: NOT_IM
 | RW-07 | Точная диагностика: файлы workflows есть даже на дефолтной ветке форка, но Actions на форке отключены по умолчанию → GitHub не регистрирует ни одного workflow (total_count 0, runs 0) | BLOCKED (fork Actions) | Действие владельца: Settings → Actions → General → Allow all actions; [CYCLE_5_REPORT, §5](CYCLE_5_REPORT_2026-12-10_FINAL_HANDOFF.md) |
 | RW-08 | dist/2esds/main.js не тронут (`d0191143…`); противоречие с корневым main.js снято как раздельные артефакты | ACCEPTED (owner-authorized) | [CYCLE_5_REPORT, §6](CYCLE_5_REPORT_2026-12-10_FINAL_HANDOFF.md) |
 | RW-10 | Пакет опубликован как файл репозитория отчётов Vloge — НЕ Release, НЕ Tag (запрет ТЗ §3.6 соблюдён) | ACCEPTED (honest boundary) | [PACKAGE/2ESDS-Android-install-0.1.3.zip](../PACKAGE/2ESDS-Android-install-0.1.3.zip) |
+
+## Amendment 5 (2026-12-10 — цикл 6: F-M25 исправлен)
+
+| ID | Изменение | Статус | Доказательство |
+|---|---|---|---|
+| RW-05 | Пакет актуализирован: пересобран из HEAD `1a95048` со свежим SHA256SUMS.txt (F-M25 CLOSED) и канонической раскладкой `2esds/`; ZIP `322688ea…0423b` (3 метода), структура/diff -r/внутренняя проверка сумм — OK; опубликован и сверен с GitHub (обратное чтение ZIP по SHA-256) | DEFERRED_BY_OWNER — готов к установке | [SHA256SUMS-CYCLE6](../PACKAGE/SHA256SUMS-CYCLE6.txt), [CYCLE_6_REPORT](CYCLE_6_REPORT_2026-12-10_FM25_FIXED.md) |
+| RW-06 | Окончательный запрос владельцу: вставить блок в PR #28 или выдать роль triage+; нехватка прав указана точно (`{pull:true, push:false, triage:false}`) | BLOCKED (permission) | [OWNER_ACTIONS_RW06_RW07](OWNER_ACTIONS_RW06_RW07_2026-12-10.md) |
+| RW-07 | Короткая инструкция владельцу: включить Actions на форке (Settings → Actions → Allow all) + первый запуск ci.yml; CI не объявляется работающим до реального запуска (0 runs) | BLOCKED (fork Actions) | [OWNER_ACTIONS_RW06_RW07](OWNER_ACTIONS_RW06_RW07_2026-12-10.md) |
