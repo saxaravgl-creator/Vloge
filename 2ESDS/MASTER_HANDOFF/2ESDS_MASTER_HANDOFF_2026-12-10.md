@@ -813,3 +813,48 @@ The ZIP hash and official-source links are recorded in [SHA256SUMS-OFFICIAL-DELI
 - Stage 8, releases and tags remain out of scope and were not started.
 
 **Final consolidation outcome:** one official product repository, one canonical installable branch (`MyFajr/2esds:delivery/android-installable`), one reproducibly verified version 0.1.3 ZIP and one updated owner installation guide. Only real device/host QA and the explicitly listed audit evidence gaps remain.
+
+### 19.6 Post-consolidation UI / navigation repairs — 2026-12-10
+
+The follow-up UI repair work is now merged into the official product branch `MyFajr/2esds:delivery/android-installable`. These commits supersede the earlier 19.2–19.4 package evidence and old installer ZIP hash above; the earlier entries remain historical checkpoints.
+
+**Merged implementation PRs**
+- [PR #36 — complete Stage 1–7 navigation, settings and backup UI paths](https://github.com/MyFajr/2esds/pull/36); squash merge: `c76328557b99e63e247c7fa6a31dc568ff68ec73`.
+- [PR #37 — guard all imports and preserve nested navigation context](https://github.com/MyFajr/2esds/pull/37); squash merge / final delivery HEAD: `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
+
+**Changes now in official delivery**
+- Navigation uses a semantic `nav` landmark and `aria-current="page"` rather than an incomplete ARIA tab pattern.
+- Responsive navigation adapts to available container width: bottom navigation on narrow panes, a compact side rail at medium widths and an expanded side navigation on wide panes.
+- The active Palette/Background destination remains highlighted across nested category, search, details, editor and selection routes.
+- Menu now exposes scoped Palette ZIP, Background ZIP and complete mixed-package ZIP import, library export, backup creation, guarded restore preview/confirmation, Trash, activity, operation report, diagnostics and host-managed hotkeys.
+- Home ZIP import now dispatches the complete mixed-package action rather than silently importing palettes only.
+- Persisted preferences are surfaced for each library: density, item sort, category sort and search scope; category ordering and library-wide search are applied by the renderer.
+- Backup restore is presented as inspect → explicit Replace confirmation; the existing handler confirmation gate remains authoritative.
+- Trash-open feedback now counts the same global mixed-type inventory displayed by the Trash route.
+- All three import scopes (Palette, Background, bundle) are registered as persistent-write actions and are disabled without durable storage.
+- Package workflow refresh/verification was extended for the authorized integration branch path so generated output and checksums are not left stale.
+
+**Exact-SHA verification**
+- PR #36 CI: [run 48543381805](https://github.com/MyFajr/2esds/actions/runs/48543381805) — 98 test files / 1,100 tests passed; Package: [run 48543381808](https://github.com/MyFajr/2esds/actions/runs/48543381808) — SUCCESS.
+- PR #37 CI: [run 48544896402](https://github.com/MyFajr/2esds/actions/runs/48544896402) — 98 test files / 1,103 tests passed; Package: [run 48544896396](https://github.com/MyFajr/2esds/actions/runs/48544896396) — SUCCESS.
+- Final official post-merge CI on `11b0c3b...`: [run 48545220330](https://github.com/MyFajr/2esds/actions/runs/48545220330) — SUCCESS, 98 test files / 1,103 tests.
+- Final official post-merge Package: [run 48545220405](https://github.com/MyFajr/2esds/actions/runs/48545220405) — SUCCESS; exact branch build, manifest/version, dist inventory, source reproducibility, SHA-256, six-entry ZIP integrity and artifact upload all passed.
+- Final artifact: [Package artifact 16405856406](https://github.com/MyFajr/2esds/actions/runs/48545220405/artifacts/16405856406).
+
+**Current official installable ZIP**
+- [Download version 0.1.3](https://raw.githubusercontent.com/MyFajr/2esds/delivery/android-installable/dist/2ESDS-Android-install-0.1.3.zip).
+- Final delivery HEAD: `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
+- Installer ZIP SHA-256: `e69b78c4b7c73f67f0e6fe691ecee8dbff473183c8ff3880f9d3490d345cc315`.
+- Embedded SHA-256 verification: all five entries returned OK; `unzip -t` passed; exact installer archive contains six expected entries.
+- Manifest readback: ID `2esds`, version `0.1.3`, min Obsidian `1.5.0`, `isDesktopOnly: false`.
+
+The current per-file and installer checksums are recorded in [SHA256SUMS-OFFICIAL-DELIVERY-2026-12-10.txt](../PACKAGE/SHA256SUMS-OFFICIAL-DELIVERY-2026-12-10.txt). The owner install guide was updated to this final delivery HEAD and checksum: [INSTALL-OWNER-2026-12-10.md](../PACKAGE/INSTALL-OWNER-2026-12-10.md).
+
+### 19.7 Acceptance boundary remains unchanged
+
+The targeted UI repair findings listed above are closed in code and covered by CI. This does **not** close the separate exhaustive audit requirements:
+- Full atomic row-per-requirement enumeration across all 236 archived source documents remains **PARTIAL**.
+- Full UI entry → handler/use case → persistence → authoritative reload → feedback/confirmation/cancel/undo proof for all 121 canonical actions remains **PARTIAL**.
+- Physical Android/Desktop Obsidian host QA remains **NOT RUN / OWNER-DEFERRED**.
+- Stage 1–7 therefore remain **NOT CERTIFIED COMPLETE**. Stage 8, releases and tags remain out of scope.
+
