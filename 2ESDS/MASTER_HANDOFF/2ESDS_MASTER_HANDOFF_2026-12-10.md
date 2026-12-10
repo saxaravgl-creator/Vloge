@@ -729,3 +729,87 @@ The reported local `npm run check:full` result remains 98 test files / 1093 test
 - Owner installation/runtime QA (RW-05), exhaustive source-document atomic enumeration and the full UI-to-handler-to-persistence-to-feedback evidence for all 121 applicable action paths remain open. Stage 1–7 remains **NOT CERTIFIED COMPLETE**.
 
 **Audit outcome:** one coherent installable product candidate exists on Mistral; official primary-branch consolidation and merge have **NOT** been executed.
+
+
+---
+
+## 19. Final consolidation into the official product repository — 2026-12-10
+
+This section records the completed fork and upstream integration. It supersedes earlier planned/not-executed consolidation statements in §17–§18. Historical snapshots remain intact.
+
+### 19.1 Official product branches and merges
+
+The product remains a single Obsidian plugin repository with one canonical installable distribution line: `MyFajr/2esds:delivery/android-installable`.
+
+| Repository / branch | Final observed HEAD | Meaning |
+|---|---|---|
+| `saxaravgl-creator/2esds:delivery/android-installable` | `9f7438fe41eb4a823f04a6833a35832d915ad92d` | Fork delivery branch after PR #2 merge |
+| `MyFajr/2esds:delivery/android-installable` | `39c6330ee8546a7c65d262f2f8c25d1975150d69` | Official product delivery branch after PR #35 merge |
+
+Completed integrations:
+- Fork PR [#2](https://github.com/saxaravgl-creator/2esds/pull/2): MERGED into fork `delivery/android-installable`; merge commit `9f7438fe41eb4a823f04a6833a35832d915ad92d`; 385 commits preserved by merge commit.
+- Official upstream PR [#35](https://github.com/MyFajr/2esds/pull/35): MERGED from fork delivery into `MyFajr/2esds:delivery/android-installable`; merge commit `39c6330ee8546a7c65d262f2f8c25d1975150d69`; 386 commits in PR history.
+- Earlier upstream PR [#28](https://github.com/MyFajr/2esds/pull/28): GitHub marked it CLOSED / MERGED when its feature-branch head was included in the consolidated PR #35 history. It was not separately integrated as a competing implementation.
+- Fork PR #1 in `saxaravgl-creator/2esds` remains a separate documentation/coordination PR; it is not product source.
+- Vloge remains the evidence/documentation repository, not a second plugin source repository.
+
+The repository default branch `foundation/phase-1-project-foundation` was not rewritten. The canonical installable product line is explicitly `delivery/android-installable`; do not mistake the historical foundation default for the current Android-installable delivery branch. No force-push, history rewrite, branch deletion, release or tag occurred.
+
+### 19.2 Exact-SHA CI and Package evidence
+
+All four fork PR/push checks passed on implementation HEAD `60db0c8c3c29ebe9161284d2ce2a31e1ed126eea`:
+- [Fork CI PR — run 48526772730](https://github.com/saxaravgl-creator/2esds/actions/runs/48526772730): SUCCESS, 98 test files / 1096 tests.
+- [Fork Package PR — run 48526772594](https://github.com/saxaravgl-creator/2esds/actions/runs/48526772594): SUCCESS.
+- [Fork CI push — run 48526763269](https://github.com/saxaravgl-creator/2esds/actions/runs/48526763269): SUCCESS.
+- [Fork Package push — run 48526763273](https://github.com/saxaravgl-creator/2esds/actions/runs/48526763273): SUCCESS.
+
+Fork post-merge exact target `9f7438fe...`:
+- [Fork CI — run 48527138269](https://github.com/saxaravgl-creator/2esds/actions/runs/48527138269): SUCCESS.
+- [Fork Package — run 48527138058](https://github.com/saxaravgl-creator/2esds/actions/runs/48527138058): SUCCESS.
+
+Official upstream PR #35 exact head `9f7438fe...`:
+- [Upstream CI PR — run 48527361220](https://github.com/MyFajr/2esds/actions/runs/48527361220): SUCCESS, 98 test files / 1096 tests.
+- [Upstream Package PR — run 48527360874](https://github.com/MyFajr/2esds/actions/runs/48527360874): SUCCESS.
+
+Official upstream post-merge exact HEAD `39c6330...`:
+- [Upstream CI push — run 48527574129](https://github.com/MyFajr/2esds/actions/runs/48527574129): SUCCESS, 98 test files / 1096 tests.
+- [Upstream Package push — run 48527572356](https://github.com/MyFajr/2esds/actions/runs/48527572356): SUCCESS. It rebuilt from source and verified manifest/version consistency, dist inventory, source reproducibility, all SHA-256 checksums, the six-entry ZIP structure and ZIP entry integrity.
+
+### 19.3 Official installable ZIP and independent checksum verification
+
+Current package path on the official product branch:
+- [Download 2ESDS Android install 0.1.3](https://raw.githubusercontent.com/MyFajr/2esds/delivery/android-installable/dist/2ESDS-Android-install-0.1.3.zip)
+- [Official product branch](https://github.com/MyFajr/2esds/tree/delivery/android-installable)
+- [Official Package run / artifact — 16397556723](https://github.com/MyFajr/2esds/actions/runs/48527572356/artifacts/16397556723)
+
+Manifest readback on the official branch:
+- ID `2esds`; version `0.1.3`; min Obsidian `1.5.0`; `isDesktopOnly: false`.
+
+The exact installer ZIP was extracted from the successful official Package artifact and independently checked in the working environment:
+- Installer ZIP SHA-256: `89a1fcfe9d04fbabbb635b0f7ea93ecead24e132c4513ecbf1e2147500fb53fa`.
+- `unzip -t`: no errors.
+- Exactly six package entries; canonical layout `2ESDS-Android-install/2esds/{main.js,manifest.json,styles.css,versions.json}` plus `SHA256SUMS.txt` and `INSTALL-ANDROID.txt`.
+- `sha256sum -c dist/SHA256SUMS.txt`: all five listed files returned OK (`main.js`, manifest, CSS, versions and install instructions).
+
+The ZIP hash and official-source links are recorded in [SHA256SUMS-OFFICIAL-DELIVERY-2026-12-10.txt](../PACKAGE/SHA256SUMS-OFFICIAL-DELIVERY-2026-12-10.txt). The owner install guide was updated to use the official upstream URL, current hash and correct internal checksum working directory: [INSTALL-OWNER-2026-12-10.md](../PACKAGE/INSTALL-OWNER-2026-12-10.md). These replace the old Cycle 6/Vloge ZIP as the current installation reference; Cycle 6 records remain historical evidence.
+
+### 19.4 Code and architecture work included in the consolidated product
+
+- CI workflow filters now cover `delivery/**` and Mistral integration branches.
+- Package workflow refreshes generated artifacts for the authorized Mistral PR path and formats the affected source/documentation files.
+- ADR-022 records the chosen feature-oriented modular monolith: one plugin/repository/bundle/package, explicit typed module boundaries, pure core, one composition root, Obsidian/persistence adapters and lifecycle-owned resources.
+- The missing Trash UI route was implemented: list, restore, per-record permanent-delete confirmation and clear-all confirmation. Mutations dispatch canonical actions; the view does not write repositories directly.
+- Keyboard focus is moved into confirmation, restored on cancel, and returned to the Trash heading after successful operations.
+- UI-harness coverage includes open/list/restore, permanent delete and cancel, empty Trash and cancel, and focus restoration.
+- Existing action confirmation gates remain in force for permanent delete and version restore.
+
+### 19.5 Remaining boundaries — no completion overclaim
+
+- Physical Obsidian Android/Desktop installation and host QA: **NOT RUN / DEFERRED to owner**. This is intentionally the remaining owner-side step.
+- Full atomic one-row-per-paragraph/bullet/table requirement enumeration across all 236 archived source documents: **PARTIAL**.
+- Full applicable end-to-end UI-entry → capability/input → handler/use case → persistence → authoritative reload → feedback/confirmation/cancel/undo/retry/accessibility proof for all 121 canonical actions: **PARTIAL**.
+- F06 schema-to-source exhaustive mapping, some Gallery/Preview parity, icon-to-min-host-version mapping and remaining audit items continue to need evidence reconciliation as tracked in the residual/findings registers.
+- Therefore **Stage 1–7 remain NOT CERTIFIED COMPLETE**. The product source consolidation and exact-SHA package checks passed; that is not equivalent to completion of every audit acceptance criterion.
+- Stage 8, releases and tags remain out of scope and were not started.
+
+**Final consolidation outcome:** one official product repository, one canonical installable branch (`MyFajr/2esds:delivery/android-installable`), one reproducibly verified version 0.1.3 ZIP and one updated owner installation guide. Only real device/host QA and the explicitly listed audit evidence gaps remain.
