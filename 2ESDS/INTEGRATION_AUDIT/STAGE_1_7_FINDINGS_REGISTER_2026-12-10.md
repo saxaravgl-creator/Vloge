@@ -13,3 +13,11 @@
 
 No P0 findings. No open P1 findings. No fake-success path, dead control or misleading message remains in the
 audited surface (the fix for F-M2 removed the one dispatch-without-confirmation dead-end).
+
+## Amendment (2026-12-10, later same day)
+
+| ID | Severity | Finding | Status | Fix / closure evidence |
+|---|---|---|---|---|
+| F-M9 | Process | PR #28 (upstream MyFajr/2esds, author MyFajr) description update per §15.12 | **BLOCKED (permission)** | `UpdatePullRequest` denied for saxaravgl-creator; evidence recorded as a PR comment instead: [PR #28 comment](https://github.com/MyFajr/2esds/pull/28#issuecomment-7575030259) |
+| F-M10 | Process | Live CI/Package on `bac89bd` | **BLOCKED (fork Actions)** | Fork `saxaravgl-creator/2esds` has Actions enabled but zero registered workflow runs; workflow_dispatch 404 (workflows not registered on the fork), synchronize push `1c3818b` did not register/run any workflow. Local `npm run check:full` + `validate` PASS at `bac89bd` remain the exact-SHA evidence; CI will be meaningful on the upstream repo where Actions is active |
+| F-M11 | Info | Implementation PR published | **DONE** | [saxaravgl-creator/2esds#2](https://github.com/saxaravgl-creator/2esds/pull/2) — draft, base `delivery/android-installable`, head `mistral/stage-1-7-completion` (`bac89bd` + empty `1c3818b` re-trigger attempt); OPEN, not merged |

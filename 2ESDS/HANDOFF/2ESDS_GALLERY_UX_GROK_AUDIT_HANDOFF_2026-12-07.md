@@ -1124,3 +1124,10 @@ audit and recursive completion cycle. Nothing above this section was rewritten.
 If interrupted: the branch push and draft PR (base `delivery/android-installable`) are the next READY actions;
 then record live CI/Package on `bac89bd` in the index deliverable, attempt PR #28 description update, and keep
 PR #28 OPEN. No merge, no tag, no Stage 8, no default-branch push, no force-push, no branch deletion.
+
+### 9.5 Amendment (2026-12-10, later same day — new owner token, append-only)
+
+- Implementation PR published: [saxaravgl-creator/2esds#2](https://github.com/saxaravgl-creator/2esds/pull/2) — draft, base `delivery/android-installable`, head `mistral/stage-1-7-completion` @ `bac89bd`. OPEN, not merged.
+- PR #28 description update (§15.12): DENIED (`UpdatePullRequest` permission — PR author is MyFajr). Evidence recorded as a PR comment: [PR #28 comment](https://github.com/MyFajr/2esds/pull/28#issuecomment-7575030259). PR #28 remains OPEN / NOT MERGED, head/base unchanged.
+- Live CI on `bac89bd`: BLOCKED — fork Actions has zero registered workflow runs; dispatch and synchronize (`1c3818b`) did not produce runs. Exact-SHA verification remains the local `check:full` PASS (97 files / 1081 tests) + `validate` (Package OK 2esds@0.1.3).
+- Findings register amended (F-M9, F-M10, F-M11). Resume point unchanged: keep PRs OPEN; no merge, no tag, no Stage 8, no default-branch push, no force-push, no branch deletion.
