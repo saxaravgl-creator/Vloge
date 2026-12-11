@@ -1187,3 +1187,88 @@ Do a small POC before adopting any new dependency. Pin versions, keep lockfile c
 5. Провести real Obsidian Desktop trusted-input smoke test в изолированном профиле/temporary vault, когда доступна установленная Desktop среда; до этого Desktop gate остаётся NOT VERIFIED.
 6. Затем продолжить W1/W2 и формировать атомарную requirements/action/evidence matrix, не подменяя её общими процентами или историческими CI результатами.
 
+
+
+---
+
+## 37. Дополнительный Stage 7 аудит: scoped ZIP import / PR #39 (2026-12-11)
+
+**Workstream:** W6 — Stage 7 import/persistence; UI-origin integration coverage.  
+**Finding severity:** P0 data-integrity defect + P2 scoped wizard UX defect.  
+**Source baseline:** `MyFajr/2esds:delivery/android-installable`, SHA `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
+
+### 37.1 Reproduced P0 — type-scoped ZIP replace could delete the other library
+
+The actual registered actions `action.import.palette` and `action.import.background` narrow the imported records to the selected type, but the replace path then passed that partial snapshot to `commitPreparedImport(..., mode: "replace")`. The repository's replace operation is library-global. Therefore importing Background could delete existing Palette data (and vice versa) while the action returned a success feedback.
+
+**Reproducer result before fix:**
+- Existing library contained `KEEP-PALETTE`.
+- Importing a Background-only ZIP through the registered `action.import.background` in replace mode returned `tone: success`.
+- Actual post-import Palette list was empty; imported Background was present.
+
+This was a real UI-action dispatch against the project UI runtime and ZIP encoder, not a direct call to the repository method.
+
+### 37.2 Implemented fix submitted for review (not merged)
+
+A focused branch was created in the owner's fork from the exact official baseline:
+- Fork branch: `saxaravgl-creator/2esds:fix/stage7-scoped-import-replace-preserve-other-library`.
+- Official base SHA: `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
+- Latest PR head SHA at this checkpoint: `76063bdfcb1fd76ce4bc9a0f44ce2f3ec20fd5e1`.
+- Draft upstream PR: [#39 — preserve other library on scoped ZIP replace](https://github.com/MyFajr/2esds/pull/39).
+- PR status: OPEN / DRAFT / NOT MERGED; GitHub reports mergeable, but this is not CI approval.
+
+The new helper constructs a replacement snapshot by combining:
+- all existing records outside the selected Palette/Background scope;
+- incoming records/categories inside the selected scope;
+- existing non-target recents, preferences, trash metadata, activity history, object versions and undo/redo entries;
+- incoming metadata belonging to the selected scope.
+
+It then uses the existing import/validation/persistence pipeline. Full-bundle replace remains unchanged.
+
+### 37.3 P0 regression tests and after-fix runtime evidence
+
+Added two integration tests through registered canonical UI actions:
+1. Background replace must preserve Palette records, categories, recents and preferences while replacing only Background data.
+2. Palette replace must preserve Background records, categories, recents and preferences while replacing only Palette data.
+
+**After-fix runtime reproduction:** the same Background ZIP now returns success while retaining `KEEP-PALETTE`, retaining its Palette category, importing `IMPORT-BG`, removing only the old Background data, keeping Palette preference `compact` and applying incoming Background preference `large`.
+
+### 37.4 Additional P2 — typed merge selection wizard showed the wrong library
+
+Before fix, `runScopedImport` invoked `reviewImportEntries` with every package record in the ZIP even for Palette-only or Background-only actions. The code filtered the chosen keys only after the user completed the wizard. In a mixed ZIP, the Palette wizard therefore displayed Background items/categories which would subsequently be ignored.
+
+The selection list is now filtered by the requested scope before the modal opens. Added a third UI-action integration test with a mixed ZIP; the Palette wizard was offered only Palette items and Palette categories, and only the Palette was imported.
+
+**After-fix UI-runtime check:** captured modal input categories were exactly `["palette", "palette"]`; resulting Palette list contained `VISIBLE-PALETTE`; Background list remained empty.
+
+### 37.5 Validation and CI status — no false PASS
+
+- Targeted source TypeScript check passed: `tsc --noEmit -p /tmp/2esds-audit-tsconfig.json`.
+- Targeted integration-test TypeScript check passed with the local Vitest type stub: `tsc --noEmit -p /tmp/2esds-audit-test-tsconfig.json`.
+- Manual UI-runtime reproducers passed for both the P0 data-preservation fix and P2 wizard-scope fix.
+- Full Vitest / `check:full` still not run: dependencies cannot be restored because npm registry DNS returned `EAI_AGAIN registry.npmjs.org`; local Vitest binary is unavailable.
+- GitHub Actions for PR #39 were created but ended `action_required` (run IDs `48712112402` and `48712112429`); check suites have no check runs. This is a pending repository approval gate, **not a passing or failing test result**.
+- No merge, package refresh, or installable artifact rebuild is claimed.
+
+### 37.6 Status and next steps
+
+| Item | Status |
+|---|---|
+| P0 scoped replace data-loss defect | FIX IMPLEMENTED IN DRAFT PR; awaiting CI |
+| P0 bidirectional regression tests | ADDED; full Vitest not run |
+| P2 typed merge wizard scope defect | FIX IMPLEMENTED IN DRAFT PR; targeted runtime verified |
+| P2 wizard regression test | ADDED; full Vitest not run |
+| PR #39 | OPEN / DRAFT / NOT MERGED |
+| Exact-SHA CI / Package | BLOCKED pending GitHub Actions approval |
+| Stage 7 overall | PARTIAL / NOT CERTIFIED |
+| Master Stage 1–7 overall | NOT CERTIFIED |
+
+Next actions:
+1. Obtain the repository maintainer's approval for the pending GitHub Actions run on PR #39.
+2. Run the full CI and Package jobs on the exact latest PR head; fix any failures and refresh the PR head as needed.
+3. Do not merge until exact-SHA checks pass and the diff is reviewed.
+4. Continue remaining Stage 7 audits (mixed bundle, conflict/selection edge cases, background visibility after import/reload, trash/version/activity scope) and then resume W1/W2 requirement atomization and UI/host testing.
+5. Keep the earlier Grok findings from section 36 open: outdated `main.js` in Grok ZIP, incomplete RU strings, unchanged English Obsidian ZIP wizard and missing Workspace regression test.
+
+**No claim of Stage 7 or Stage 1–7 completion is made.**
+
