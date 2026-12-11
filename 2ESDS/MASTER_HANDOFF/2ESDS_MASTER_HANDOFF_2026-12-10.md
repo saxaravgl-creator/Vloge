@@ -858,3 +858,639 @@ The targeted UI repair findings listed above are closed in code and covered by C
 - Physical Android/Desktop Obsidian host QA remains **NOT RUN / OWNER-DEFERRED**.
 - Stage 1–7 therefore remain **NOT CERTIFIED COMPLETE**. Stage 8, releases and tags remain out of scope.
 
+---
+
+## 20. Новое owner-authorized задание — Gallery UX, preview, ZIP import и сквозной UI QA (2026-12-11)
+
+Владелец передал новые воспроизводимые проблемы по библиотеке 2ESDS и двум скриншотам Palette Library / details-preview. Новое задание создано и является следующим активным follow-up после финальной установки Stage 1–7 в official delivery branch.
+
+**Task:** [2ESDS_GALLERY_UX_INTERACTION_IMPORT_LOCALIZATION_REMEDIATION_2026-12-11.md](https://github.com/saxaravgl-creator/Vloge/blob/coordination/2esds-stage1-7-30pct-2026-12-11/2ESDS/EXECUTION_TASKS/2ESDS_GALLERY_UX_INTERACTION_IMPORT_LOCALIZATION_REMEDIATION_2026-12-11.md)
+
+**Продуктовый baseline при создании задания:**
+- MyFajr/2esds, delivery/android-installable.
+- HEAD: 11b0c3b683bafc0e26bb9038f0539a0cc0334743.
+- Версия 0.1.3.
+- Exact-SHA CI PASS: 98 test files / 1,103 tests — https://github.com/MyFajr/2esds/actions/runs/48545220330.
+- Exact-SHA Package PASS — https://github.com/MyFajr/2esds/actions/runs/48545220405.
+- PR #36 и #37 merged; эти результаты являются baseline, а не доказательством устранения новых замечаний.
+
+**Новые направления remediation:**
+1. Gallery-style Palette и Background catalogs: категории как визуальные папки, индивидуальные карточки, объекты без категории.
+2. Большой полноценный preview с семантическими цветами и Callouts, Previous/Next/Apply/Favorite/Trash/Close.
+3. Реальная сортировка, отдельные режимы Grid/List и density; стабильное сохранение query/filter/selection state.
+4. Checkbox у каждой Palette/Background в любое время; открытие preview по нажатию на тело карточки.
+5. Переработка внутренней bottom navigation 2ESDS.
+6. Открытие 2ESDS в центральной вкладке Obsidian, а не в правой sidebar. В коде baseline обнаружен путь activateMainView(), который сначала запрашивает getRightLeaf(false); новая задача требует исправить его.
+7. Полная русская локализация видимого UI, включая ZIP/nested ZIP wizard и feedback.
+8. Сквозная проверка import → repository → durable storage → authoritative reload → catalog display, в особенности для Background.
+9. UI-origin E2E/DOM/integration tests для всех применимых controls; одного наличия Action ID/handler недостаточно.
+
+**Отдельный тестовый ZIP:** 15 разных Palette + 3 Palette categories (две непустые, одна пустая) + 1 Background. SHA-256: 98d8f279ed15040494b297a0584fc15c5167e6859d52f30b90109c2ba1118635. Архив создан в формате 2ESDS ZIP; все записи и package checksums сверены при генерации. Fixture предназначен для воспроизводимой проверки каталога, сортировки, категорий, selection и импорта обоих типов.
+
+**Граница QA:** физические Android/Desktop Obsidian проверки владельца явно исключены из новой задачи и не являются блокером. Выполняются source, unit, integration, DOM/UI-harness, accessibility-structure и responsive simulation tests. Нельзя выдавать их за проверку реального host/device.
+
+**Текущий статус:** ТЗ опубликовано; remediation implementation ещё не выполнялась в рамках этого задания. Следующий исполнитель начинает с live re-fetch delivery HEAD, воспроизводит проблемы на fixture, реализует исправления и публикует evidence/PR. Не объявлять Stage 1–7 полностью сертифицированными на основании предыдущего CI.
+
+
+
+---
+
+## 21. Единое мастер-ТЗ Stage 1–7 и AI-driven Desktop E2E — 2026-12-11
+
+**Новый главный execution task:** [2ESDS_MASTER_STAGE_1_7_REQUIREMENT_RECONCILIATION_AI_DESKTOP_E2E_REMEDIATION_2026-12-11.md](https://github.com/saxaravgl-creator/Vloge/blob/coordination/2esds-stage1-7-30pct-2026-12-11/2ESDS/EXECUTION_TASKS/2ESDS_MASTER_STAGE_1_7_REQUIREMENT_RECONCILIATION_AI_DESKTOP_E2E_REMEDIATION_2026-12-11.md)
+
+Task ID: 2ESDS-MASTER-STAGE-1-7-RECONCILIATION-AI-DESKTOP-E2E-2026-12-11  
+Task creation commit: c60c008ee7954793df75ba8920edda11f61f2912  
+Task scope: full atomic Stage 1–7 requirements reconciliation, confirmed product fixes, AI-driven UI testing, isolated real Obsidian Desktop E2E, Gallery/Preview repair, persistence and ZIP verification, localization, evidence and final exact-SHA certification.
+
+### 21.1 Live baseline revalidation
+
+- Canonical product: MyFajr/2esds.
+- Canonical branch: delivery/android-installable.
+- Live HEAD re-read at task preparation: 11b0c3b683bafc0e26bb9038f0539a0cc0334743.
+- This exact product baseline is version 0.1.3.
+- Baseline CI: 98 test files / 1,103 tests, SUCCESS — https://github.com/MyFajr/2esds/actions/runs/48545220330.
+- Baseline Package: SUCCESS — https://github.com/MyFajr/2esds/actions/runs/48545220405.
+- PR #36 and #37 are merged.
+- Old CI/Package results are baseline only. Any implementation change requires new exact-SHA evidence.
+
+### 21.2 Primary-source coverage
+
+The Vloge handoff references an inventory of 236 source documents in MyFajr/TZ/2ESDS:
+[236-source-document inventory](https://github.com/saxaravgl-creator/Vloge/blob/coordination/2esds-stage1-7-30pct-2026-12-11/2ESDS/MASTER_HANDOFF/2ESDS_SOURCE_DOCUMENT_INVENTORY_2026-12-10.md).
+
+The new master task requires:
+- classify every source file by authority and type;
+- read primary requirements and owner decisions for Stages 1–7;
+- enumerate every active normative sentence, bullet, table row, invariant, prohibition and acceptance criterion atomically;
+- map each atomic requirement to source anchor, code, test, exact SHA and evidence;
+- keep historical report claims separate from normative requirements;
+- distinguish PASS / FAIL / PARTIAL / NOT TESTED / BLOCKED / NOT APPLICABLE / CONFLICT;
+- never mark a user-facing requirement PASS because a button/handler exists or because unit tests/CI are green.
+
+### 21.3 AI-driven QA and real Obsidian Desktop
+
+The new master task makes a multi-layer QA system mandatory:
+- static and architecture tests;
+- unit tests;
+- repository/adapter contract tests;
+- DOM/UI behavior tests;
+- real Obsidian Desktop integration tests in a temporary isolated vault/profile;
+- visual, responsive and accessibility checks;
+- full ZIP/persistence/backup/recovery round-trip;
+- full regression after each remediation.
+
+Primary candidate harness: obsidian-integration-testing:
+https://mnaoumov.dev/obsidian-integration-testing/guides/getting-started/
+
+Supporting guides:
+- trusted user input: https://mnaoumov.dev/obsidian-integration-testing/guides/user-input/
+- AI agent driving Obsidian: https://mnaoumov.dev/obsidian-integration-testing/guides/agents/
+- isolated vault fixtures: https://mnaoumov.dev/obsidian-integration-testing/guides/vaults/
+- failure screenshots/state artifacts: https://mnaoumov.dev/obsidian-integration-testing/guides/failure-artifacts/
+
+The research confirms a real Obsidian App/Vault/Workspace test path without mocks, isolated temporary profile/vault support and the ability for an agent to inspect, click, type and screenshot the application. The current guide documents Node.js 22+ and an installed Obsidian Desktop app. Tool version and integration with this repo's Vitest/build config must be proven by a small committed POC before broad adoption.
+
+**Trusted-input rule:** untrusted DOM dispatchEvent keyboard/mouse events and direct handler calls are not sufficient proof of a real UI interaction. At least one genuine trusted-input path is required for every tested interaction class. Exploratory agent steps must be converted into repeatable committed tests.
+
+Playwright is supplementary for DOM/browser-rendered components, isolated preview surfaces, visual tests and traces; it does not replace real Obsidian host integration:
+https://playwright.dev/docs/trace-viewer
+
+WDIO Obsidian Service remains an optional alternative only if a specific coverage gap justifies it:
+https://webdriver.io/docs/wdio-obsidian-service
+
+### 21.4 Device/environment boundary
+
+- Real Obsidian Desktop integration is now IN SCOPE, but only in a controlled temporary test profile and disposable vault.
+- Do not use the owner's normal Obsidian profile, real vault, notes, settings or plugin data.
+- The owner does not have to install intermediate builds or manually click controls.
+- Physical Android device, owner's phone and owner's own desktop vault are NOT required for this task.
+- Android testing remains a separate later owner-side activity.
+- If the test runner cannot launch Obsidian Desktop, report the exact environment blocker and leave the real-host gate NOT VERIFIED. Do not silently substitute mocked tests.
+
+### 21.5 Gallery/Preview and product repair
+
+The task incorporates the previous Gallery UX follow-up and adds broader Stage 1–7 conformance. Required UX areas include:
+- category folders, individual Palette/Background cards and uncategorized objects;
+- real Grid/List and density changes;
+- correct item and category sorting, filters and query;
+- always-available checkbox selection;
+- large Palette/Background preview, semantic roles, supported Callouts and Previous/Next/Apply/Favorite/Trash/Close;
+- improved internal 2ESDS navigation;
+- opening the plugin in Obsidian central/root workspace;
+- full Russian UI strings;
+- ZIP import/readback, especially Background visibility;
+- durable save, restore and recovery verification.
+
+Existing 15-Palette + 3-category + 1-Background fixture remains a required import test input:
+SHA-256 98d8f279ed15040494b297a0584fc15c5167e6859d52f30b90109c2ba1118635.
+
+### 21.6 Supersession and task priority
+
+The new master task is now the primary execution instruction for the next implementation cycle. It incorporates:
+- 2ESDS_STAGE_1_7_FULL_UI_INTERACTION_AUDIT_AND_RECURSIVE_COMPLETION_2026-12-10.md;
+- 2ESDS_GALLERY_UX_INTERACTION_IMPORT_LOCALIZATION_REMEDIATION_2026-12-11.md;
+- the previously documented user-reported Gallery/Preview/import/localization defects;
+- the new real Obsidian Desktop AI-driven QA requirements.
+
+Those earlier task documents remain intact as history and detailed inputs. They are not competing instructions. Where an earlier task is narrower or conflicts with the new master plan, use the new master task while preserving all source owner-approved requirements.
+
+### 21.7 Current execution status
+
+- Master task: PUBLISHED and readback verification pending completion of this handoff update.
+- Product implementation of this new master scope: NOT STARTED by this documentation change.
+- Real Obsidian Desktop E2E POC: NOT RUN yet.
+- Atomic 236-source requirement reconciliation: NOT RUN yet.
+- Stage 1–7 certification: NOT CLAIMED.
+- Stage 8/release/tag: OUT OF SCOPE.
+
+The next executor starts from a fresh live read of the official product branch and performs W0 → W9 from the new master task. No stale source SHA, historical CI count or old PASS summary may be copied as current evidence.
+
+
+---
+
+## 22. Stage 7 scoped ZIP import and backup-integrity remediation checkpoint
+
+**Last updated:** 2026-12-11  
+**Execution task:** [Stage 1–7 requirement reconciliation / AI Desktop E2E remediation](../EXECUTION_TASKS/2ESDS_MASTER_STAGE_1_7_REQUIREMENT_RECONCILIATION_AI_DESKTOP_E2E_REMEDIATION_2026-12-11.md)  
+**Product repository:** `MyFajr/2esds`  
+**Canonical product baseline:** `delivery/android-installable` at `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
+
+### 22.1 Current implementation delivery
+
+A focused Stage 7 remediation set has been prepared on the product fork and submitted as **draft PR #39**:
+
+[PR #39 — Stage 7 scoped import and backup integrity fixes](https://github.com/MyFajr/2esds/pull/39)
+
+Checkpoint recorded in the execution task:
+- PR head: `398922eb2c33d8e990d86e9cbf65a673c6f81978`.
+- Base: `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
+- PR state: open, draft, not merged; mergeable at the recorded checkpoint.
+- Changed files: 8; additions: 1,965; deletions: 73.
+- Exact-head Actions runs `48718825109` and `48718824898` were `completed/action_required`; this is an approval gate, not a passing CI result. No full CI/Package success is claimed.
+
+The PR scope includes scoped ZIP replacement, typed import wizard state, backup history integrity, provenance/category hash readback, partial-import warning and one-shot commit behavior, ZIP export error feedback, nested ZIP failure handling, interrupted-import recovery, and import modal/commit race guards.
+
+### 22.2 Additional Stage 7 concurrency hardening
+
+Two concurrency areas were investigated and covered with focused integration/runtime checks:
+
+1. **Import workflow**
+   - Commit is blocked while entry-selection or conflict-resolution dialogs are open.
+   - Overlapping Inspect/modal actions are refused.
+   - Modal results are checked against the exact inspected operation after awaiting; stale results after Cancel/new Inspect are discarded.
+   - Duplicate Commit, Cancel and Inspect are blocked while the merge/replace chooser and durable commit are pending.
+   - Runtime-invalid import mode values are rejected.
+   - Regression tests cover late modal resolution after cancellation and duplicate actions during a pending mode chooser.
+
+2. **Backup restore**
+   - Duplicate Restore, Restore/Inspect, Backup/Create and backup cancel are blocked while restore persistence is pending.
+   - The guard is released in `finally`; unexpected persistence errors produce warning feedback and mark the session unhealthy because the durable outcome may be uncertain.
+   - A regression test holds `PluginDataHost.saveData()` and verifies that competing actions are rejected while the first restore completes to the expected backup snapshot.
+
+Focused runtime and strict source/test TypeScript checks were recorded as passing in the execution task. These checks are **not** a substitute for full Vitest, exact-head CI/Package or real Obsidian Desktop E2E.
+
+### 22.3 Evidence and limitations
+
+The detailed finding, implementation notes, regression scenarios, exact PR checkpoint and status matrix are recorded in Sections 52–53 of the execution task linked above. That execution task is the detailed evidence ledger; this master handoff is the navigation/status summary.
+
+Still outstanding:
+- repository maintainer approval for PR #39 Actions;
+- full exact-head CI and Package success;
+- review/fix of any CI failures and merge into the canonical product branch;
+- remaining Stage 7 recovery/failure permutations;
+- atomic reconciliation of all authoritative Stage 1–7 requirements;
+- real Obsidian Desktop isolated-vault E2E with trusted user input, visual/accessibility evidence and failure artifacts.
+
+**Status:** Stage 7 remediation is PARTIAL and awaiting CI/maintainer gate. Master Stage 1–7 is NOT CERTIFIED. No claim of merge, release, full regression pass or real Desktop E2E completion is made. Do not treat the fork PR or focused runtime checks as official delivery until the canonical repository contains the reviewed merge and exact-SHA evidence.
+
+---
+
+## 23. Исполнение первой 30%-й части оставшегося плана — checkpoint 2026-12-11
+
+Подробный отчёт: [2ESDS_STAGE_1_7_30PCT_EXECUTION_CHECKPOINT_2026-12-11.md](../EXECUTION_REPORTS/2ESDS_STAGE_1_7_30PCT_EXECUTION_CHECKPOINT_2026-12-11.md).
+
+**Выполнено в этом checkpoint:**
+- W0: live baseline, canonical branch/HEAD, PR #39 и exact-head Actions перепроверены.
+- W1/W2: выполнена первая ограниченная Stage 7 clause-to-code-to-test сверка для области PR #39.
+- Проверены 3 implementation files и 5 test files на точном PR head; сохранены blob SHAs и названия тестовых сценариев.
+- W3: Desktop E2E environment preflight; реальный Obsidian Desktop executable отсутствует в рабочей среде, network/DNS блокирует установку harness. Host E2E помечен BLOCKED, не заменён mock PASS.
+- Подготовлены приоритеты оставшихся блоков и точная операция для следующей сессии.
+
+**Проверенное текущее состояние:**
+- Product base: `MyFajr/2esds:delivery/android-installable` — `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
+- PR #39: OPEN / DRAFT / NOT MERGED; head `398922eb2c33d8e990d86e9cbf65a673c6f81978`.
+- CI run `48718824898` and Package run `48718825109`: `action_required`; jobs not started; exact-head gates remain BLOCKED awaiting maintainer approval.
+- Stage 7: PARTIAL. Stage 1–7: NOT CERTIFIED. Owner acceptance: PENDING.
+- No merge, release, tag, Stage 8 or real-host PASS claimed.
+
+**Следующий блок:** получить Actions approval и выполнить exact-head CI/Package; продолжить Stage 7.1–7.7 matrix (ZIP boundaries/security, migration, restore failure permutations, CRUD/activity residuals). Полное разбиение и критерии — в checkpoint report.
+
+## 24. Resume protocol — current evidence branch
+
+Документация и checkpoint доступны на новой ветке, созданной от актуального `Vloge/main`, без переноса diverged history старой coordination branch:
+
+- Branch: `coordination/2esds-stage1-7-30pct-2026-12-11`.
+- Documentation PR: [Vloge PR #3](https://github.com/saxaravgl-creator/Vloge/pull/3) — OPEN / DRAFT; changes are preserved in this branch and available for review.
+- [MASTER TASK](../EXECUTION_TASKS/2ESDS_MASTER_STAGE_1_7_REQUIREMENT_RECONCILIATION_AI_DESKTOP_E2E_REMEDIATION_2026-12-11.md).
+- [Gallery UX task](../EXECUTION_TASKS/2ESDS_GALLERY_UX_INTERACTION_IMPORT_LOCALIZATION_REMEDIATION_2026-12-11.md).
+- [30% execution checkpoint](../EXECUTION_REPORTS/2ESDS_STAGE_1_7_30PCT_EXECUTION_CHECKPOINT_2026-12-11.md).
+- This handoff is append-only; previous sections and historical claims are retained.
+
+Новый исполнитель начинает с §23–24 и checkpoint report, затем перепроверяет live product state. Не переносить исторический статус или PASS на новый SHA автоматически.
+
+
+---
+
+## 25. Stage 7 ZIP payload budget and migration/recovery ordering — exact-head CI closure checkpoint
+
+**Last updated:** 2026-12-11  
+**Product repository:** `MyFajr/2esds`  
+**Canonical product base:** `delivery/android-installable` at `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.  
+**Scope:** two isolated Stage 7 draft PRs. Neither PR is merged.
+
+### 25.1 ZIP payload budget correction — PR #40
+
+[PR #40 — remove undocumented 16 MiB Palette/Background ZIP payload cap](https://github.com/MyFajr/2esds/pull/40)
+
+- Branch: `fix/stage7-zip-object-payload-limit-2026-12-11`.
+- Exact current head: `771ccb02f5b03a0c3b7af72a01520d7ef2389b36`.
+- State: OPEN / DRAFT / NOT MERGED.
+- Exact-head CI run `48791571119`: **SUCCESS** — TypeScript, lint, Prettier, tests, build and package validation all passed.
+- Exact-head Package run `48791571255`: **SUCCESS** — quality gate, manifest/version, four-file dist inventory, source reproducibility, SHA-256 and ZIP structure/entry integrity passed.
+
+**Finding:** the generic 16 MiB per-entry cap was incorrectly applied to object records (including Palette and Background) and separately to nested ZIP payloads. That was stricter than the canonical ZIP policy and could reject valid user payloads despite being within the archive/tree budgets.
+
+**Change:**
+- Keep 16 MiB as a metadata-entry cap for manifest and recents.
+- Do not apply a blanket 16 MiB per-entry cap to Palette/Background/category object-record payloads; enforce the shared 150 MiB decompressed-tree budget instead.
+- Remove the redundant individual 16 MiB nested-ZIP cap; keep the shared 32 MiB retained nested-archive budget.
+- Preserve canonical limits: 50 MiB per archive, 150 MiB total decompressed tree, 10,000 entries and nesting depth 3.
+- Add a round-trip regression for Palette and Background records over 16 MiB and a nested-ZIP case over 16 MiB but within the shared nested budget.
+- Increase the large-payload test timeout to 30 seconds; remove an obsolete fixture asserting the former blanket cap for an unreferenced/malformed record path.
+
+**Branch isolation:** an earlier intermediate PR #40 diff included unrelated migration startup edits. Those two unrelated files were restored to the canonical base version. The current PR #40 changed-file list is ZIP source/tests, package workflow, and generated installable artifacts only; `src/app/lifecycle/plugin.ts` and the migration wiring test are no longer in its diff.
+
+### 25.2 Migration backup durability before interrupted-import recovery — PR #41
+
+[PR #41 — persist migration backup before startup recovery](https://github.com/MyFajr/2esds/pull/41)
+
+- Branch: `fix/stage7-migration-backup-before-recovery-2026-12-11`.
+- Exact current head: `3f01253b0e7b10dc03ebfed5cb382812c2cc20fd`.
+- State: OPEN / DRAFT / NOT MERGED.
+- Exact-head CI run `48791571018`: **SUCCESS** — TypeScript, lint, Prettier, tests, build and package validation all passed.
+- Exact-head Package run `48791570983`: **SUCCESS** — quality gate, manifest/version, four-file dist inventory, source reproducibility, SHA-256 and ZIP structure/entry integrity passed.
+
+**Finding:** startup migration had the original pre-migration snapshot in memory, while interrupted-import recovery could make a durable library write before the migration backup had been persisted. A crash in that gap could remove the only durable copy of the pre-migration state.
+
+**Change:** before interrupted-import recovery is allowed to write, startup now creates a backup candidate from the exact pre-migration snapshot, verifies it by restoring into a probe repository and checking the normalized migrated state, then persists the migration-backup marker and advances the storage generation. If candidate creation, integrity/snapshot consistency or durable readback fails, the library is marked unhealthy and recovery/Stage 7 writes are blocked. The later migration commit clears the marker only after the migrated library has been saved and verified. A source-wiring regression guard checks the persist-before-recovery ordering.
+
+### 25.3 Exact status and scope boundary
+
+| Gate | PR #40 ZIP | PR #41 migration |
+|---|---|---|
+| TypeScript | PASS | PASS |
+| Lint | PASS | PASS |
+| Prettier | PASS | PASS |
+| Vitest suite | PASS | PASS |
+| Build / package validation | PASS | PASS |
+| Installable package rebuild | PASS | PASS |
+| Manifest/version + dist inventory | PASS | PASS |
+| Source reproducibility | PASS | PASS |
+| SHA-256 checksums | PASS | PASS |
+| ZIP structure / entry integrity | PASS | PASS |
+| Merge | NOT DONE | NOT DONE |
+
+Both PR branches now scope the package-refresh workflow permission to their own branch. Temporary formatter-diagnostic steps were removed. Generated Android installable outputs were refreshed by the authorized Package workflow and verified by its exact-head checks.
+
+**Remaining gates:** review and integrate only through the approved canonical workflow; complete the Stage 7 clause-to-code-to-test matrix and remaining ZIP boundary/security and migration/fault permutations; perform real Obsidian Desktop end-to-end testing in an isolated vault. The current execution environment has no Obsidian Desktop executable, so real-host E2E remains BLOCKED and is not represented as a product PASS.
+
+**Overall status:** these two focused remediations have green exact-head CI and Package evidence, but Stage 7 remains PARTIAL and Stages 1–7 remain NOT CERTIFIED. PR #39 remains separately open as previously recorded. No merge, release, tag or Stage 8 work was performed.
+
+
+---
+
+## 26. Гибкий план выполнения и контрольная точка Process 1 — 2026-12-11
+
+Выполнение мастер-ТЗ разбито на четыре управляемых процесса: (1) baseline и текущая очередь PR — около 20%; (2) атомизация источников и аудит Stage 1–4 — около 25%; (3) UX/UI и Action IDs Stage 5–6 — около 25%; (4) Stage 7, Obsidian Desktop E2E, полная регрессия и certification — около 30%. Большие процессы заранее дробятся на подпроцессы; количество checkpoint-ов гибкое и не ограничено четырьмя.
+
+**Подробный план и отчёт Process 1:** [2ESDS_ADAPTIVE_EXECUTION_PLAN_AND_PROCESS_1_CHECKPOINT_2026-12-11.md](../EXECUTION_REPORTS/2ESDS_ADAPTIVE_EXECUTION_PLAN_AND_PROCESS_1_CHECKPOINT_2026-12-11.md).
+
+### 26.1 Live product state
+
+- Canonical product: `MyFajr/2esds:delivery/android-installable`.
+- Canonical HEAD: `11b0c3b683bafc0e26bb9038f0539a0cc0334743`, package `0.1.3`.
+- Stage 7: PARTIAL; Stage 1–7: NOT CERTIFIED.
+- No product PR merged in Process 1.
+
+### 26.2 Exact PR / CI / Package state
+
+- [PR #39](https://github.com/MyFajr/2esds/pull/39), head `398922eb2c33d8e990d86e9cbf65a673c6f81978`: OPEN / DRAFT / NOT MERGED; CI `48718824898` and Package `48718825109` are ACTION_REQUIRED. Do not copy a PASS claim from focused local checks.
+- [PR #40](https://github.com/MyFajr/2esds/pull/40), head `800a2eb79f1f7a38a6270d9a971c7399b18c95c0`: OPEN / DRAFT / NOT MERGED; exact-head CI `48794382561` SUCCESS; Package `48794382551` SUCCESS. Earlier red runs belong to a superseded SHA, not the current PR head.
+- [PR #41](https://github.com/MyFajr/2esds/pull/41), head `3f01253b0e7b10dc03ebfed5cb382812c2cc20fd`: OPEN / DRAFT / NOT MERGED; exact-head CI `48791571018` SUCCESS; Package `48791570983` SUCCESS.
+- PR #40 and #41 оба меняют allow-list в `.github/workflows/package.yml`; при интеграции сохранить объединённый список веток и повторить Package на новом exact SHA.
+
+### 26.3 Process 1 closeout / next step
+
+Process 1 завершён: live baseline и PR state перечитаны; статусы проверены на точных SHA; расхождение старых/новых CI результатов PR #40 объяснено; merge dependency PR #40/#41 зафиксирована; adaptive execution plan опубликован.
+
+**Следующий шаг:** Process 2A — открыть inventory 236 документов и первичные Governance/AGENTS/ADR/Stage 1–2 источники, классифицировать authority и начать атомарную requirements matrix. Desktop E2E остаётся отдельным обязательным gate; отсутствие Desktop в прошлой среде не трактовать как PASS.
+
+
+
+---
+
+## 27. Process 2A-1 — source intake and Stage 1–2 initial checkpoint (2026-12-11)
+
+Подробный checkpoint: [2ESDS_PROCESS_2A_1_SOURCE_INTAKE_STAGE1_2_CHECKPOINT_2026-12-11.md](../EXECUTION_REPORTS/2ESDS_PROCESS_2A_1_SOURCE_INTAKE_STAGE1_2_CHECKPOINT_2026-12-11.md).
+
+Артефакты:
+- [Source inventory classification addendum](../INTEGRATION_AUDIT/STAGE_1_7_SOURCE_INVENTORY_CLASSIFICATION_ADDENDUM_2026-12-11.md).
+- [Stage 1–2 atomic matrix](../INTEGRATION_AUDIT/STAGE_1_2_ATOMIC_REQUIREMENTS_MATRIX_PROCESS_2A_2026-12-11.md).
+
+### Live baseline
+
+- `MyFajr/2esds:delivery/android-installable` HEAD: `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
+- Exact CI `48545220330`: SUCCESS — 98 test files / 1,103 tests.
+- Exact Package `48545220405`: SUCCESS.
+- `MyFajr/TZ:main` HEAD: `b010edfcd117493e09badc695345295bafbff60e`; live `2ESDS/` count 237 versus historical inventory 236. Additional file and blob SHA are in the inventory addendum.
+
+### Result
+
+Process 2A-1 завершён в ограниченном объёме. Stage 2 registry/combination/parser tests подтверждены raw CI output. Stage 1 source mapping остаётся PARTIAL/NOT TESTED по ряду атомов; исходная полная Stage 2 спецификация не обнаружена в product `docs/phase-2/` и должна быть установлена по точному source path. Полная классификация 237 документов ещё не выполнена.
+
+**Next READY step:** Process 2A-2 — atomize Stage 1 source, inspect full dependency direction/core purity, lifecycle ownership, and all load/save adapter call sites on the same live product SHA.
+
+Никакая Stage certification не заявляется. Исторический owner handoff и Product HEAD остаются различными источниками; не копировать старые PASS на новый SHA.
+
+
+---
+
+## 28. Process 2A-2a — core boundary and persistence review (2026-12-11)
+
+Checkpoint: [2ESDS_PROCESS_2A_2A_CORE_BOUNDARY_AND_STORAGE_REVIEW_2026-12-11.md](../EXECUTION_REPORTS/2ESDS_PROCESS_2A_2A_CORE_BOUNDARY_AND_STORAGE_REVIEW_2026-12-11.md).  
+Updated matrix: [Stage 1–2 atomic matrix](../INTEGRATION_AUDIT/STAGE_1_2_ATOMIC_REQUIREMENTS_MATRIX_PROCESS_2A_2026-12-11.md).
+
+- Статический scan всех 39 `src/core` файлов на product HEAD `11b0c3b683bafc0e26bb9038f0539a0cc0334743`: запрещённых host/DOM/Node/storage references и cross-layer imports не найдено.
+- Это ручной source scan, не автоматический regression guard; cycles/full dependency graph остаются открыты.
+- Persistence writes централизованы в `plugin-data-adapter.ts`, включая queue/hash/readback; direct `this.loadData()` в composition root и async unload flush остаются audit leads.
+- Код продукта не менялся; новый тест не добавлялся; Stage 1 status остаётся PARTIAL.
+
+**Process 2A-2a: DONE.** Next: Process 2A-2b — import cycles, adapter boundary and unload semantics, затем Stage 1 source closure.
+
+
+---
+
+## 29. Process 2A-2b — полный import graph, cycle and lifecycle checkpoint (2026-12-11)
+
+**Detailed report:** [2ESDS_PROCESS_2A_2B_DEPENDENCY_GRAPH_LIFECYCLE_REVIEW_2026-12-11.md](../EXECUTION_REPORTS/2ESDS_PROCESS_2A_2B_DEPENDENCY_GRAPH_LIFECYCLE_REVIEW_2026-12-11.md).  
+**Updated matrix:** [Stage 1–2 atomic requirements matrix](../INTEGRATION_AUDIT/STAGE_1_2_ATOMIC_REQUIREMENTS_MATRIX_PROCESS_2A_2026-12-11.md).
+
+### 29.1 Exact baseline and branch separation
+
+Live read at this checkpoint:
+- Canonical product: `MyFajr/2esds:delivery/android-installable` — `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
+- Product owner fork `saxaravgl-creator/2esds:delivery/android-installable` is a different ref at `56aaf5fecc2e752e4b1f17a117099306db482703`; it was not substituted for the canonical baseline.
+- Product PR #39 remains OPEN / DRAFT / NOT MERGED, head `398922eb2c33d8e990d86e9cbf65a673c6f81978`, based on canonical SHA `11b0c3b...`. PR #39's Stage 7 implementation is separate from this source-review checkpoint.
+- Evidence is saved on Vloge branch `coordination/2esds-stage1-7-30pct-2026-12-11`, under Vloge PR #3 (OPEN / DRAFT / NOT MERGED).
+
+### 29.2 Process 2A-2b result
+
+- **Process 2A-2b: DONE.** A static relative-import graph was assembled from all 92 tracked production TypeScript files at the exact canonical product SHA; 39 core files are represented.
+- The entry point remains a thin delegate to the single composition root. The static graph shows core dependencies staying inside core, with feature and platform boundaries recorded in the detailed report.
+- One runtime strongly connected component was found among `callout-styles.ts`, `callout-contract.ts` and `callout-render.ts`. This is a confirmed source-level import cycle and an architectural risk, but no initialization failure or rendering defect was reproduced. Proposed fix: extract callout family definitions/aliases/types into a leaf module and add a no-cycle regression check in a separate implementation task.
+- A direct `this.loadData()` remains in `src/app/lifecycle/plugin.ts:251` for note assignments; no direct `this.saveData()` remains in the composition root. Normal library writes and readbacks are owned by `plugin-data-adapter.ts`.
+- `onunload(): void` starts `void librarySession.persist()` and does not await or observe the typed result. The current final flush is therefore best-effort; data loss was not reproduced. Existing teardown tests do not exercise final persistence through the real plugin hook.
+- Findings registered: ARCH-2A-2B-01 (runtime cycle), -02 (direct host read), -03 (fire-and-forget unload persistence), -04 (missing unload persistence regression test).
+
+### 29.3 Stage status and evidence limits
+
+- S1-02: PARTIAL — graph mapped; runtime cycle/refactoring candidate remains.
+- S1-03: PARTIAL — source isolation scan clean; no dedicated automated boundary/cycle gate.
+- S1-05: PARTIAL — cleanup tested in simulation; final unload persistence not awaited; real host not verified.
+- S1-08: PARTIAL — central adapter used except one direct note-assignment read.
+- Process 2A overall: IN PROGRESS.
+- Stage 1 atomization remains incomplete pending reconciliation of the original Stage 1 source in the authoritative source archive.
+- Stage 1, Stage 2 and Stage 1–7 are **NOT CERTIFIED**. No product files/tests changed in this block; no merge, release, tag or Stage 8 action.
+
+### 29.4 Next bounded block — Process 2A-2c
+
+1. Search the authoritative source archive for the original Stage 1 requirement source and compare exact wording to ADRs, architecture documents and the master task. If a standalone source truly does not exist, document the complete search scope and map every requirement to the approved primary sources rather than inventing missing text.
+2. Finish the atomic Stage 1 matrix and mark unmapped/ambiguous requirements explicitly.
+3. Prepare a separate product implementation proposal for the callout cycle and composition-root storage read. Do not mix source changes into this evidence-only PR.
+4. Define the unload persistence guarantee and add an actual plugin-hook unit/integration test; keep real Obsidian host evidence separately marked until performed.
+5. For any implementation change, use a focused product branch/PR and exact-SHA CI + Package gates. Keep PR #39 and all historic product evidence as separate workstreams.
+
+**Resume invariant:** verify live branch heads again before resuming; use only evidence tied to exact source SHA. This §29 and the Process 2A-2b report are the durable resume point.
+
+
+---
+
+## 30. Process 2A-2c — Stage 1 source provenance gap and derived atom register (2026-12-11)
+
+**Detailed report:** [2ESDS_PROCESS_2A_2C_STAGE1_SOURCE_RECONCILIATION_2026-12-11.md](../EXECUTION_REPORTS/2ESDS_PROCESS_2A_2C_STAGE1_SOURCE_RECONCILIATION_2026-12-11.md).  
+**Updated matrix:** [Stage 1–2 atomic requirements matrix](../INTEGRATION_AUDIT/STAGE_1_2_ATOMIC_REQUIREMENTS_MATRIX_PROCESS_2A_2026-12-11.md).
+
+### 30.1 Live source archive outcome
+
+- `MyFajr/TZ:main` was re-read at `b010edfcd117493e09badc695345295bafbff60e`; tree SHA `77b148ea526782bd19221f3bdcabe05fb9626f45`; 237 files exist under `2ESDS/`.
+- Recursive path search did not identify a standalone original Stage 1 / Phase 1 / Foundation task/specification. Available TZ history begins with Stage 2 materials; early upload commits were inspected and contain Stage 2 documents, not a Stage 1 specification.
+- The 2026-12-06 Stage 1 Audit lists F-01…F-08 but only says it used “Stage 1 постановка в TZ”; it does not identify a source path or blob SHA. It remains a historical audit, not the primary source.
+- The 236-file inventory remains a 2026-12-10 snapshot; the live 237 count is current. Do not silently rewrite the historical inventory.
+
+### 30.2 Current accepted sources and atomization
+
+The current normative working set is now explicit at product SHA `11b0c3b683bafc0e26bb9038f0539a0cc0334743`:
+- `AGENTS.md` — `9c720934505137c10ad8ce68ea01d9374a933532`;
+- accepted ADR-001 — `87a09f520da9ba388614592d7bca013bcef7fe72`;
+- accepted ADR-022 — `edabddb689e062cbcd7bf0654b07267df49b2b8b`;
+- Architecture overview — `8f3bfba62a947fca0fd4b9632948c723ea397334`;
+- current owner-authorized master task §5 — Vloge blob `01e8c6bdd471ad560d96f0994adffa1800c4a391`.
+
+A separate derived audit register of **24 source-grounded atoms (S1-C01…S1-C24)** is published in the matrix and detailed report. These are newly assigned traceability IDs based on accepted present-day sources; they are not claimed to be the original Stage 1 numbering or verbatim original clauses.
+
+### 30.3 Updated statuses
+
+- Process 2A-2a: DONE.
+- Process 2A-2b: DONE; all 92 production TypeScript files reviewed at exact source SHA; callout runtime cycle, direct composition-root load and unload fire-and-forget findings are tracked in §29.
+- **Process 2A-2c: PARTIAL — source archive search and accepted-source mapping completed; original Stage 1 primary source remains NOT LOCATED.**
+- The current accepted-source atom map is available for code/test tracing, but no derived atom is automatically VERIFIED by having a source row alone.
+- Stage 1 remains PARTIAL / NOT CERTIFIED. Stage 1–7 remains NOT CERTIFIED.
+- No product files/tests changed. No product PR/merge/release/tag or Stage 8 action.
+
+### 30.4 Next bounded block — Process 2A-2d
+
+1. Trace S1-C01…S1-C24 from each accepted source clause to exact current code, meaningful test(s), and exact-SHA workflow evidence. Use explicit PARTIAL / NOT VERIFIED where proof is absent; do not promote source mapping to PASS.
+2. Reconcile historic F-01…F-08 with current atom rows without pretending the missing original Stage 1 text has been recovered.
+3. Build a minimal remediation design for confirmed findings: callout-family leaf module to remove runtime cycle; route note-assignment read through the storage adapter; define unload persistence guarantee and add an actual plugin-hook persistence regression test.
+4. Work on a separate product feature branch and focused PR for any code changes. Run all gates on the exact new SHA; leave product PRs open and unmerged.
+5. Update matrix and MASTER HANDOFF after each bounded block and read back all changed documents.
+
+**Resume invariant:** the Stage 1 standalone primary source is still missing from the checked TZ archive. Continue against the accepted current source set, keep this provenance gap visible, and do not claim Stage 1 closure or Stage 1–7 certification.
+
+
+---
+
+## 31. Process 2A-2d — Stage 1 atom-to-code/test traceability checkpoint (2026-12-11)
+
+**Detailed report:** [2ESDS_PROCESS_2A_2D_STAGE1_ATOM_TRACEABILITY_2026-12-11.md](../EXECUTION_REPORTS/2ESDS_PROCESS_2A_2D_STAGE1_ATOM_TRACEABILITY_2026-12-11.md).  
+**Updated matrix:** [Stage 1–2 atomic requirements matrix](../INTEGRATION_AUDIT/STAGE_1_2_ATOMIC_REQUIREMENTS_MATRIX_PROCESS_2A_2026-12-11.md).
+
+### 31.1 Exact-SHA workflow evidence
+
+Canonical product HEAD is unchanged: `11b0c3b683bafc0e26bb9038f0539a0cc0334743`. Live GitHub Actions reads confirmed:
+- CI run `48545220330` — SUCCESS, exact head SHA.
+- Package run `48545220405` — SUCCESS, exact head SHA.
+- The CI output previously recorded 98 test files / 1,103 tests. This is existing exact-SHA workflow evidence; it is not a new local run in this checkpoint.
+
+### 31.2 Atom traceability outcome
+
+- All 24 derived atoms S1-C01…S1-C24 now have initial code/config/test/evidence mappings in the detailed report.
+- Toolchain and package atoms S1-C14…C21 are verified at configuration and exact-SHA CI/Package level, with the limitations recorded in the report.
+- The 39-file core isolation scan remains source-clean; however there is no dedicated automated dependency-boundary/cycle regression guard.
+- A real runtime import cycle violates the no-cycle architecture obligation (S1-C07). It is not a reproduced rendering crash, but it is a confirmed architecture nonconformance.
+- S1-C09/S1-C10 lifecycle obligations remain PARTIAL. The real plugin `onunload()` final persistence call is fire-and-forget; current tests cover helper cleanup but not the final durable flush through the real hook.
+- S1-C11 remains PARTIAL because composition root still contains `this.loadData()` at `plugin.ts:251`; adapter test suite does not enforce a single host access path.
+- S1-C22 accessibility remains PARTIAL pending complete clause-to-control/keyboard/focus evidence.
+- S1-C01…C24 are derived atom IDs from current accepted sources, not recovered original Stage 1 source IDs.
+
+### 31.3 Current process status
+
+- Process 2A-1: DONE.
+- Process 2A-2a: DONE.
+- Process 2A-2b: DONE.
+- Process 2A-2c: PARTIAL — standalone original Stage 1 source remains NOT LOCATED; accepted source set and 24 derived atoms are mapped.
+- **Process 2A-2d: PARTIAL — initial code/config/test/evidence mapping of all 24 derived atoms is published; open items are recorded.**
+- Process 2A overall: IN PROGRESS.
+- Stage 1 remains PARTIAL / NOT CERTIFIED; Stage 1–7 remains NOT CERTIFIED.
+- No product files/tests changed. No product implementation branch or PR created. No merge/release/tag/Stage 8 action.
+
+### 31.4 Next bounded block — Process 2A-2e
+
+1. Close the architecture fix design for the callout import cycle and add a no-cycle/dependency-boundary test proposal.
+2. Design a typed adapter operation for the one remaining direct note-assignment `loadData()`; define its tests and migration-safe data envelope behavior.
+3. Complete the lifecycle call-site and ownership inventory; add a focused plugin-hook persistence test while explicitly preserving the real Obsidian host limitation.
+4. Finish S1-C10/C13/C15/C22 evidence where still open (Obsidian event registrations, Android runtime dependency inventory, TS suppression inventory, keyboard/focus/accessibility trace).
+5. Only then open a focused code PR on a dedicated product feature branch, run CI/Package on its exact new SHA and leave it unmerged.
+
+**Resume invariant:** no code change is implied by these reports. Keep canonical upstream `MyFajr/2esds@11b0c3b...` separate from the owner's divergent fork ref and separate from the Vloge evidence branch. Do not mark Stage 1 complete from green CI alone.
+
+
+---
+
+## 32. Process 2A-2e — Callout import-cycle remediation completed on unmerged product PR (2026-12-11)
+
+**Detailed report:** [2ESDS_PROCESS_2A_2E_CALLOUT_CYCLE_REMEDIATION_2026-12-11.md](../EXECUTION_REPORTS/2ESDS_PROCESS_2A_2E_CALLOUT_CYCLE_REMEDIATION_2026-12-11.md).  
+**Updated matrix:** [Stage 1–2 atomic requirements matrix](../INTEGRATION_AUDIT/STAGE_1_2_ATOMIC_REQUIREMENTS_MATRIX_PROCESS_2A_2026-12-11.md).  
+**Product PR:** [MyFajr/2esds #42 — remove Callout runtime import cycle](https://github.com/MyFajr/2esds/pull/42).
+
+### 32.1 Implementation and commit state
+
+- Product fix branch: `delivery/stage1-callout-import-cycle-2026-12-11`.
+- Exact original base: `MyFajr/2esds:delivery/android-installable@11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
+- Final PR head after generated package refresh: `001f2911521b7df961310ae5dbdef5fb31fc63fc`.
+- Three-module Callout cycle is broken by adding leaf `callout-families.ts` and changing contract/parser, renderer and preview to import directly from it. `callout-styles.ts` keeps compatibility re-exports.
+- Added AST-based architecture test that blocks runtime cycles across production relative imports while excluding type-only edges.
+- Added only the exact remediation branch to the Package workflow generated-output allowlist. Standard Package workflow committed updated `main.js`, `dist/2esds/main.js`, SHA256SUMS and versioned install ZIP.
+- Product PR #42 remains OPEN / DRAFT / NOT MERGED; no merge/release/tag was performed. It has 11 changed files (source/test, narrow workflow rule and reproducible generated deliverables).
+
+### 32.2 Final exact-PR-head gates
+
+Both workflows completed SUCCESS on the **same final PR head** `001f291...`:
+- CI: [run 48829981115](https://github.com/MyFajr/2esds/actions/runs/48829981115) — typecheck, lint, formatting, build, validation and tests all PASS; **99 test files / 1,104 tests**.
+- Package: [run 48829981090](https://github.com/MyFajr/2esds/actions/runs/48829981090) — quality gate, manifest/version, dist inventory, source/build reproducibility, SHA-256 and ZIP integrity all PASS. The job logged: `Package verified: inventory, SHA-256 and ZIP structure OK`.
+
+These are final exact-PR-head checks. Earlier intermediate attempts failed on the new guard's strict TypeScript narrowing, formatting and one test assertion; all were corrected before the final two green runs. Do not copy intermediate failure statuses into the final state, but retain them in GitHub Actions history.
+
+### 32.3 Updated finding states
+
+- ARCH-2A-2B-01 / S1-C07 — Callout runtime import cycle: **REMEDIATED ON OPEN / DRAFT PR #42**; new no-cycle test passes on final PR head. It is not yet part of the base branch.
+- S1-C05 — inward dependency direction: **PARTIAL / VERIFIED ON PR HEAD** for the focused internal relative-import graph; wider architecture certification remains separate.
+- ARCH-2A-2B-02 — direct note-assignment `this.loadData()` at `plugin.ts:251`: **OPEN**.
+- ARCH-2A-2B-03 — fire-and-forget `librarySession.persist()` inside synchronous `onunload()`: **OPEN**; durable data loss was not reproduced, and real Obsidian host behavior remains unverified.
+- ARCH-2A-2B-04 — no focused test for final persistence through the real plugin hook: **OPEN**.
+- Original standalone Stage 1 primary specification: **NOT LOCATED** in the checked-in TZ archive.
+- Derived atoms S1-C01…C24 remain traceability IDs from accepted current sources; they are not recovered original Stage 1 wording.
+
+### 32.4 Process state and next bounded block
+
+- Process 2A-1: DONE.
+- Process 2A-2a: DONE.
+- Process 2A-2b: DONE.
+- Process 2A-2c: PARTIAL — accepted source set and derived atoms mapped; original standalone Stage 1 source still missing.
+- Process 2A-2d: PARTIAL — initial mapping for all 24 derived atoms published.
+- **Process 2A-2e: DONE — focused Callout import-cycle remediation is implemented, exact final PR-head CI and Package passed, and product PR #42 is open as draft/unmerged.**
+- Process 2A overall: IN PROGRESS.
+- Stage 1 remains PARTIAL / NOT CERTIFIED.
+- Stage 1–7 remains NOT CERTIFIED.
+- Vloge PR #3 remains a separate OPEN / DRAFT / NOT MERGED documentation/evidence PR.
+
+**Next bounded block — Process 2A-2f:**
+1. Route the remaining note-assignment startup read through a typed persistence adapter API or a validated startup snapshot; add a regression test preventing direct host reads in the composition root.
+2. Complete lifecycle event/resource ownership inventory and test the actual plugin `onunload()` final pending-persistence path.
+3. Define the unload guarantee honestly: the Obsidian lifecycle hook is synchronous; do not claim final fire-and-forget save is durable without a real host reproduction.
+4. Continue remaining S1-C10/C13/C15/C22 evidence (lifecycle registrations, Android API inventory, TS suppression inventory, keyboard/focus/accessibility trace).
+5. Keep PR #42 open for review and separate from the next remediation. Do not merge either PR as part of this checkpoint.
+
+**Resume invariant:** verify live product PR #42 head and checks before continuing. Keep the missing original Stage 1 primary source visible. Never carry CI/Package PASS to a new SHA without rechecking.
+
+
+---
+
+## 33. Process 2A-2f — note-assignment persistence adapter boundary remediation (2026-12-11)
+
+**Detailed report:** [2ESDS_PROCESS_2A_2F_NOTE_ASSIGNMENT_ADAPTER_REMEDIATION_2026-12-11.md](../EXECUTION_REPORTS/2ESDS_PROCESS_2A_2F_NOTE_ASSIGNMENT_ADAPTER_REMEDIATION_2026-12-11.md).  
+**Updated matrix:** [Stage 1–2 atomic requirements matrix](../INTEGRATION_AUDIT/STAGE_1_2_ATOMIC_REQUIREMENTS_MATRIX_PROCESS_2A_2026-12-11.md).  
+**Product PR:** [MyFajr/2esds #43 — route note-assignment reads through adapter](https://github.com/MyFajr/2esds/pull/43).  
+**Dependency:** PR #43 is stacked on [PR #42 — remove Callout runtime import cycle](https://github.com/MyFajr/2esds/pull/42).
+
+### 33.1 Implementation and commit state
+
+- Product branch: `delivery/stage1-note-assignment-adapter-2026-12-11`.
+- Branch base: final PR #42 head `001f2911521b7df961310ae5dbdef5fb31fc63fc`.
+- Final PR #43 head: `c39069873d22ed31066fefa52dfdc819bbda09d9`.
+- Added typed `loadNoteAssignmentsFromPluginData(host)` to the central adapter.
+- Composition root no longer directly calls `this.loadData()`; it requests a typed result through the adapter.
+- Existing note-assignment key/version and legacy normalization were preserved. A real host read error stops startup explicitly rather than allowing an unreadable store to masquerade as an empty assignment state.
+- Added adapter tests for legacy normalization, unsupported/absent payload fallback and typed host read failure.
+- Added an AST architecture guard that rejects direct `loadData/saveData` calls outside the persistence adapter.
+- Added only the exact remediation branch to the Package workflow generated-output allowlist; standard Package automation regenerated and committed `main.js`, `dist/2esds/main.js`, SHA256SUMS and the install ZIP.
+
+### 33.2 Final exact-PR-head gates
+
+Both required PR-event workflows completed SUCCESS on the **same final PR #43 head** `c390698...`:
+- CI: [run 48832297139](https://github.com/MyFajr/2esds/actions/runs/48832297139) — SUCCESS; **100 test files / 1,108 tests** passed.
+- Package: [run 48832297117](https://github.com/MyFajr/2esds/actions/runs/48832297117) — SUCCESS; manifest/version, exact dist inventory, source/build reproducibility, SHA-256, ZIP and artifact upload all passed. Package output logged: `Package verified: inventory, SHA-256 and ZIP structure OK`.
+- Package artifact ID: `16549160388`; size 454,141 bytes; non-expired when checked.
+
+### 33.3 Updated finding state
+
+- ARCH-2A-2B-02 / S1-C11 — direct note-assignment host read in composition root: **REMEDIATED ON OPEN / DRAFT PR #43**; AST single-adapter guard passes on exact final PR head.
+- ARCH-2A-2B-01 / S1-C07 — Callout runtime import cycle: **REMEDIATED ON OPEN / DRAFT PR #42**; #43 is stacked on top of it.
+- ARCH-2A-2B-03 — final persistence remains fire-and-forget inside synchronous `onunload()`: **OPEN**.
+- ARCH-2A-2B-04 — no focused regression test exercises final pending persistence through the actual plugin hook: **OPEN**.
+- Original standalone Stage 1 primary specification: **NOT LOCATED** in the checked-in TZ archive.
+- PR #43 is OPEN / DRAFT / NOT MERGED; GitHub reports mergeable. It depends on PR #42. Neither PR was merged or released.
+
+### 33.4 Process state and next bounded block
+
+- Process 2A-1: DONE.
+- Process 2A-2a: DONE.
+- Process 2A-2b: DONE.
+- Process 2A-2c: PARTIAL — original Stage 1 primary source remains NOT LOCATED; accepted source set and 24 derived atoms mapped.
+- Process 2A-2d: PARTIAL — initial code/config/test evidence mapping for all 24 derived atoms published.
+- Process 2A-2e: DONE — Callout runtime cycle remediation implemented and verified on OPEN / DRAFT PR #42.
+- **Process 2A-2f: DONE — direct note-assignment read moved behind the persistence adapter; final exact-head CI/Package passed; PR #43 is OPEN / DRAFT and stacked on #42.**
+- Process 2A overall: IN PROGRESS.
+- Stage 1 remains PARTIAL / NOT CERTIFIED.
+- Stage 1–7 remains NOT CERTIFIED.
+- Vloge PR #3 remains a separate OPEN / DRAFT / NOT MERGED evidence PR.
+
+**Next bounded block — Process 2A-2g:**
+1. Complete a source inventory of all plugin-owned Obsidian lifecycle resources (events, DOM handlers, intervals, observers, child components, view instances and external references).
+2. Add a focused unit test that invokes the actual `ESDSPlugin.onunload()` implementation with a pending persistence operation; assert precisely what the host's synchronous `void` hook guarantees and what it cannot await.
+3. Review whether `LibrarySession.persist()` is the correct final best-effort call or whether the app should flush only from a controlled async action/reload path. Preserve the honest limitation: a synchronous host hook cannot await an arbitrary Promise.
+4. Make any lifecycle behavior change in a separate focused product branch/PR stacked only after the current dependency chain is reconciled. Run exact-head CI and Package.
+5. Continue remaining S1-C10/C13/C15/C22 evidence independently (lifecycle registration, Android API inventory, TS suppression inventory and keyboard/focus/accessibility trace).
+
+**Resume invariant:** verify PR #42 and #43 live heads/checks before new work. PR #43 depends on #42. Its evidence is tied to `c390698...`. Do not claim unload durability or Stage 1 certification. The missing original Stage 1 primary source remains an explicit provenance gap.
