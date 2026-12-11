@@ -1,0 +1,57 @@
+# 2ESDS — стартовая атомарная матрица Stage 1–2 (Process 2A-1)
+
+**Product repo:** `MyFajr/2esds`  
+**Canonical branch:** `delivery/android-installable`  
+**Exact product HEAD:** `11b0c3b683bafc0e26bb9038f0539a0cc0334743`  
+**CI:** [48545220330 — SUCCESS](https://github.com/MyFajr/2esds/actions/runs/48545220330)  
+**Package:** [48545220405 — SUCCESS](https://github.com/MyFajr/2esds/actions/runs/48545220405)  
+**Evidence limitation:** эта матрица — первые атомарные строки и source/test mapping, не полная Stage 1–7 matrix и не certification.
+
+Статусы применяются к указанному атому на точном SHA. Исторический audit на другом commit не заменяет текущую evidence.
+
+## 1. Stage 1 — Foundation
+
+| ID | Атомарное требование | Источник | Текущий code/test/evidence | Статус |
+|---|---|---|---|---|
+| S1-01 | Один feature-oriented modular monolith, один plugin package/build; не переходить к microservices/multi-package без решения | ADR-001 §§Decision/Consequences; architecture overview | Product repo содержит один package/build и feature-oriented `src/`; package.json @ current HEAD; exact-head CI+Package green | **PARTIAL** — layout подтверждён; полная dependency-boundary сверка ещё не выполнена |
+| S1-02 | Направление зависимостей: `main → app → features → core`; platform/infrastructure implementations wired at app | AGENTS.md; ADR-001; architecture overview | `src/main.ts` → `ESDSPlugin`; `src/app/lifecycle/plugin.ts` — composition root; full import graph/cycle scan ещё не выполнен | **NOT TESTED** |
+| S1-03 | `src/core` не импортирует Obsidian API, DOM/UI, Node/Electron или storage APIs | AGENTS.md; architecture overview; Stage1–7 task §3.1 | Core directory current tree enumerated; dedicated exhaustive prohibited-import scan not run in this checkpoint | **NOT TESTED** |
+| S1-04 | Thin entry point; composition root собирает зависимости и host adapters явно | ADR-001; architecture overview | `src/main.ts` SHA `38c63549bf5b8b7526b40c2f9a81591305dd8a80` — 2-line delegate/default export; `src/app/lifecycle/plugin.ts` SHA `4701180ac0394043327128997dd375c81537066e` constructs services and registers views/actions/adapters | **PASS** — source-level criterion only; not a host-runtime claim |
+| S1-05 | Lifecycle resources have explicit owners and cleanup on view/plugin teardown | AGENTS.md; architecture overview | `plugin.ts` registers events/extensions/views and cleanup; `tests/unit/teardown-idempotency.test.ts` SHA `324da0f1538fd48d689864a01a2075aec11f9d71` covers double-dispose/style-root cleanup (7 tests); exact-head CI passed | **PARTIAL** — style teardown proved; complete real plugin/view lifecycle not covered by this test |
+| S1-06 | Strict TypeScript, lint/format/test/build/package checks are enabled and truthful | ADR-001; package.json; tsconfig.json | `tsconfig.json` SHA `27a99e91e600f62a6cf4c3a1f337160da2bac6cd` enables strict/noUncheckedIndexedAccess/exactOptionalPropertyTypes etc; package scripts `check:full`; exact-head CI+Package SUCCESS; 98 test files / 1,103 tests | **PASS** — automated gate at exact HEAD |
+| S1-07 | Android runtime remains supported; no Node/Electron/fs in runtime source; manifest is not desktop-only | AGENTS.md; manifest contract | `manifest.json` SHA `037d3775cd2d6f8109751aaf47ebdd37413ef943`, `isDesktopOnly:false`; `tests/unit/package-f-runtime-io.test.ts` SHA `1239151b6fb5f357c33ef4c6d270e0d1422b77ec` scans tracked runtime TS for Node/Electron APIs; exact-head run PASS | **PASS** — static mobile compatibility gate; physical Android runtime is separate/unverified |
+| S1-08 | Persistent state uses the approved adapter/repository boundary; no scattered direct Plugin.loadData/saveData | AGENTS.md; architecture overview | `plugin.ts` reads note assignments via one direct `this.loadData()` in composition root and delegates save via `saveNoteAssignmentsToPluginData`; storage adapter usage needs full cross-repo call-site audit | **PARTIAL** — audit lead, not yet confirmed defect |
+
+## 2. Stage 2 — Semantic Classes
+
+| ID | Атомарное требование | Источник | Текущий code/test/evidence | Статус |
+|---|---|---|---|---|
+| S2-01 | Ровно 30 canonical IDs, без alias IDs, в неизменном утверждённом порядке | AGENTS.md; Stage 1–7 task §3.2; semantic catalog | `ids.ts` SHA `5e441552de698cce7efbecca39aacce0c23df1eb`; `catalog.test.ts` SHA `6dab314a995b202d3fc19257497d45b5f119d10a`; CI: 9 catalog tests + 5 API tests + 38 visual-contract tests PASS | **PASS** |
+| S2-02 | Ровно 5 групп A–E; состав и порядок 6/8/4/5/7 | semantic catalog; groups source | `groups.ts` SHA `f91e5e08a1731385bafeb4ff1b88ec6d64fd0b69`; `catalog.test.ts` checks group IDs, order, exact members/counts; exact-head CI PASS | **PASS** |
+| S2-03 | Каждое definition существует ровно один раз и имеет обязательные semantic fields/references | semantic catalog; AGENTS.md | `registry.ts` SHA `98f1038167bc857d5979dc0a3bc808e80cee5333`; `catalog.test.ts` checks 30 definitions, nonempty label/description/whenToUse/whenNotToUse/examples and valid distinguishFrom refs; CI PASS | **PASS** |
+| S2-04 | Все 435 unordered pairs имеют точное распределение 32 ALLOWED / 12 DISALLOWED / 39 CONTEXTUAL / 352 UNDECIDED | accepted combination matrix; WORKLOG Cycle 04 | `rules.ts` SHA `3f2a93a87dddcc9b8e07816ffd42ce2adef32b09`; `combination-rules.test.ts` SHA `1528a77f73fc1fe590880e24b93b88cc60577fd9` enumerates 435 pairs and exact counts; 6 tests PASS | **PASS** |
+| S2-05 | Matrix is symmetric; unclassified pairs remain UNDECIDED and never silently become ALLOWED | AGENTS.md; accepted matrix §2; Stage1–7 task §5 | `combination-rules.test.ts` verifies symmetry and two directions for undecided pairs; exact-head CI PASS | **PASS** |
+| S2-06 | CONTEXTUAL rules carry a condition; DISALLOWED rules carry an explanatory reason; validators expose diagnostics | accepted matrix; typed contracts | `rules.ts`, `validation.ts` SHA `2f2b6a29ffadb6a9f111b9012af3af7e21f7786b`; tests assert nonempty conditions/reasons and invalid combinations; CI PASS | **PASS** |
+| S2-07 | No unapproved IDs/structural aliases; ID list and group membership cannot drift | AGENTS.md; owner decision register §D1 | exact 30-ID list and catalog golden tests reject extra/duplicate IDs and forbidden structural IDs; exact-head CI PASS | **PASS** |
+| S2-08 | Only accepted inline grammar from ADR-002/ADR-004; all 30 IDs are expressible; unknown IDs/code/fenced code/prohibited block syntax stay safe | ADR-002 accepted addendum; ADR-004; AGENTS.md | `parser.ts` SHA `7488c01706b1857a1a7fbef798cf261c2bc65a12`; `parser-scope.test.ts` SHA `b051c1ec695ff319c2dc95854df005d54e66ceac`; CI: parser 22 tests + scope 7 tests PASS; all 30 IDs checked; 870 ordered distinct pairs checked against the matrix | **PARTIAL** — implementation/unit evidence PASS; real Obsidian Reading View/Live Preview host behavior remains NOT VERIFIED |
+
+## 3. Exact-SHA CI evidence (not a general certification)
+
+Live official branch HEAD: `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
+
+- CI run `48545220330`: SUCCESS. Quality gate steps Typecheck, Lint, Format check, Test, Build, Validate package all succeeded.
+- Test log: 98 test files passed; 1,103 tests passed.
+- Relevant Stage 2 logs: semantic class visual contract 38; catalog 9; combination matrix 6; validator 13; API 5; parser 22; parser scope 7.
+- Package run `48545220405`: SUCCESS on the same baseline SHA.
+- These results prove the automated checks on that exact SHA. They do not prove real Obsidian Desktop/Android host behavior or the full requirements of Stages 1–7.
+
+## 4. Open source/implementation questions carried forward
+
+1. Locate and hash the full original Stage 1 specification; no standalone Stage 1 spec path was found in the 237-file inventory during Process 2A-1.
+2. Locate and hash the full original Stage 2 specification; current product `docs/phase-2/WORKLOG.md` explicitly says it is not committed to the product repo.
+3. Run a complete import-boundary/cycle audit for Stage 1; current source mapping alone is not a proof of core purity.
+4. Trace all `loadData`/`saveData` call sites and adapter paths; the one observed direct `this.loadData()` call in composition root is an audit lead, not yet a finding.
+5. Audit plugin unload persistence: `onunload()` invokes `void this.librarySession.persist()`; verify expected lifecycle semantics and failure visibility before classifying it as a defect.
+6. Keep runtime-host evidence separate: unit/CI tests above are not a real Obsidian host run.
+
+**Current scope status:** Stage 1–2 requirements have a first mapped subset. This file is a living matrix and must be extended; no Stage 1, Stage 2 or Stage 1–7 certification is claimed.
