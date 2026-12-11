@@ -1078,3 +1078,51 @@ A focused lifecycle/resource-ownership implementation is preserved in [MyFajr/2e
 - No merge, retarget, approval, release or tag action was performed.
 - W0-A is COMPLETE. W0-B is NOT STARTED; next work is artifact/handoff/inventory verification and creation of a clean fork branch from canonical SHA `11b0c3b`.
 
+
+
+---
+
+## 25. W0-B — canonical artifact, source-inventory and clean-branch checkpoint
+
+**Updated:** 2026-12-11  
+**Detailed report:** [W0-B baseline artifact and inventory checkpoint](../EXECUTION_REPORTS/2ESDS_W0_B_BASELINE_ARTIFACT_AND_INVENTORY_CHECKPOINT_2026-12-11.md)  
+**Inventory delta:** [2026-12-11 source inventory reconciliation](2ESDS_SOURCE_DOCUMENT_INVENTORY_RECONCILIATION_2026-12-11.md)
+
+### 25.1 Canonical 0.1.3 artifact state
+
+Verified on `MyFajr/2esds:delivery/android-installable` at exact HEAD `11b0c3b683bafc0e26bb9038f0539a0cc0334743`:
+
+- `manifest.json`: version 0.1.3, `isDesktopOnly=false`; source and dist manifest blob SHA both `037d3775cd2d6f8109751aaf47ebdd37413ef943`.
+- Source and dist `main.js` blob SHA both `48be7d3f223a3026d14029bbb6b3dc4ba8b6d38d`.
+- Source and dist `styles.css` blob SHA both `77a4e5ae5091ed51b3e1f4391f2444704cda5c04`.
+- `dist/SHA256SUMS.txt` blob SHA: `7bc191b3a68a5e5afe6b3f86400a6c98457fba3c`.
+- Install ZIP `dist/2ESDS-Android-install-0.1.3.zip`: Git blob SHA `9351687d0e7f1307e91841f5d5149b97d947da8a`, size 121,275 bytes.
+- Baseline CI [48545220330](https://github.com/MyFajr/2esds/actions/runs/48545220330) and Package [48545220405](https://github.com/MyFajr/2esds/actions/runs/48545220405): SUCCESS on the same exact HEAD `11b0c3b`.
+- Latest published release remains 0.1.0; 0.1.3 is a delivery-branch installable artifact, not a new release/tag.
+
+### 25.2 Live source inventory: 237 documents
+
+The historical 2026-12-10 inventory records 236 documents. Live `MyFajr/TZ:main` now has 237 `2ESDS/` files.
+
+- Live main commit: `b010edfcd117493e09badc695345295bafbff60e`.
+- Live root tree SHA: `77b148ea526782bd19221f3bdcabe05fb9626f45`.
+- All 236 historical paths have identical blob SHAs and sizes; no stale paths and no changed old documents.
+- One new continuation task is absent from the historical inventory: `2ESDS/CONTINUATION_TASKS/STAGE_1_7_AUTONOMOUS_RECURSIVE_EXECUTION_AND_GITHUB_ONLY_REPORTING_2026-12-10.md`, 38,205 bytes, blob SHA `6877b4facb363de8b414e2dc3af258da869485d5`.
+- Preserve the 236-file inventory as a historical snapshot; use 237 for the current source-discovery count. The new file is a continuation/execution task and must be classified during W1, not blindly converted into primary requirements.
+- The old inventory's field “Tree SHA” `835e791...` is a commit SHA; its root tree SHA is `0da95e825fa1426a21f07cd9690ceb21a1769e3d`.
+
+### 25.3 Clean continuation branch prepared
+
+Created and read back in the writable owner fork `saxaravgl-creator/2esds`:
+
+- Branch: `work/stage1-7-w0-baseline-2026-12-11`.
+- Exact starting commit: `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
+- Git ref readback confirms the new branch points directly to that commit.
+- No product commit, source change or PR was added. Existing divergent fork `delivery/android-installable` remains untouched.
+
+### 25.4 W0 status
+
+**W0-A and W0-B are COMPLETE.** Canonical branch/PR state, exact baseline checks, installable artifact, 237-document live inventory and clean working branch are recorded in dated reports and re-read from GitHub.
+
+**W1 — requirements atomization is NOT STARTED.** Stop at this checkpoint until the owner instructs the next block. Stage 1–7 certification is not claimed.
+
