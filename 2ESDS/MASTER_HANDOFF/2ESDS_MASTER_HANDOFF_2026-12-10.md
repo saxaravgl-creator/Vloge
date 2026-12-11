@@ -1020,3 +1020,28 @@ Still outstanding:
 - real Obsidian Desktop isolated-vault E2E with trusted user input, visual/accessibility evidence and failure artifacts.
 
 **Status:** Stage 7 remediation is PARTIAL and awaiting CI/maintainer gate. Master Stage 1–7 is NOT CERTIFIED. No claim of merge, release, full regression pass or real Desktop E2E completion is made. Do not treat the fork PR or focused runtime checks as official delivery until the canonical repository contains the reviewed merge and exact-SHA evidence.
+
+
+---
+
+## 23. Process 2A-2g — lifecycle unload and resource ownership checkpoint
+
+**Updated:** 2026-12-11  
+**Execution report:** [Process 2A-2g lifecycle checkpoint](../EXECUTION_REPORTS/2ESDS_PROCESS_2A_2G_LIFECYCLE_CHECKPOINT_2026-12-11.md)
+
+A focused lifecycle/resource-ownership implementation is preserved in [MyFajr/2esds PR #44](https://github.com/MyFajr/2esds/pull/44).
+
+- Branch: `delivery/stage1-unload-lifecycle-2026-12-11`
+- Exact head: `db876038d3c5d3b573dda5e19636dbdd105d4c8e`
+- Base: `delivery/stage1-note-assignment-adapter-2026-12-11` at `c39069873d22ed31066fefa52dfdc819bbda09d9`.
+- Scope: lifecycle-owned cleanup for package ZIP picker resources; cancellation/removal of listeners and hidden input on unload; Live Preview callback guards; best-effort synchronous-start persistence diagnostics on plugin unload; cleanup of pending references; delivery-branch Package workflow allowlist.
+- Tests: lifecycle adapter callbacks after unload, actual plugin unload behavior, pending package picker disposal.
+- Exact-head CI and Package both **SUCCESS**: [CI 48835638376](https://github.com/MyFajr/2esds/actions/runs/48835638376), [Package 48835638388](https://github.com/MyFajr/2esds/actions/runs/48835638388). Test result: **103 files / 1,112 tests passed**.
+- PR-triggered CI and Package also **SUCCESS**: [CI 48836183044](https://github.com/MyFajr/2esds/actions/runs/48836183044), [Package 48836182971](https://github.com/MyFajr/2esds/actions/runs/48836182971).
+- PR #44 remains **OPEN / DRAFT / NOT MERGED**, stacked on PR #43. No merge, release or tag is claimed.
+
+**Lifecycle limitation:** Obsidian's unload hook is synchronous. The implementation starts persistence best-effort and logs failure outcomes, but cannot guarantee that Obsidian waits for asynchronous persistence to finish. Real Obsidian Desktop/Android unload-reload durability is not established by CI.
+
+**Project status:** this is one completed implementation checkpoint only. Stage 1–7 remain **NOT CERTIFIED COMPLETE**; the wider master task and its audit evidence remain outstanding.
+
+**Execution boundary:** the owner explicitly instructed to save this checkpoint and **not proceed to the next block**. Pause implementation here until the owner asks to continue.
