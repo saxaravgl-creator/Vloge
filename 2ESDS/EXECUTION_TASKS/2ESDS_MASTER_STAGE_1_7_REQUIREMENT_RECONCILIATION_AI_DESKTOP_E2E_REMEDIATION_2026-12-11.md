@@ -2509,3 +2509,21 @@ These are focused runtime/typecheck checks, not a full Vitest run or real Obsidi
 **Process 2A-1: DONE.**  
 **Process 2A overall: IN PROGRESS.**  
 **Next:** Process 2A-2 — full Stage 1 atomization, dependency/import-boundary audit, lifecycle review and complete Plugin storage call-site trace. No Stage 1/2 or Stage 1–7 certification is claimed.
+
+
+---
+
+## 40. Process 2A-2a — core purity and persistence boundary source review (2026-12-11)
+
+**Execution report:** [2ESDS_PROCESS_2A_2A_CORE_BOUNDARY_AND_STORAGE_REVIEW_2026-12-11.md](../EXECUTION_REPORTS/2ESDS_PROCESS_2A_2A_CORE_BOUNDARY_AND_STORAGE_REVIEW_2026-12-11.md).  
+**Updated matrix:** [Stage 1–2 atomic matrix, Process 2A](../INTEGRATION_AUDIT/STAGE_1_2_ATOMIC_REQUIREMENTS_MATRIX_PROCESS_2A_2026-12-11.md).
+
+- All 39 current `src/core/**/*.ts` files at product HEAD `11b0c3b...` were scanned. No forbidden Obsidian/Electron/Node/fs/path/DOM/storage/Vault imports or tokens were found; no imports from core to features/app/platform/infrastructure were found.
+- This is source-level evidence, not a committed automated regression guard. Full dependency graph/cycle analysis is still OPEN.
+- The shared persistence adapter was traced: library and note-assignment writes use the adapter/host queue/readback path. One composition-root direct `this.loadData()` call and fire-and-forget `onunload()` persist remain review leads, not confirmed defects.
+- No product files were changed; no new tests were committed. Existing exact-SHA CI/Package results remain those in §§39.2 and Process 2A-1; no new gate was run in this source-only review.
+- The Obsidian view wrapper imports the feature renderer/shared UI token. This is recorded for architecture-policy reconciliation, not labelled a violation without proof.
+
+**Process 2A-2a: DONE.**  
+**Process 2A overall: IN PROGRESS.**  
+**Next:** Process 2A-2b — complete import graph/cycle analysis, verify platform-view/shared-ui boundary, review async unload persistence semantics and finish Stage 1 source atomization. No Stage 1 certification is claimed.
