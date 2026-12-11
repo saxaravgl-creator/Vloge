@@ -180,6 +180,8 @@ The current execution environment has Node.js and Xvfb available, but no Obsidia
 
 ---
 
+Документационный PR для этого checkpoint: [Vloge PR #3](https://github.com/saxaravgl-creator/Vloge/pull/3) — OPEN / DRAFT.
+
 ## 7. Следующая точная операция для нового чата
 
 Начать с этого отчёта и текущей ветки. Не перечитывать старую ветку как основной источник состояния.
