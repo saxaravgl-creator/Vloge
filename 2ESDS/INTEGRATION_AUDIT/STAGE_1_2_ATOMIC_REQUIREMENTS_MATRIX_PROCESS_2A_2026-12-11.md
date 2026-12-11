@@ -174,3 +174,23 @@ All 24 rows below are source-grounded audit atoms derived from the accepted sour
 **Interpretation:** SOURCE MAPPED does not mean code/test VERIFIED. The Stage 1 source gap remains OPEN; all derived atoms need exact code/test evidence and explicit statuses. Historic F-01…F-08 remain trace labels only.
 
 **Stage 1 status:** PARTIAL / NOT CERTIFIED. **Stage 1–7: NOT CERTIFIED.**
+
+
+## 8. Process 2A-2d — current code/test evidence status for S1-C01…C24
+
+**Detailed traceability report:** [Process 2A-2d Stage 1 atom traceability](../EXECUTION_REPORTS/2ESDS_PROCESS_2A_2D_STAGE1_ATOM_TRACEABILITY_2026-12-11.md).
+
+| Atom group | Evidence result | Current interpretation |
+|---|---|---|
+| S1-C01…C04 | Single plugin/package/bundle and layer layout observed; thin entry delegates to composition root; current CI/Package passed at exact SHA | **VERIFIED** for source/config structure; package and entry tests are bounded |
+| S1-C05…C07 | 92-file import graph mapped; no core outward edge; three-module runtime import cycle in callout visualization; no no-cycle regression test found | **PARTIAL / NOT MET** — cycle requirement is not met; guard missing |
+| S1-C08 | 39 core files source-scanned; no forbidden core dependency found | **VERIFIED** source scan only; no automated boundary guard |
+| S1-C09…C10 | Plugin cleanup code and idempotent style teardown tests exist; actual unload final persistence is fire-and-forget; full lifecycle call-site inventory remains open | **PARTIAL** |
+| S1-C11…C12 | Adapter tests cover roundtrip, corruption, generations/concurrency and migrations; direct `this.loadData()` remains in composition root | **PARTIAL** |
+| S1-C13 | Manifest has `isDesktopOnly=false`; package/build gate passes; actual platform API inventory and real host checks remain open | **PARTIAL** |
+| S1-C14…C19 | Strict TS config, ESLint/Prettier, esbuild, npm lock/Node pins, Vitest suite and exact-SHA CI are present; CI records 98 files / 1,103 tests | **VERIFIED** for inspected config and exact SHA automated evidence; unsafe suppression and broader compatibility audits remain scoped |
+| S1-C20…C21 | CI and Package runs `48545220330` / `48545220405` both SUCCESS on exact `11b0c3b...`; Package validates dist, checksums and ZIP structure | **VERIFIED** at that exact SHA |
+| S1-C22 | Accessibility requirements are in ADR-022/Architecture overview; selected UI tests exist, but no complete Stage 1–7 accessibility trace is complete | **PARTIAL** |
+| S1-C23…C24 | Current bounded changes obey minimal-scope, feature-branch and truthful-reporting rules | **VERIFIED for this execution only**; not a historical repository-wide certification |
+
+**Important:** these are derived atoms from current accepted sources, not original Stage 1 primary IDs. The source gap remains OPEN. Stage 1 and Stage 1–7 remain NOT CERTIFIED.
