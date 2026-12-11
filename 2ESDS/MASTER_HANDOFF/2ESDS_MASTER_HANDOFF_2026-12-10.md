@@ -962,3 +962,61 @@ Those earlier task documents remain intact as history and detailed inputs. They 
 - Stage 8/release/tag: OUT OF SCOPE.
 
 The next executor starts from a fresh live read of the official product branch and performs W0 → W9 from the new master task. No stale source SHA, historical CI count or old PASS summary may be copied as current evidence.
+
+
+---
+
+## 22. Stage 7 scoped ZIP import and backup-integrity remediation checkpoint
+
+**Last updated:** 2026-12-11  
+**Execution task:** [Stage 1–7 requirement reconciliation / AI Desktop E2E remediation](../EXECUTION_TASKS/2ESDS_MASTER_STAGE_1_7_REQUIREMENT_RECONCILIATION_AI_DESKTOP_E2E_REMEDIATION_2026-12-11.md)  
+**Product repository:** `MyFajr/2esds`  
+**Canonical product baseline:** `delivery/android-installable` at `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
+
+### 22.1 Current implementation delivery
+
+A focused Stage 7 remediation set has been prepared on the product fork and submitted as **draft PR #39**:
+
+[PR #39 — Stage 7 scoped import and backup integrity fixes](https://github.com/MyFajr/2esds/pull/39)
+
+Checkpoint recorded in the execution task:
+- PR head: `398922eb2c33d8e990d86e9cbf65a673c6f81978`.
+- Base: `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
+- PR state: open, draft, not merged; mergeable at the recorded checkpoint.
+- Changed files: 8; additions: 1,965; deletions: 73.
+- Exact-head Actions runs `48718825109` and `48718824898` were `completed/action_required`; this is an approval gate, not a passing CI result. No full CI/Package success is claimed.
+
+The PR scope includes scoped ZIP replacement, typed import wizard state, backup history integrity, provenance/category hash readback, partial-import warning and one-shot commit behavior, ZIP export error feedback, nested ZIP failure handling, interrupted-import recovery, and import modal/commit race guards.
+
+### 22.2 Additional Stage 7 concurrency hardening
+
+Two concurrency areas were investigated and covered with focused integration/runtime checks:
+
+1. **Import workflow**
+   - Commit is blocked while entry-selection or conflict-resolution dialogs are open.
+   - Overlapping Inspect/modal actions are refused.
+   - Modal results are checked against the exact inspected operation after awaiting; stale results after Cancel/new Inspect are discarded.
+   - Duplicate Commit, Cancel and Inspect are blocked while the merge/replace chooser and durable commit are pending.
+   - Runtime-invalid import mode values are rejected.
+   - Regression tests cover late modal resolution after cancellation and duplicate actions during a pending mode chooser.
+
+2. **Backup restore**
+   - Duplicate Restore, Restore/Inspect, Backup/Create and backup cancel are blocked while restore persistence is pending.
+   - The guard is released in `finally`; unexpected persistence errors produce warning feedback and mark the session unhealthy because the durable outcome may be uncertain.
+   - A regression test holds `PluginDataHost.saveData()` and verifies that competing actions are rejected while the first restore completes to the expected backup snapshot.
+
+Focused runtime and strict source/test TypeScript checks were recorded as passing in the execution task. These checks are **not** a substitute for full Vitest, exact-head CI/Package or real Obsidian Desktop E2E.
+
+### 22.3 Evidence and limitations
+
+The detailed finding, implementation notes, regression scenarios, exact PR checkpoint and status matrix are recorded in Sections 52–53 of the execution task linked above. That execution task is the detailed evidence ledger; this master handoff is the navigation/status summary.
+
+Still outstanding:
+- repository maintainer approval for PR #39 Actions;
+- full exact-head CI and Package success;
+- review/fix of any CI failures and merge into the canonical product branch;
+- remaining Stage 7 recovery/failure permutations;
+- atomic reconciliation of all authoritative Stage 1–7 requirements;
+- real Obsidian Desktop isolated-vault E2E with trusted user input, visual/accessibility evidence and failure artifacts.
+
+**Status:** Stage 7 remediation is PARTIAL and awaiting CI/maintainer gate. Master Stage 1–7 is NOT CERTIFIED. No claim of merge, release, full regression pass or real Desktop E2E completion is made. Do not treat the fork PR or focused runtime checks as official delivery until the canonical repository contains the reviewed merge and exact-SHA evidence.
