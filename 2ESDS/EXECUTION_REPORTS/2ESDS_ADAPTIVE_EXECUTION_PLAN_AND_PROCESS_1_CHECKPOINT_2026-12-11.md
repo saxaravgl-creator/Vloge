@@ -100,3 +100,13 @@
 - Initial Stage 1–2 matrix and source inventory addendum are linked from §27 of the MASTER HANDOFF.
 
 Next: Process 2A-2, not a Stage-wide certification claim.
+
+
+## 6. Process 2A-2a — core boundary and storage
+
+| Subprocess | Scope | Status |
+|---|---|---|
+| **2A-2a** | Read all 39 core files; scan host/DOM/Node/storage and cross-layer references; map source imports; review 16 app/persistence files and unload save path | **DONE** — no forbidden core references found; adapter is central; two lifecycle/storage leads remain open |
+| **2A-2b** | Build full dependency graph/cycle check; reconcile platform ItemView → feature renderer/shared-ui boundary; verify unload flush semantics and finish Stage 1 atomization | NEXT |
+
+2A-2a is source review only. No product code was changed; no new automated guard was added; do not promote the source scan to a Stage 1 certification.
