@@ -1374,3 +1374,62 @@ Canonical product HEAD is unchanged: `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
 5. Only then open a focused code PR on a dedicated product feature branch, run CI/Package on its exact new SHA and leave it unmerged.
 
 **Resume invariant:** no code change is implied by these reports. Keep canonical upstream `MyFajr/2esds@11b0c3b...` separate from the owner's divergent fork ref and separate from the Vloge evidence branch. Do not mark Stage 1 complete from green CI alone.
+
+
+---
+
+## 32. Process 2A-2e — Callout import-cycle remediation completed on unmerged product PR (2026-12-11)
+
+**Detailed report:** [2ESDS_PROCESS_2A_2E_CALLOUT_CYCLE_REMEDIATION_2026-12-11.md](../EXECUTION_REPORTS/2ESDS_PROCESS_2A_2E_CALLOUT_CYCLE_REMEDIATION_2026-12-11.md).  
+**Updated matrix:** [Stage 1–2 atomic requirements matrix](../INTEGRATION_AUDIT/STAGE_1_2_ATOMIC_REQUIREMENTS_MATRIX_PROCESS_2A_2026-12-11.md).  
+**Product PR:** [MyFajr/2esds #42 — remove Callout runtime import cycle](https://github.com/MyFajr/2esds/pull/42).
+
+### 32.1 Implementation and commit state
+
+- Product fix branch: `delivery/stage1-callout-import-cycle-2026-12-11`.
+- Exact original base: `MyFajr/2esds:delivery/android-installable@11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
+- Final PR head after generated package refresh: `001f2911521b7df961310ae5dbdef5fb31fc63fc`.
+- Three-module Callout cycle is broken by adding leaf `callout-families.ts` and changing contract/parser, renderer and preview to import directly from it. `callout-styles.ts` keeps compatibility re-exports.
+- Added AST-based architecture test that blocks runtime cycles across production relative imports while excluding type-only edges.
+- Added only the exact remediation branch to the Package workflow generated-output allowlist. Standard Package workflow committed updated `main.js`, `dist/2esds/main.js`, SHA256SUMS and versioned install ZIP.
+- Product PR #42 remains OPEN / DRAFT / NOT MERGED; no merge/release/tag was performed. It has 11 changed files (source/test, narrow workflow rule and reproducible generated deliverables).
+
+### 32.2 Final exact-PR-head gates
+
+Both workflows completed SUCCESS on the **same final PR head** `001f291...`:
+- CI: [run 48829981115](https://github.com/MyFajr/2esds/actions/runs/48829981115) — typecheck, lint, formatting, build, validation and tests all PASS; **99 test files / 1,104 tests**.
+- Package: [run 48829981090](https://github.com/MyFajr/2esds/actions/runs/48829981090) — quality gate, manifest/version, dist inventory, source/build reproducibility, SHA-256 and ZIP integrity all PASS. The job logged: `Package verified: inventory, SHA-256 and ZIP structure OK`.
+
+These are final exact-PR-head checks. Earlier intermediate attempts failed on the new guard's strict TypeScript narrowing, formatting and one test assertion; all were corrected before the final two green runs. Do not copy intermediate failure statuses into the final state, but retain them in GitHub Actions history.
+
+### 32.3 Updated finding states
+
+- ARCH-2A-2B-01 / S1-C07 — Callout runtime import cycle: **REMEDIATED ON OPEN / DRAFT PR #42**; new no-cycle test passes on final PR head. It is not yet part of the base branch.
+- S1-C05 — inward dependency direction: **PARTIAL / VERIFIED ON PR HEAD** for the focused internal relative-import graph; wider architecture certification remains separate.
+- ARCH-2A-2B-02 — direct note-assignment `this.loadData()` at `plugin.ts:251`: **OPEN**.
+- ARCH-2A-2B-03 — fire-and-forget `librarySession.persist()` inside synchronous `onunload()`: **OPEN**; durable data loss was not reproduced, and real Obsidian host behavior remains unverified.
+- ARCH-2A-2B-04 — no focused test for final persistence through the real plugin hook: **OPEN**.
+- Original standalone Stage 1 primary specification: **NOT LOCATED** in the checked-in TZ archive.
+- Derived atoms S1-C01…C24 remain traceability IDs from accepted current sources; they are not recovered original Stage 1 wording.
+
+### 32.4 Process state and next bounded block
+
+- Process 2A-1: DONE.
+- Process 2A-2a: DONE.
+- Process 2A-2b: DONE.
+- Process 2A-2c: PARTIAL — accepted source set and derived atoms mapped; original standalone Stage 1 source still missing.
+- Process 2A-2d: PARTIAL — initial mapping for all 24 derived atoms published.
+- **Process 2A-2e: DONE — focused Callout import-cycle remediation is implemented, exact final PR-head CI and Package passed, and product PR #42 is open as draft/unmerged.**
+- Process 2A overall: IN PROGRESS.
+- Stage 1 remains PARTIAL / NOT CERTIFIED.
+- Stage 1–7 remains NOT CERTIFIED.
+- Vloge PR #3 remains a separate OPEN / DRAFT / NOT MERGED documentation/evidence PR.
+
+**Next bounded block — Process 2A-2f:**
+1. Route the remaining note-assignment startup read through a typed persistence adapter API or a validated startup snapshot; add a regression test preventing direct host reads in the composition root.
+2. Complete lifecycle event/resource ownership inventory and test the actual plugin `onunload()` final pending-persistence path.
+3. Define the unload guarantee honestly: the Obsidian lifecycle hook is synchronous; do not claim final fire-and-forget save is durable without a real host reproduction.
+4. Continue remaining S1-C10/C13/C15/C22 evidence (lifecycle registrations, Android API inventory, TS suppression inventory, keyboard/focus/accessibility trace).
+5. Keep PR #42 open for review and separate from the next remediation. Do not merge either PR as part of this checkpoint.
+
+**Resume invariant:** verify live product PR #42 head and checks before continuing. Keep the missing original Stage 1 primary source visible. Never carry CI/Package PASS to a new SHA without rechecking.
