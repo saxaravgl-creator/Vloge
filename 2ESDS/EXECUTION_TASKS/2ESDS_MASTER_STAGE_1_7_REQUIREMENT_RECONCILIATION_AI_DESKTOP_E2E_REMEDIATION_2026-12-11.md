@@ -2473,3 +2473,39 @@ These are focused runtime/typecheck checks, not a full Vitest run or real Obsidi
 **Актуальная операционная разбивка и checkpoint Process 1:** [2ESDS_ADAPTIVE_EXECUTION_PLAN_AND_PROCESS_1_CHECKPOINT_2026-12-11.md](../EXECUTION_REPORTS/2ESDS_ADAPTIVE_EXECUTION_PLAN_AND_PROCESS_1_CHECKPOINT_2026-12-11.md).
 
 Статус Process 1: DONE. Process 2A — NEXT. Полный master scope остаётся открытым; Stage 1–7 не сертифицированы.
+
+
+---
+
+## 39. Process 2A-1 — source intake and initial Stage 1–2 atomization checkpoint (2026-12-11)
+
+**Checkpoint report:** [2ESDS_PROCESS_2A_1_SOURCE_INTAKE_STAGE1_2_CHECKPOINT_2026-12-11.md](../EXECUTION_REPORTS/2ESDS_PROCESS_2A_1_SOURCE_INTAKE_STAGE1_2_CHECKPOINT_2026-12-11.md).
+
+**Published supporting artifacts:**
+- [Source inventory classification addendum](../INTEGRATION_AUDIT/STAGE_1_7_SOURCE_INVENTORY_CLASSIFICATION_ADDENDUM_2026-12-11.md).
+- [Initial Stage 1–2 atomic matrix](../INTEGRATION_AUDIT/STAGE_1_2_ATOMIC_REQUIREMENTS_MATRIX_PROCESS_2A_2026-12-11.md).
+
+### 39.1 Verified live source state
+
+- Historical inventory snapshot: 236 unique paths, blob SHA `96c8b4dcc0621f0abc2573f9be0ea157ef889aae`.
+- Live `MyFajr/TZ:main`: commit `b010edfcd117493e09badc695345295bafbff60e`, tree `77b148ea526782bd19221f3bdcabe05fb9626f45`, 237 files under `2ESDS/`.
+- Additional 237th file: `CONTINUATION_TASKS/STAGE_1_7_AUTONOMOUS_RECURSIVE_EXECUTION_AND_GITHUB_ONLY_REPORTING_2026-12-10.md`, blob `6877b4facb363de8b414e2dc3af258da869485d5`.
+- This is a snapshot delta, not a retroactive correction of the 236-row historical inventory.
+
+### 39.2 Exact product baseline revalidation
+
+- `MyFajr/2esds:delivery/android-installable` HEAD `11b0c3b683bafc0e26bb9038f0539a0cc0334743`, version 0.1.3.
+- Exact-head CI run `48545220330`: SUCCESS; raw log confirms 98 test files / 1,103 tests passed.
+- Exact-head Package run `48545220405`: SUCCESS.
+- Stage 2 class registry/parser tests are explicitly visible as passed in the raw CI output. These automated results do not prove Desktop/Android host acceptance.
+
+### 39.3 Scope and status
+
+- Completed: first folder/type inventory breakdown; current 236→237 reconciliation; authority review of AGENTS, ADR-001/002/004 and owner decisions; first mapping of 8 Stage 1 and 8 Stage 2 atoms; exact-SHA CI/Package revalidation.
+- Not completed: individual semantic reading/classification of all 237 documents; full Stage 1 dependency/core-purity scan; full Stage 2 primary-spec reconstruction; all cross-stage rows; real-host acceptance.
+- Specific source gaps and code audit leads are recorded in the Process 2A-1 report and matrix. Direct `loadData()` and asynchronous unload persistence are leads only, not confirmed defects.
+- ADR-002 is ACCEPTED by its 6 December addendum; ADR-004 is ACCEPTED and defines inline scope for the 30 IDs. Historical PROPOSED passages are superseded. No grammar redesign or `:::` is authorized.
+
+**Process 2A-1: DONE.**  
+**Process 2A overall: IN PROGRESS.**  
+**Next:** Process 2A-2 — full Stage 1 atomization, dependency/import-boundary audit, lifecycle review and complete Plugin storage call-site trace. No Stage 1/2 or Stage 1–7 certification is claimed.
