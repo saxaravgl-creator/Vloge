@@ -1370,3 +1370,77 @@ Added regression coverage for:
 
 **No full Stage 7 or Stage 1–7 completion is claimed.**
 
+
+
+---
+
+## 40. Stage 7 backup UI-action and commit-marker fault-injection coverage
+
+**Workstream:** W6 — Stage 7 Backup / Restore / Recovery UI action and failure-path closure.  
+**Product base:** `MyFajr/2esds:delivery/android-installable`, SHA `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
+
+### 40.1 Additional coverage added to PR #39
+
+The backup/restore integration test fixture now uses one shared `OperationJournal` instance in both `LibrarySession` and `registerNavigationActions`, matching the official plugin composition in `src/app/lifecycle/plugin.ts`. This was necessary for commit-marker fault injection to exercise the production persistence envelope rather than an incomplete test fixture.
+
+Added/expanded UI-action integration checks:
+1. `action.backup.create` persists a SHA-256 history digest; `action.backup.restore.commit` restores the object-version history and confirms it through host reload.
+2. A backup with changed object-version history and the original digest is refused by the registered restore action; the live library remains unchanged, the pre-restore recovery point remains present, and host reload retains the original current records/history.
+3. When backup creation cannot persist, the UI action returns a warning and the previously committed library remains intact; no successful backup artifact remains in the session.
+4. Commit-marker failure is injected after the replacement snapshot has been written. The restore action returns a warning, rolls back to the pre-restore data, clears the temporary recovery point, and authoritative `reloadFromHost()` confirms the old data is still stored.
+
+The prior four backup unit tests remain in the same PR:
+- valid version/undo history round-trip;
+- object-version history corruption rejection;
+- redo history corruption rejection;
+- legacy backup read compatibility with omission of unverifiable history.
+
+### 40.2 Validation on the latest PR source snapshot
+
+- Local files used for focused strict checks were kept aligned with current PR branch code.
+- `tsc --noEmit -p tsconfig-source-check.json`: PASS for `backup-restore.ts` and `register-actions.ts`.
+- `tsc --noEmit -p tsconfig-test-check.json`: PASS for backup unit and integration test modules.
+- Focused TypeScript-transpile/runtime harness (project TS modules transpiled to CommonJS, no mocked repository internals) observed:
+  - valid backup UI action restores object-version history and passes authoritative readback;
+  - tampered history produces warning without applying the restored snapshot; current records survive reload;
+  - failed backup creation produces warning and retains the previously committed library;
+  - commit-marker write fault produces a warning, rolls back, and survives authoritative reload.
+- This remains a focused runtime/typecheck, **not** a Vitest run or full `check:full`.
+
+### 40.3 Latest PR and CI checkpoint
+
+- Draft PR: [#39 — Stage 7 scoped import and backup integrity fixes](https://github.com/MyFajr/2esds/pull/39).
+- Latest exact PR head: `33262107aef082902f3c7ad3c329c44857ea3e4c`.
+- Official base: `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
+- Five files changed; 569 additions / 21 deletions.
+- PR remains OPEN / DRAFT / NOT MERGED.
+- Latest exact-head CI workflow runs: `48713994702` and `48713994736`; both ended `action_required`. No test/build/package job has executed yet. Maintainer approval is still required.
+- Full Vitest, `check:full`, Package validation on new product SHA, merge and installable ZIP rebuild are all still pending.
+
+### 40.4 Reconciliation of restore action behavior
+
+The source audit confirmed:
+- `LibrarySession.persist()` reconciles failed/uncertain writes against authoritative host data and rolls back to its last committed snapshot when the attempted write is not durable.
+- The production plugin constructs `LibrarySession` with the same `OperationJournal` that is passed to the navigation action registration.
+- The commit-marker branch explicitly applies the saved pre-restore recovery artifact, restores the prior recovery-point reference, persists the rollback and warns. The new fault-injection test now verifies this end-to-end.
+- No separate product defect was confirmed in these restore action branches during this pass; the concrete missing evidence was UI-action failure-path coverage and the integration-test journal wiring.
+
+### 40.5 Current Stage 7 status
+
+| Item | Status |
+|---|---|
+| Scoped ZIP replace P0 fix | IMPLEMENTED IN PR #39; CI PENDING |
+| Typed merge wizard P2 fix | IMPLEMENTED IN PR #39; targeted runtime verified |
+| Backup history integrity P1 fix | IMPLEMENTED IN PR #39; unit + UI-action runtime checks |
+| Backup create storage failure path | UI-action tested; targeted runtime passes |
+| Restore commit-marker rollback | fault-injection UI-action test added; targeted runtime passes |
+| Full Vitest / check:full | NOT RUN |
+| Exact-head CI / Package | BLOCKED: GitHub Actions `action_required` |
+| PR merge / official delivery integration | NOT DONE |
+| Stage 7 overall | PARTIAL / NOT CERTIFIED |
+| Master Stage 1–7 overall | NOT CERTIFIED |
+
+**Next actions:** obtain maintainer approval for PR #39 Actions; run exact-head CI and Package; fix failures before merge. Continue remaining Stage 7 mixed-bundle import/conflict matrix, ZIP selection edge cases, Background catalog readback and recovery/failure-injection scenarios. Keep all earlier Grok findings open until their implementation and exact-SHA package gates are closed.
+
+**No full Stage 7 or Stage 1–7 completion is claimed.**
+
