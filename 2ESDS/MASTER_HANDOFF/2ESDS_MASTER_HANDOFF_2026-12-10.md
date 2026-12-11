@@ -1196,3 +1196,29 @@ Process 1 завершён: live baseline и PR state перечитаны; ст
 
 **Следующий шаг:** Process 2A — открыть inventory 236 документов и первичные Governance/AGENTS/ADR/Stage 1–2 источники, классифицировать authority и начать атомарную requirements matrix. Desktop E2E остаётся отдельным обязательным gate; отсутствие Desktop в прошлой среде не трактовать как PASS.
 
+
+
+---
+
+## 27. Process 2A-1 — source intake and Stage 1–2 initial checkpoint (2026-12-11)
+
+Подробный checkpoint: [2ESDS_PROCESS_2A_1_SOURCE_INTAKE_STAGE1_2_CHECKPOINT_2026-12-11.md](../EXECUTION_REPORTS/2ESDS_PROCESS_2A_1_SOURCE_INTAKE_STAGE1_2_CHECKPOINT_2026-12-11.md).
+
+Артефакты:
+- [Source inventory classification addendum](../INTEGRATION_AUDIT/STAGE_1_7_SOURCE_INVENTORY_CLASSIFICATION_ADDENDUM_2026-12-11.md).
+- [Stage 1–2 atomic matrix](../INTEGRATION_AUDIT/STAGE_1_2_ATOMIC_REQUIREMENTS_MATRIX_PROCESS_2A_2026-12-11.md).
+
+### Live baseline
+
+- `MyFajr/2esds:delivery/android-installable` HEAD: `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
+- Exact CI `48545220330`: SUCCESS — 98 test files / 1,103 tests.
+- Exact Package `48545220405`: SUCCESS.
+- `MyFajr/TZ:main` HEAD: `b010edfcd117493e09badc695345295bafbff60e`; live `2ESDS/` count 237 versus historical inventory 236. Additional file and blob SHA are in the inventory addendum.
+
+### Result
+
+Process 2A-1 завершён в ограниченном объёме. Stage 2 registry/combination/parser tests подтверждены raw CI output. Stage 1 source mapping остаётся PARTIAL/NOT TESTED по ряду атомов; исходная полная Stage 2 спецификация не обнаружена в product `docs/phase-2/` и должна быть установлена по точному source path. Полная классификация 237 документов ещё не выполнена.
+
+**Next READY step:** Process 2A-2 — atomize Stage 1 source, inspect full dependency direction/core purity, lifecycle ownership, and all load/save adapter call sites on the same live product SHA.
+
+Никакая Stage certification не заявляется. Исторический owner handoff и Product HEAD остаются различными источниками; не копировать старые PASS на новый SHA.
