@@ -1809,3 +1809,83 @@ This checks that failed child selection returns a typed failure and does not pre
 
 **No full Stage 7 or Stage 1–7 completion is claimed.**
 
+
+
+---
+
+## 46. Discrete import dialog failures: warning feedback, retry and cancellation safety
+
+**Workstream:** W6 — Stage 7 discrete import action pipeline (inspect → choose entries → resolve conflict → commit/cancel).  
+**Finding severity:** P2 — several rejected dialog promises could escape the dispatcher instead of returning an action warning.  
+**Product base:** `MyFajr/2esds:delivery/android-installable`, SHA `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
+
+### 46.1 Defect confirmed
+
+A source read of the registered UI actions found four asynchronous file-dialog calls not protected by a local error boundary:
+1. `action.import.inspect` awaited `fileIO.pickZipFile()` before entering its `try/catch`.
+2. `action.import.choose-entries` awaited `reviewImportEntries()` without a catch.
+3. `action.import.resolve-conflict` awaited `reviewConflicts()` without a catch.
+4. `action.import.commit` awaited `chooseImportMode()` without a catch.
+
+If any adapter promise rejected (system picker failure, modal error, host exception), the rejected handler promise escaped `ActionDispatcher`; the caller did not receive normal `ActionFeedback`. This was inconsistent with the adjacent `runScopedImport` path, which already wraps its file-picker and modal operations in a catch boundary.
+
+### 46.2 Fix submitted in PR #39
+
+The file-picker invocation is now inside the inspect action's `try/catch`. Entry-selection, conflict-resolution and mode-selection dialogs each have their own error boundary. They return warning feedback carrying the underlying error text and explicitly state that nothing was committed.
+
+The import operation is retained after selection/conflict/mode dialog failure, so the owner can retry that specific step or cancel. No commit is attempted when the mode chooser rejects.
+
+### 46.3 Five UI-action regression tests
+
+Added in `tests/integration/stage7-import-pipeline.test.ts`:
+1. File picker rejects during inspect → warning feedback, existing library snapshot unchanged.
+2. Entry-selection modal rejects → warning; a subsequent explicit selection and commit succeeds.
+3. Conflict-resolution modal rejects → warning; existing library snapshot remains unchanged; a subsequent explicit `skip` resolution succeeds.
+4. Merge/replace mode modal rejects → warning; no records imported; a subsequent explicit merge retry succeeds.
+5. Explicit `action.import.cancel` after inspect → library remains unchanged; a subsequent commit attempt is refused because the active import intent was cleared.
+
+### 46.4 Runtime and typecheck results
+
+Focused runtime execution against the actual registered UI dispatcher passed all five cases:
+- picker failure warning / no mutation;
+- selection-dialog failure and successful retry;
+- conflict-dialog failure and explicit recovery;
+- mode-dialog failure, no commit and explicit retry;
+- explicit cancel, no mutation and later commit refusal.
+
+Strict TypeScript source check: PASS.  
+Strict TypeScript integration-test check: PASS.  
+Full Vitest / `check:full`: NOT RUN; local npm registry access remains unavailable.  
+Real Obsidian Desktop UI modal E2E: NOT RUN; the focused tests use the project UI runtime and injected file adapter.
+
+### 46.5 Latest PR and CI checkpoint
+
+- Draft PR: [#39 — Stage 7 scoped import and backup integrity fixes](https://github.com/MyFajr/2esds/pull/39).
+- Latest exact head: `5e90f5622f3846dacfb417f9c4bcf829e34e0829`.
+- Base: `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
+- Seven files changed; 1,223 additions / 53 deletions.
+- OPEN / DRAFT / NOT MERGED.
+- Latest exact-head Actions runs: `48715929523` and `48715929530`; both ended `action_required`. No test/build/package job executed; repository approval is still required.
+- Full Vitest/check:full, CI/Package, official merge and installer rebuild remain pending.
+
+| Item | Status |
+|---|---|
+| Scoped ZIP replace P0 fix | IMPLEMENTED IN PR #39; CI PENDING |
+| Typed import wizard P2 fix | IMPLEMENTED IN PR #39; runtime verified |
+| Backup history integrity P1 fix | IMPLEMENTED IN PR #39; runtime verified |
+| Provenance/category hash readback P1 fix | IMPLEMENTED IN PR #39; mixed-bundle readback verified |
+| Partial import warning P2 fix | IMPLEMENTED IN PR #39; runtime verified |
+| ZIP export error feedback P2 fix | IMPLEMENTED IN PR #39; runtime verified |
+| Background catalog projection after mixed import | UI test + runtime verified |
+| Nested ZIP missing/malformed child handling | typed failure + valid sibling test; runtime verified |
+| Discrete import picker/modal rejection and cancellation | five UI-action tests + runtime verified |
+| Full Vitest / check:full | NOT RUN |
+| Exact-head CI / Package | BLOCKED: GitHub Actions `action_required` |
+| PR merge / official delivery integration | NOT DONE |
+| Stage 7 overall | PARTIAL / NOT CERTIFIED |
+| Master Stage 1–7 overall | NOT CERTIFIED |
+
+**Next actions:** obtain maintainer approval for PR #39 Actions; run exact-head CI and Package; fix failures before merge. Continue remaining W6 crash/restart recovery and conflict permutations, then resume W1/W2 requirement atomization and real Obsidian Desktop integration proof.
+
+**No full Stage 7 or Stage 1–7 completion is claimed.**
+
