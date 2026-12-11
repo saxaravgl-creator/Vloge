@@ -1327,3 +1327,50 @@ A separate derived audit register of **24 source-grounded atoms (S1-C01…S1-C24
 5. Update matrix and MASTER HANDOFF after each bounded block and read back all changed documents.
 
 **Resume invariant:** the Stage 1 standalone primary source is still missing from the checked TZ archive. Continue against the accepted current source set, keep this provenance gap visible, and do not claim Stage 1 closure or Stage 1–7 certification.
+
+
+---
+
+## 31. Process 2A-2d — Stage 1 atom-to-code/test traceability checkpoint (2026-12-11)
+
+**Detailed report:** [2ESDS_PROCESS_2A_2D_STAGE1_ATOM_TRACEABILITY_2026-12-11.md](../EXECUTION_REPORTS/2ESDS_PROCESS_2A_2D_STAGE1_ATOM_TRACEABILITY_2026-12-11.md).  
+**Updated matrix:** [Stage 1–2 atomic requirements matrix](../INTEGRATION_AUDIT/STAGE_1_2_ATOMIC_REQUIREMENTS_MATRIX_PROCESS_2A_2026-12-11.md).
+
+### 31.1 Exact-SHA workflow evidence
+
+Canonical product HEAD is unchanged: `11b0c3b683bafc0e26bb9038f0539a0cc0334743`. Live GitHub Actions reads confirmed:
+- CI run `48545220330` — SUCCESS, exact head SHA.
+- Package run `48545220405` — SUCCESS, exact head SHA.
+- The CI output previously recorded 98 test files / 1,103 tests. This is existing exact-SHA workflow evidence; it is not a new local run in this checkpoint.
+
+### 31.2 Atom traceability outcome
+
+- All 24 derived atoms S1-C01…S1-C24 now have initial code/config/test/evidence mappings in the detailed report.
+- Toolchain and package atoms S1-C14…C21 are verified at configuration and exact-SHA CI/Package level, with the limitations recorded in the report.
+- The 39-file core isolation scan remains source-clean; however there is no dedicated automated dependency-boundary/cycle regression guard.
+- A real runtime import cycle violates the no-cycle architecture obligation (S1-C07). It is not a reproduced rendering crash, but it is a confirmed architecture nonconformance.
+- S1-C09/S1-C10 lifecycle obligations remain PARTIAL. The real plugin `onunload()` final persistence call is fire-and-forget; current tests cover helper cleanup but not the final durable flush through the real hook.
+- S1-C11 remains PARTIAL because composition root still contains `this.loadData()` at `plugin.ts:251`; adapter test suite does not enforce a single host access path.
+- S1-C22 accessibility remains PARTIAL pending complete clause-to-control/keyboard/focus evidence.
+- S1-C01…C24 are derived atom IDs from current accepted sources, not recovered original Stage 1 source IDs.
+
+### 31.3 Current process status
+
+- Process 2A-1: DONE.
+- Process 2A-2a: DONE.
+- Process 2A-2b: DONE.
+- Process 2A-2c: PARTIAL — standalone original Stage 1 source remains NOT LOCATED; accepted source set and 24 derived atoms are mapped.
+- **Process 2A-2d: PARTIAL — initial code/config/test/evidence mapping of all 24 derived atoms is published; open items are recorded.**
+- Process 2A overall: IN PROGRESS.
+- Stage 1 remains PARTIAL / NOT CERTIFIED; Stage 1–7 remains NOT CERTIFIED.
+- No product files/tests changed. No product implementation branch or PR created. No merge/release/tag/Stage 8 action.
+
+### 31.4 Next bounded block — Process 2A-2e
+
+1. Close the architecture fix design for the callout import cycle and add a no-cycle/dependency-boundary test proposal.
+2. Design a typed adapter operation for the one remaining direct note-assignment `loadData()`; define its tests and migration-safe data envelope behavior.
+3. Complete the lifecycle call-site and ownership inventory; add a focused plugin-hook persistence test while explicitly preserving the real Obsidian host limitation.
+4. Finish S1-C10/C13/C15/C22 evidence where still open (Obsidian event registrations, Android runtime dependency inventory, TS suppression inventory, keyboard/focus/accessibility trace).
+5. Only then open a focused code PR on a dedicated product feature branch, run CI/Package on its exact new SHA and leave it unmerged.
+
+**Resume invariant:** no code change is implied by these reports. Keep canonical upstream `MyFajr/2esds@11b0c3b...` separate from the owner's divergent fork ref and separate from the Vloge evidence branch. Do not mark Stage 1 complete from green CI alone.
