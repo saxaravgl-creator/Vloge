@@ -848,3 +848,117 @@ The ZIP hash and official-source links are recorded in [SHA256SUMS-OFFICIAL-DELI
 
 **Текущий статус:** ТЗ опубликовано; remediation implementation ещё не выполнялась в рамках этого задания. Следующий исполнитель начинает с live re-fetch delivery HEAD, воспроизводит проблемы на fixture, реализует исправления и публикует evidence/PR. Не объявлять Stage 1–7 полностью сертифицированными на основании предыдущего CI.
 
+
+
+---
+
+## 21. Единое мастер-ТЗ Stage 1–7 и AI-driven Desktop E2E — 2026-12-11
+
+**Новый главный execution task:** [2ESDS_MASTER_STAGE_1_7_REQUIREMENT_RECONCILIATION_AI_DESKTOP_E2E_REMEDIATION_2026-12-11.md](https://github.com/saxaravgl-creator/Vloge/blob/coordination/2esds-master-handoff-2026-12-10/2ESDS/EXECUTION_TASKS/2ESDS_MASTER_STAGE_1_7_REQUIREMENT_RECONCILIATION_AI_DESKTOP_E2E_REMEDIATION_2026-12-11.md)
+
+Task ID: 2ESDS-MASTER-STAGE-1-7-RECONCILIATION-AI-DESKTOP-E2E-2026-12-11  
+Task creation commit: c60c008ee7954793df75ba8920edda11f61f2912  
+Task scope: full atomic Stage 1–7 requirements reconciliation, confirmed product fixes, AI-driven UI testing, isolated real Obsidian Desktop E2E, Gallery/Preview repair, persistence and ZIP verification, localization, evidence and final exact-SHA certification.
+
+### 21.1 Live baseline revalidation
+
+- Canonical product: MyFajr/2esds.
+- Canonical branch: delivery/android-installable.
+- Live HEAD re-read at task preparation: 11b0c3b683bafc0e26bb9038f0539a0cc0334743.
+- This exact product baseline is version 0.1.3.
+- Baseline CI: 98 test files / 1,103 tests, SUCCESS — https://github.com/MyFajr/2esds/actions/runs/48545220330.
+- Baseline Package: SUCCESS — https://github.com/MyFajr/2esds/actions/runs/48545220405.
+- PR #36 and #37 are merged.
+- Old CI/Package results are baseline only. Any implementation change requires new exact-SHA evidence.
+
+### 21.2 Primary-source coverage
+
+The Vloge handoff references an inventory of 236 source documents in MyFajr/TZ/2ESDS:
+[236-source-document inventory](https://github.com/saxaravgl-creator/Vloge/blob/coordination/2esds-master-handoff-2026-12-10/2ESDS/MASTER_HANDOFF/2ESDS_SOURCE_DOCUMENT_INVENTORY_2026-12-10.md).
+
+The new master task requires:
+- classify every source file by authority and type;
+- read primary requirements and owner decisions for Stages 1–7;
+- enumerate every active normative sentence, bullet, table row, invariant, prohibition and acceptance criterion atomically;
+- map each atomic requirement to source anchor, code, test, exact SHA and evidence;
+- keep historical report claims separate from normative requirements;
+- distinguish PASS / FAIL / PARTIAL / NOT TESTED / BLOCKED / NOT APPLICABLE / CONFLICT;
+- never mark a user-facing requirement PASS because a button/handler exists or because unit tests/CI are green.
+
+### 21.3 AI-driven QA and real Obsidian Desktop
+
+The new master task makes a multi-layer QA system mandatory:
+- static and architecture tests;
+- unit tests;
+- repository/adapter contract tests;
+- DOM/UI behavior tests;
+- real Obsidian Desktop integration tests in a temporary isolated vault/profile;
+- visual, responsive and accessibility checks;
+- full ZIP/persistence/backup/recovery round-trip;
+- full regression after each remediation.
+
+Primary candidate harness: obsidian-integration-testing:
+https://mnaoumov.dev/obsidian-integration-testing/guides/getting-started/
+
+Supporting guides:
+- trusted user input: https://mnaoumov.dev/obsidian-integration-testing/guides/user-input/
+- AI agent driving Obsidian: https://mnaoumov.dev/obsidian-integration-testing/guides/agents/
+- isolated vault fixtures: https://mnaoumov.dev/obsidian-integration-testing/guides/vaults/
+- failure screenshots/state artifacts: https://mnaoumov.dev/obsidian-integration-testing/guides/failure-artifacts/
+
+The research confirms a real Obsidian App/Vault/Workspace test path without mocks, isolated temporary profile/vault support and the ability for an agent to inspect, click, type and screenshot the application. The current guide documents Node.js 22+ and an installed Obsidian Desktop app. Tool version and integration with this repo's Vitest/build config must be proven by a small committed POC before broad adoption.
+
+**Trusted-input rule:** untrusted DOM dispatchEvent keyboard/mouse events and direct handler calls are not sufficient proof of a real UI interaction. At least one genuine trusted-input path is required for every tested interaction class. Exploratory agent steps must be converted into repeatable committed tests.
+
+Playwright is supplementary for DOM/browser-rendered components, isolated preview surfaces, visual tests and traces; it does not replace real Obsidian host integration:
+https://playwright.dev/docs/trace-viewer
+
+WDIO Obsidian Service remains an optional alternative only if a specific coverage gap justifies it:
+https://webdriver.io/docs/wdio-obsidian-service
+
+### 21.4 Device/environment boundary
+
+- Real Obsidian Desktop integration is now IN SCOPE, but only in a controlled temporary test profile and disposable vault.
+- Do not use the owner's normal Obsidian profile, real vault, notes, settings or plugin data.
+- The owner does not have to install intermediate builds or manually click controls.
+- Physical Android device, owner's phone and owner's own desktop vault are NOT required for this task.
+- Android testing remains a separate later owner-side activity.
+- If the test runner cannot launch Obsidian Desktop, report the exact environment blocker and leave the real-host gate NOT VERIFIED. Do not silently substitute mocked tests.
+
+### 21.5 Gallery/Preview and product repair
+
+The task incorporates the previous Gallery UX follow-up and adds broader Stage 1–7 conformance. Required UX areas include:
+- category folders, individual Palette/Background cards and uncategorized objects;
+- real Grid/List and density changes;
+- correct item and category sorting, filters and query;
+- always-available checkbox selection;
+- large Palette/Background preview, semantic roles, supported Callouts and Previous/Next/Apply/Favorite/Trash/Close;
+- improved internal 2ESDS navigation;
+- opening the plugin in Obsidian central/root workspace;
+- full Russian UI strings;
+- ZIP import/readback, especially Background visibility;
+- durable save, restore and recovery verification.
+
+Existing 15-Palette + 3-category + 1-Background fixture remains a required import test input:
+SHA-256 98d8f279ed15040494b297a0584fc15c5167e6859d52f30b90109c2ba1118635.
+
+### 21.6 Supersession and task priority
+
+The new master task is now the primary execution instruction for the next implementation cycle. It incorporates:
+- 2ESDS_STAGE_1_7_FULL_UI_INTERACTION_AUDIT_AND_RECURSIVE_COMPLETION_2026-12-10.md;
+- 2ESDS_GALLERY_UX_INTERACTION_IMPORT_LOCALIZATION_REMEDIATION_2026-12-11.md;
+- the previously documented user-reported Gallery/Preview/import/localization defects;
+- the new real Obsidian Desktop AI-driven QA requirements.
+
+Those earlier task documents remain intact as history and detailed inputs. They are not competing instructions. Where an earlier task is narrower or conflicts with the new master plan, use the new master task while preserving all source owner-approved requirements.
+
+### 21.7 Current execution status
+
+- Master task: PUBLISHED and readback verification pending completion of this handoff update.
+- Product implementation of this new master scope: NOT STARTED by this documentation change.
+- Real Obsidian Desktop E2E POC: NOT RUN yet.
+- Atomic 236-source requirement reconciliation: NOT RUN yet.
+- Stage 1–7 certification: NOT CLAIMED.
+- Stage 8/release/tag: OUT OF SCOPE.
+
+The next executor starts from a fresh live read of the official product branch and performs W0 → W9 from the new master task. No stale source SHA, historical CI count or old PASS summary may be copied as current evidence.
