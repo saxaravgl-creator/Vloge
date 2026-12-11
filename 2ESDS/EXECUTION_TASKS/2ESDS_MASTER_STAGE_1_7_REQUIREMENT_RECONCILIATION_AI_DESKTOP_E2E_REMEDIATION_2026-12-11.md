@@ -1541,3 +1541,76 @@ The new UI scenario reproduced the failure before this fix and passed afterward.
 
 **No full Stage 7 or Stage 1–7 completion is claimed.**
 
+
+
+---
+
+## 42. Best-effort import: report partial results as warning, not success
+
+**Workstream:** W6 — Stage 7 best-effort import reporting / no-false-success invariant.  
+**Finding severity:** P2 — partial import was shown as success-tone feedback even when selected records failed.  
+**Product base:** `MyFajr/2esds:delivery/android-installable`, SHA `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
+
+### 42.1 Reproduced partial-import feedback gap
+
+The best-effort import pipeline can persist some records while another selected record fails validation or becomes unavailable (for example, the destination category selected in the import wizard no longer exists when the operation is committed).
+
+Before the fix:
+- the import report included the failed record;
+- the durable activity log marked the action as not fully successful;
+- the action dispatcher nevertheless received success-tone feedback, because the final `commitPreparedImport` return path always called `ok(...)` after a persisted best-effort run, even when `failures.length > 0`.
+
+### 42.2 Fix submitted in PR #39
+
+The final action feedback now branches on the accumulated failure list:
+- if `failures.length > 0`, return warning-tone feedback: `Import partially completed ... Review the import report.`;
+- if the failure list is empty, preserve the existing success-tone feedback.
+- skipped conflicts alone do not trigger a warning when the import otherwise completed successfully.
+
+This keeps best-effort semantics (successful records remain persisted) while preventing a partial result from being presented as an unqualified success.
+
+### 42.3 UI-action regression scenario
+
+Added an integration test that:
+1. Builds a valid Palette ZIP containing one category and one Palette.
+2. Uses the registered `action.import.palette` route and ZIP import pipeline.
+3. Simulates a destination category becoming unavailable before commit by returning a stale destination ID from the selection adapter.
+4. Captures the import report and verifies `CATEGORY_DESTINATION`.
+5. Verifies the action returns warning tone and the explicit partial-completion message.
+6. Verifies the already processed category remains durable and `reloadFromHost()` confirms the committed partial state; the Palette itself is not incorrectly reported as imported.
+
+### 42.4 Validation
+
+- Local UI-runtime reproduction: PASS — warning returned, report contains `CATEGORY_DESTINATION`, persisted partial state survives authoritative reload.
+- Strict TypeScript source check: PASS.
+- Strict TypeScript unit/integration test check: PASS.
+- Full Vitest / `check:full`: NOT RUN; npm registry remains inaccessible in the local environment.
+- Latest PR Actions are still gated by `action_required`; no test job ran.
+
+### 42.5 PR status and Stage 7 position
+
+- Draft PR: [#39 — Stage 7 scoped import and backup integrity fixes](https://github.com/MyFajr/2esds/pull/39).
+- Latest exact head: `b8125c0739d9535715adb186e99c0908a0cc4329`.
+- Base: `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
+- Six files changed; 799 additions / 24 deletions.
+- OPEN / DRAFT / NOT MERGED.
+- Latest exact-head Actions: `48714836342` and `48714836313`; both ended `action_required`.
+- Full Vitest, exact-head CI/Package, official merge and installer rebuild remain pending.
+
+| Item | Status |
+|---|---|
+| Scoped ZIP replace P0 fix | IMPLEMENTED IN PR #39; CI PENDING |
+| Typed import wizard P2 fix | IMPLEMENTED IN PR #39; runtime verified |
+| Backup history integrity P1 fix | IMPLEMENTED IN PR #39; runtime verified |
+| Provenance/category hash readback P1 fix | IMPLEMENTED IN PR #39; mixed-bundle readback verified |
+| Partial import warning P2 fix | IMPLEMENTED IN PR #39; runtime verified |
+| Full Vitest / check:full | NOT RUN |
+| Exact-head CI / Package | BLOCKED: GitHub Actions `action_required` |
+| PR merge / official delivery integration | NOT DONE |
+| Stage 7 overall | PARTIAL / NOT CERTIFIED |
+| Master Stage 1–7 overall | NOT CERTIFIED |
+
+**Next actions:** obtain maintainer approval for PR #39 Actions, run exact-head CI and Package, fix failures before merge. Continue the remaining W6 edge cases: nested ZIP archive selection and depth/corruption failures; import destination and conflict permutations; interruption/restart recovery; Background catalog refresh/readback; then return to atomic W1/W2 requirement reconciliation and real Desktop E2E.
+
+**No full Stage 7 or Stage 1–7 completion is claimed.**
+
