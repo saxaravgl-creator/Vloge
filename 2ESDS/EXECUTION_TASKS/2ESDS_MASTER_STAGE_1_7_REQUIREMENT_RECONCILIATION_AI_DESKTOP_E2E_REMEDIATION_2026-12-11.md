@@ -1889,3 +1889,124 @@ Real Obsidian Desktop UI modal E2E: NOT RUN; the focused tests use the project U
 
 **No full Stage 7 or Stage 1–7 completion is claimed.**
 
+
+
+---
+
+## 47. Interrupted import: persisted recovery point and journal verified across fresh-session reload
+
+**Workstream:** W6 — Stage 7 interrupted import recovery / durable restart state.  
+**Product base:** `MyFajr/2esds:delivery/android-installable`, SHA `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
+
+### 47.1 Cross-session recovery scenario added
+
+The previous startup-recovery unit tests proved the pure rollback function, and Stage 7 persistence tests separately proved journal/recovery-point envelope serialization. This test now joins the complete persistence boundary:
+1. Create a durable baseline Palette.
+2. Create and persist a pre-import recovery backup plus a `started` `package.import` journal entry and import intent.
+3. Simulate an interrupted incremental import by adding a partial Palette and progress update.
+4. Persist the partial state to plugin-data, then load it into a fresh `MemoryLibraryRepository`.
+5. Hydrate a fresh `OperationJournal` from the saved envelope.
+6. Call `recoverInterruptedImport()` with the loaded recovery point.
+7. Verify the partial mutation is removed, the journal becomes `rolled_back`, and the saved import intent is returned for explicit resume only.
+8. Persist the recovered session in a new generation with the recovery point cleared.
+9. Load the plugin-data envelope independently again and verify the baseline record, cleared recovery point, no incomplete journal entries and retained resumable intent.
+
+### 47.2 Observed result
+
+**Runtime:** PASS — recovery point and started journal survive serialization; partial import is rolled back after fresh-session load; the journal is finalized; recovery point clears durably; import intent remains resumable but is not executed automatically.
+
+**Strict TypeScript:** source PASS; integration test PASS.
+
+This is an isolated host-adapter/fresh-session recovery test, not a real Obsidian Desktop reload or full Vitest run. Full Vitest/check:full remains NOT RUN due unavailable npm registry access.
+
+### 47.3 Latest PR checkpoint
+
+- Draft PR: [#39 — Stage 7 scoped import and backup integrity fixes](https://github.com/MyFajr/2esds/pull/39).
+- Latest exact head: `a7ab18e1de00c308188da5cdd212fa971ff17ef7`.
+- Base: `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
+- Eight files changed; 1,436 additions / 58 deletions.
+- OPEN / DRAFT / NOT MERGED.
+- Latest exact-head Actions runs: `48716382530` and `48716382532`; both ended `action_required` and no job executed.
+
+**Stage 7 remains PARTIAL / NOT CERTIFIED.**
+
+---
+
+## 48. Explicit empty import selection must never fall back to select-all
+
+**Workstream:** W6 — Stage 7 discrete import selection / no unintended import invariant.  
+**Finding severity:** P1 — explicit deselection of every entry silently fell back to importing all records.  
+**Product base:** `MyFajr/2esds:delivery/android-installable`, SHA `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
+
+### 48.1 P1 defect reproduced through registered UI actions
+
+The discrete import workflow stored an empty `selectedKeys` array both when the user had not yet made a selection and when the user explicitly selected zero records. At commit, the code treated every empty array as “selection not set” and substituted every record in the inspected package.
+
+Reproduction through the registered dispatcher:
+- inspect a ZIP containing one Palette;
+- dispatch `action.import.choose-entries` with `selectedKeys: []`;
+- the action reports `Import entries chosen: 0 of 1`;
+- dispatch `action.import.commit` with mode `merge`;
+- before fix, it returned success and imported the Palette despite the explicit empty selection.
+
+### 48.2 Fix submitted in PR #39
+
+The import operation now records two additional states:
+- `selectionConfirmed`: distinguishes “selection was never completed” from a deliberate empty selection;
+- `selectionFailed`: records rejected modal/invalid selection attempts that must be retried before commit.
+
+Commit behavior:
+- selection never started: retain the existing default-all behavior;
+- selection explicitly completed with zero records: return warning `No package records selected; nothing was committed`;
+- selection dialog cancelled: treat as an explicitly empty selection, never select-all;
+- selection modal rejects or unknown record IDs are supplied: block commit until selection is successfully retried or import is cancelled;
+- valid subsequent selection resets the failure state and can proceed normally.
+
+This avoids replacing a user-confirmed empty set with a full archive import.
+
+### 48.3 Added regression tests and runtime evidence
+
+Added UI-action tests for:
+1. Explicit `selectedKeys: []` → warning on commit, zero imported records.
+2. Entry-selection modal returns `null` → warning, zero imported records.
+3. Invalid entry ID → commit blocked until a valid selection is explicitly supplied.
+4. Entry-selection modal throws → commit blocked; a valid retry followed by commit succeeds.
+
+**Before-fix runtime:** reproduced unintended import-all (one record imported despite 0 selected).
+
+**After-fix runtime:** PASS — explicit empty selection imports zero; cancelled modal imports zero; invalid selection blocks commit until retry; valid retry imports only the selected entry.
+
+**Strict TypeScript:** source PASS; integration test PASS. Full Vitest/check:full remains NOT RUN pending registry access.
+
+### 48.4 Latest PR / CI checkpoint
+
+- Draft PR: [#39 — Stage 7 scoped import and backup integrity fixes](https://github.com/MyFajr/2esds/pull/39).
+- Latest exact head: `a7ab18e1de00c308188da5cdd212fa971ff17ef7`.
+- Base: `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
+- Eight files changed; 1,436 additions / 58 deletions.
+- OPEN / DRAFT / NOT MERGED.
+- Latest exact-head Actions runs: `48716382530` and `48716382532`; both ended `action_required`. No test/build/package job executed.
+
+| Item | Status |
+|---|---|
+| Scoped ZIP replace P0 fix | IMPLEMENTED IN PR #39; CI PENDING |
+| Typed import wizard scope | IMPLEMENTED IN PR #39; runtime verified |
+| Backup history integrity | IMPLEMENTED IN PR #39; runtime verified |
+| Provenance/category hash readback | IMPLEMENTED IN PR #39; runtime verified |
+| Partial import warning feedback | IMPLEMENTED IN PR #39; runtime verified |
+| ZIP export error feedback | IMPLEMENTED IN PR #39; runtime verified |
+| Background catalog projection | UI test + runtime verified |
+| Nested ZIP malformed/missing child handling | typed failures + valid sibling test verified |
+| Import dialog failure/cancellation handling | five UI tests + runtime verified |
+| Fresh-session interrupted-import recovery | durable envelope round-trip + rollback verified |
+| Empty/invalid import selection safety | P1 fix + regression tests/runtime verified |
+| Full Vitest / check:full | NOT RUN |
+| Exact-head CI / Package | BLOCKED: GitHub Actions `action_required` |
+| PR merge / official delivery integration | NOT DONE |
+| Stage 7 overall | PARTIAL / NOT CERTIFIED |
+| Master Stage 1–7 overall | NOT CERTIFIED |
+
+**Next actions:** obtain maintainer approval for PR #39 Actions; run exact-head CI and Package; fix failures before merge. Continue remaining Stage 7 conflict/cancellation/recovery permutations and then resume W1/W2 atomic requirement reconciliation and real Obsidian Desktop integration proof.
+
+**No full Stage 7 or Stage 1–7 completion is claimed.**
+
