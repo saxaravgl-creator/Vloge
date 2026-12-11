@@ -1614,3 +1614,46 @@ Added an integration test that:
 
 **No full Stage 7 or Stage 1–7 completion is claimed.**
 
+
+
+---
+
+## 43. Background catalog projection verified after mixed ZIP import and host reload
+
+**Workstream:** W6 — Stage 7 Background import visibility / catalog readback.  
+**Product base:** `MyFajr/2esds:delivery/android-installable`, SHA `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
+
+### 43.1 Additional assertion added to mixed-bundle UI test
+
+The mixed bundle fixture already imported a new Background record alongside duplicate Palette/category conflicts. Its authoritative reload assertion proved that the record existed in `LibraryRepository`, but did not yet assert the catalog projection used by the Gallery UI.
+
+The test now also performs:
+- `await ui.session.reloadFromHost()`;
+- `ui.catalogs.getById("background", incomingBackground.id)`;
+- assertion that the catalog record exists and its name/ID match the imported Background.
+
+This explicitly covers the full persistence-to-catalog projection for Background after import/readback rather than only checking the underlying library repository.
+
+### 43.2 Observed result
+
+- Mixed ZIP import: PASS.
+- Existing Palette/category preserved: PASS.
+- Duplicate Palette/category conflict resolution and category-ID remapping: PASS.
+- Background record imported: PASS.
+- Authoritative host readback: `RELOADED`, with no generation conflict: PASS.
+- Background catalog lookup by canonical imported ID after readback: PASS.
+- Focused strict TypeScript source and integration-test checks: PASS.
+- Full Vitest/check:full remains NOT RUN because npm registry DNS is unavailable locally.
+- Exact-head GitHub Actions remain gated by `action_required`.
+
+### 43.3 Latest PR checkpoint
+
+- Draft PR: [#39 — Stage 7 scoped import and backup integrity fixes](https://github.com/MyFajr/2esds/pull/39).
+- Latest exact head: `19d9692de2f3224bd22b34d0c9faa72b237a65a4`.
+- Base: `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
+- Six files changed; 804 additions / 24 deletions.
+- OPEN / DRAFT / NOT MERGED.
+- Latest exact-head Actions runs: `48715021074` and `48715021063`; both ended `action_required`; no test/build/package job executed.
+
+**Stage 7 remains PARTIAL / NOT CERTIFIED. No package or official delivery branch update is claimed.**
+
