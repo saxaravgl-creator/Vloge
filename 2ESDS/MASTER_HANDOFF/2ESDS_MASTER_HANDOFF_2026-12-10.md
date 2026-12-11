@@ -1222,3 +1222,18 @@ Process 2A-1 завершён в ограниченном объёме. Stage 2 
 **Next READY step:** Process 2A-2 — atomize Stage 1 source, inspect full dependency direction/core purity, lifecycle ownership, and all load/save adapter call sites on the same live product SHA.
 
 Никакая Stage certification не заявляется. Исторический owner handoff и Product HEAD остаются различными источниками; не копировать старые PASS на новый SHA.
+
+
+---
+
+## 28. Process 2A-2a — core boundary and persistence review (2026-12-11)
+
+Checkpoint: [2ESDS_PROCESS_2A_2A_CORE_BOUNDARY_AND_STORAGE_REVIEW_2026-12-11.md](../EXECUTION_REPORTS/2ESDS_PROCESS_2A_2A_CORE_BOUNDARY_AND_STORAGE_REVIEW_2026-12-11.md).  
+Updated matrix: [Stage 1–2 atomic matrix](../INTEGRATION_AUDIT/STAGE_1_2_ATOMIC_REQUIREMENTS_MATRIX_PROCESS_2A_2026-12-11.md).
+
+- Статический scan всех 39 `src/core` файлов на product HEAD `11b0c3b683bafc0e26bb9038f0539a0cc0334743`: запрещённых host/DOM/Node/storage references и cross-layer imports не найдено.
+- Это ручной source scan, не автоматический regression guard; cycles/full dependency graph остаются открыты.
+- Persistence writes централизованы в `plugin-data-adapter.ts`, включая queue/hash/readback; direct `this.loadData()` в composition root и async unload flush остаются audit leads.
+- Код продукта не менялся; новый тест не добавлялся; Stage 1 status остаётся PARTIAL.
+
+**Process 2A-2a: DONE.** Next: Process 2A-2b — import cycles, adapter boundary and unload semantics, затем Stage 1 source closure.
