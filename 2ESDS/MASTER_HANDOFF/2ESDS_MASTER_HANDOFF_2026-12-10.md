@@ -1098,3 +1098,71 @@ Still outstanding:
 - This handoff is append-only; previous sections and historical claims are retained.
 
 Новый исполнитель начинает с §23–24 и checkpoint report, затем перепроверяет live product state. Не переносить исторический статус или PASS на новый SHA автоматически.
+
+
+---
+
+## 25. Stage 7 ZIP payload budget and migration/recovery ordering — exact-head CI closure checkpoint
+
+**Last updated:** 2026-12-11  
+**Product repository:** `MyFajr/2esds`  
+**Canonical product base:** `delivery/android-installable` at `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.  
+**Scope:** two isolated Stage 7 draft PRs. Neither PR is merged.
+
+### 25.1 ZIP payload budget correction — PR #40
+
+[PR #40 — remove undocumented 16 MiB Palette/Background ZIP payload cap](https://github.com/MyFajr/2esds/pull/40)
+
+- Branch: `fix/stage7-zip-object-payload-limit-2026-12-11`.
+- Exact current head: `771ccb02f5b03a0c3b7af72a01520d7ef2389b36`.
+- State: OPEN / DRAFT / NOT MERGED.
+- Exact-head CI run `48791571119`: **SUCCESS** — TypeScript, lint, Prettier, tests, build and package validation all passed.
+- Exact-head Package run `48791571255`: **SUCCESS** — quality gate, manifest/version, four-file dist inventory, source reproducibility, SHA-256 and ZIP structure/entry integrity passed.
+
+**Finding:** the generic 16 MiB per-entry cap was incorrectly applied to object records (including Palette and Background) and separately to nested ZIP payloads. That was stricter than the canonical ZIP policy and could reject valid user payloads despite being within the archive/tree budgets.
+
+**Change:**
+- Keep 16 MiB as a metadata-entry cap for manifest and recents.
+- Do not apply a blanket 16 MiB per-entry cap to Palette/Background/category object-record payloads; enforce the shared 150 MiB decompressed-tree budget instead.
+- Remove the redundant individual 16 MiB nested-ZIP cap; keep the shared 32 MiB retained nested-archive budget.
+- Preserve canonical limits: 50 MiB per archive, 150 MiB total decompressed tree, 10,000 entries and nesting depth 3.
+- Add a round-trip regression for Palette and Background records over 16 MiB and a nested-ZIP case over 16 MiB but within the shared nested budget.
+- Increase the large-payload test timeout to 30 seconds; remove an obsolete fixture asserting the former blanket cap for an unreferenced/malformed record path.
+
+**Branch isolation:** an earlier intermediate PR #40 diff included unrelated migration startup edits. Those two unrelated files were restored to the canonical base version. The current PR #40 changed-file list is ZIP source/tests, package workflow, and generated installable artifacts only; `src/app/lifecycle/plugin.ts` and the migration wiring test are no longer in its diff.
+
+### 25.2 Migration backup durability before interrupted-import recovery — PR #41
+
+[PR #41 — persist migration backup before startup recovery](https://github.com/MyFajr/2esds/pull/41)
+
+- Branch: `fix/stage7-migration-backup-before-recovery-2026-12-11`.
+- Exact current head: `3f01253b0e7b10dc03ebfed5cb382812c2cc20fd`.
+- State: OPEN / DRAFT / NOT MERGED.
+- Exact-head CI run `48791571018`: **SUCCESS** — TypeScript, lint, Prettier, tests, build and package validation all passed.
+- Exact-head Package run `48791570983`: **SUCCESS** — quality gate, manifest/version, four-file dist inventory, source reproducibility, SHA-256 and ZIP structure/entry integrity passed.
+
+**Finding:** startup migration had the original pre-migration snapshot in memory, while interrupted-import recovery could make a durable library write before the migration backup had been persisted. A crash in that gap could remove the only durable copy of the pre-migration state.
+
+**Change:** before interrupted-import recovery is allowed to write, startup now creates a backup candidate from the exact pre-migration snapshot, verifies it by restoring into a probe repository and checking the normalized migrated state, then persists the migration-backup marker and advances the storage generation. If candidate creation, integrity/snapshot consistency or durable readback fails, the library is marked unhealthy and recovery/Stage 7 writes are blocked. The later migration commit clears the marker only after the migrated library has been saved and verified. A source-wiring regression guard checks the persist-before-recovery ordering.
+
+### 25.3 Exact status and scope boundary
+
+| Gate | PR #40 ZIP | PR #41 migration |
+|---|---|---|
+| TypeScript | PASS | PASS |
+| Lint | PASS | PASS |
+| Prettier | PASS | PASS |
+| Vitest suite | PASS | PASS |
+| Build / package validation | PASS | PASS |
+| Installable package rebuild | PASS | PASS |
+| Manifest/version + dist inventory | PASS | PASS |
+| Source reproducibility | PASS | PASS |
+| SHA-256 checksums | PASS | PASS |
+| ZIP structure / entry integrity | PASS | PASS |
+| Merge | NOT DONE | NOT DONE |
+
+Both PR branches now scope the package-refresh workflow permission to their own branch. Temporary formatter-diagnostic steps were removed. Generated Android installable outputs were refreshed by the authorized Package workflow and verified by its exact-head checks.
+
+**Remaining gates:** review and integrate only through the approved canonical workflow; complete the Stage 7 clause-to-code-to-test matrix and remaining ZIP boundary/security and migration/fault permutations; perform real Obsidian Desktop end-to-end testing in an isolated vault. The current execution environment has no Obsidian Desktop executable, so real-host E2E remains BLOCKED and is not represented as a product PASS.
+
+**Overall status:** these two focused remediations have green exact-head CI and Package evidence, but Stage 7 remains PARTIAL and Stages 1–7 remain NOT CERTIFIED. PR #39 remains separately open as previously recorded. No merge, release, tag or Stage 8 work was performed.
