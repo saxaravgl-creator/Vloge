@@ -1272,3 +1272,24 @@ Next actions:
 
 **No claim of Stage 7 or Stage 1–7 completion is made.**
 
+
+
+---
+
+## 38. Stage 7 fix — authoritative readback added to scoped import tests
+
+**Append-only update to section 37.**
+
+- PR #39 remains OPEN / DRAFT / NOT MERGED: https://github.com/MyFajr/2esds/pull/39.
+- Latest exact PR head: `40b9b8daaf7be76c816801095395f622ebeb86ae`; base remains official `delivery/android-installable` SHA `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
+- Three integration tests now invoke `await ui.session.reloadFromHost()` after the import and assert `reload.ok === true` before verifying the resulting library state. Thus the intended test assertions include a reload from the persisted host adapter, not merely in-memory records.
+- Focused TypeScript checks were rerun after these test updates and passed:
+  - `tsc --noEmit -p /tmp/2esds-audit-tsconfig.json`.
+  - `tsc --noEmit -p /tmp/2esds-audit-test-tsconfig.json`.
+- Manual Background replacement reproduction followed by `ui.session.reloadFromHost()` returned `RELOADED`; `KEEP-PALETTE`, its category and Palette preference `compact` remained, while the incoming Background and its `large` preference were persisted.
+- Manual mixed-ZIP Palette merge dispatch offered only Palette items/categories and imported no Background records.
+- Latest GitHub Actions runs for PR head `40b9b8da...`: `48712377586` and `48712377585`, both ended `action_required`; no check jobs ran. This is still a maintainer approval gate, not a test result. Full Vitest/check:full remains NOT RUN.
+- The PR description has been refreshed to document the P0, P2, three regression tests, authoritative reload assertions and current SHA.
+
+**Current decision:** implementation is submitted for review, but not accepted/merged/certified. Do not treat Stage 7 as complete until repository Actions are approved and required exact-SHA CI/Package checks pass.
+
