@@ -1282,3 +1282,48 @@ Live read at this checkpoint:
 5. For any implementation change, use a focused product branch/PR and exact-SHA CI + Package gates. Keep PR #39 and all historic product evidence as separate workstreams.
 
 **Resume invariant:** verify live branch heads again before resuming; use only evidence tied to exact source SHA. This §29 and the Process 2A-2b report are the durable resume point.
+
+
+---
+
+## 30. Process 2A-2c — Stage 1 source provenance gap and derived atom register (2026-12-11)
+
+**Detailed report:** [2ESDS_PROCESS_2A_2C_STAGE1_SOURCE_RECONCILIATION_2026-12-11.md](../EXECUTION_REPORTS/2ESDS_PROCESS_2A_2C_STAGE1_SOURCE_RECONCILIATION_2026-12-11.md).  
+**Updated matrix:** [Stage 1–2 atomic requirements matrix](../INTEGRATION_AUDIT/STAGE_1_2_ATOMIC_REQUIREMENTS_MATRIX_PROCESS_2A_2026-12-11.md).
+
+### 30.1 Live source archive outcome
+
+- `MyFajr/TZ:main` was re-read at `b010edfcd117493e09badc695345295bafbff60e`; tree SHA `77b148ea526782bd19221f3bdcabe05fb9626f45`; 237 files exist under `2ESDS/`.
+- Recursive path search did not identify a standalone original Stage 1 / Phase 1 / Foundation task/specification. Available TZ history begins with Stage 2 materials; early upload commits were inspected and contain Stage 2 documents, not a Stage 1 specification.
+- The 2026-12-06 Stage 1 Audit lists F-01…F-08 but only says it used “Stage 1 постановка в TZ”; it does not identify a source path or blob SHA. It remains a historical audit, not the primary source.
+- The 236-file inventory remains a 2026-12-10 snapshot; the live 237 count is current. Do not silently rewrite the historical inventory.
+
+### 30.2 Current accepted sources and atomization
+
+The current normative working set is now explicit at product SHA `11b0c3b683bafc0e26bb9038f0539a0cc0334743`:
+- `AGENTS.md` — `9c720934505137c10ad8ce68ea01d9374a933532`;
+- accepted ADR-001 — `87a09f520da9ba388614592d7bca013bcef7fe72`;
+- accepted ADR-022 — `edabddb689e062cbcd7bf0654b07267df49b2b8b`;
+- Architecture overview — `8f3bfba62a947fca0fd4b9632948c723ea397334`;
+- current owner-authorized master task §5 — Vloge blob `01e8c6bdd471ad560d96f0994adffa1800c4a391`.
+
+A separate derived audit register of **24 source-grounded atoms (S1-C01…S1-C24)** is published in the matrix and detailed report. These are newly assigned traceability IDs based on accepted present-day sources; they are not claimed to be the original Stage 1 numbering or verbatim original clauses.
+
+### 30.3 Updated statuses
+
+- Process 2A-2a: DONE.
+- Process 2A-2b: DONE; all 92 production TypeScript files reviewed at exact source SHA; callout runtime cycle, direct composition-root load and unload fire-and-forget findings are tracked in §29.
+- **Process 2A-2c: PARTIAL — source archive search and accepted-source mapping completed; original Stage 1 primary source remains NOT LOCATED.**
+- The current accepted-source atom map is available for code/test tracing, but no derived atom is automatically VERIFIED by having a source row alone.
+- Stage 1 remains PARTIAL / NOT CERTIFIED. Stage 1–7 remains NOT CERTIFIED.
+- No product files/tests changed. No product PR/merge/release/tag or Stage 8 action.
+
+### 30.4 Next bounded block — Process 2A-2d
+
+1. Trace S1-C01…S1-C24 from each accepted source clause to exact current code, meaningful test(s), and exact-SHA workflow evidence. Use explicit PARTIAL / NOT VERIFIED where proof is absent; do not promote source mapping to PASS.
+2. Reconcile historic F-01…F-08 with current atom rows without pretending the missing original Stage 1 text has been recovered.
+3. Build a minimal remediation design for confirmed findings: callout-family leaf module to remove runtime cycle; route note-assignment read through the storage adapter; define unload persistence guarantee and add an actual plugin-hook persistence regression test.
+4. Work on a separate product feature branch and focused PR for any code changes. Run all gates on the exact new SHA; leave product PRs open and unmerged.
+5. Update matrix and MASTER HANDOFF after each bounded block and read back all changed documents.
+
+**Resume invariant:** the Stage 1 standalone primary source is still missing from the checked TZ archive. Continue against the accepted current source set, keep this provenance gap visible, and do not claim Stage 1 closure or Stage 1–7 certification.
