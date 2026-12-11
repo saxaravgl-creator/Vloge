@@ -2364,3 +2364,92 @@ These are focused runtime/typecheck results, not a full Vitest run or real Obsid
 
 **No full Stage 7 or Stage 1–7 completion is claimed.**
 
+
+
+---
+
+## 53. Serialize backup restore and block overlapping backup operations
+
+**Workstream:** W6 — Stage 7 backup restore state transition / concurrency safety.  
+**Finding severity:** P1 — concurrent restore operations could overlap on one mutable library and recovery envelope.  
+**Product base:** `MyFajr/2esds:delivery/android-installable`, base SHA `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
+
+### 53.1 Race found
+
+`action.backup.restore.commit` had no in-flight guard. A second Restore action could be dispatched while the first one was awaiting persistence of its pre-restore recovery point. Restore/Inspect, Backup/Create or backup cancel could also be dispatched during the same transition.
+
+The restore flow spans multiple awaits:
+1. create a pre-restore recovery artifact;
+2. persist the recovery point;
+3. apply the selected backup;
+4. persist the restored snapshot;
+5. write and verify the commit marker;
+6. if commit marker fails, rollback and persist the pre-restore snapshot.
+
+Overlapping this sequence could make two restore operations compete for the same library/recovery point.
+
+### 53.2 Fix submitted in PR #39
+
+Added a closure-level `backupRestorePending` guard to the registered backup actions:
+- duplicate Restore is refused while the first Restore is active;
+- Restore/Inspect is refused until the active restore completes;
+- Backup/Create is refused while a restore is in progress;
+- backup cancel is refused while a restore is in progress;
+- the guard is released in a `finally` block for both success and failure;
+- unexpected rejected promises are converted to warning feedback; because the persistence outcome may be uncertain, the session is marked unhealthy and the user is told to reload before editing.
+
+### 53.3 Regression test and runtime evidence
+
+Added an integration test that uses a deferred `PluginDataHost.saveData()`:
+1. Create a valid backup and a newer live library state.
+2. Start Restore and deliberately hold the pre-restore recovery-point write.
+3. While Restore is pending, dispatch another Restore, Restore/Inspect, Backup/Create and backup cancel.
+4. Release the blocked save and wait for all actions.
+5. Verify the first Restore succeeds, all competing actions return warning, the restored library matches the backup snapshot and the session remains healthy.
+
+**Focused runtime:** PASS — all competing actions refused while recovery save is pending; first restore completes; final library contains only the backup's baseline Palette.
+
+**Strict TypeScript:**
+- `tsc --noEmit -p tsconfig-source-check.json`: PASS.
+- `tsc --noEmit -p tsconfig-test-check.json`: PASS.
+
+These are focused runtime/typecheck checks, not a full Vitest run or real Obsidian Desktop E2E.
+
+### 53.4 Latest PR / CI checkpoint
+
+- Draft PR: [#39 — Stage 7 scoped import and backup integrity fixes](https://github.com/MyFajr/2esds/pull/39).
+- Exact PR head: `398922eb2c33d8e990d86e9cbf65a673c6f81978`.
+- Base: `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
+- State: `open`; draft: `true`; merged: `false`; mergeable: `true`.
+- Changed files: 8; additions: 1965; deletions: 73.
+- Latest exact-head Actions: `48718825109`: completed/action_required; `48718824898`: completed/action_required.
+- Any `action_required` conclusion means no test/build/package result has been produced; repository maintainer approval is still required.
+
+| Item | Status |
+|---|---|
+| Scoped ZIP replace P0 fix | IMPLEMENTED IN PR #39; CI PENDING |
+| Typed import wizard scope | IMPLEMENTED IN PR #39; runtime verified |
+| Backup history integrity | IMPLEMENTED IN PR #39; runtime verified |
+| Backup restore concurrency guard | IMPLEMENTED IN PR #39; runtime verified |
+| Provenance/category hash readback | IMPLEMENTED IN PR #39; runtime verified |
+| Partial import warning feedback | IMPLEMENTED IN PR #39; runtime verified |
+| Partial import one-shot commit | IMPLEMENTED IN PR #39; runtime verified |
+| ZIP export error feedback | IMPLEMENTED IN PR #39; runtime verified |
+| Background catalog projection | UI test + runtime verified |
+| Nested ZIP malformed/missing child handling | typed failures + valid sibling test verified |
+| Import dialog failure/cancellation | UI tests + runtime verified |
+| Fresh-session interrupted-import recovery | durable envelope round-trip + rollback verified |
+| Empty/invalid import selection safety | P1 fix + regression tests/runtime verified |
+| Selection/conflict modal payload validation | P1 fix + runtime verified |
+| Stale import intent invalidation on new Inspect | P1 fix + runtime verified |
+| Import/commit concurrency guards | UI tests + runtime verified |
+| Full Vitest / check:full | NOT RUN |
+| Exact-head CI / Package | NOT VERIFIED / approval gate |
+| PR merge / official delivery integration | NOT DONE |
+| Stage 7 overall | PARTIAL / NOT CERTIFIED |
+| Master Stage 1–7 overall | NOT CERTIFIED |
+
+**Next actions:** obtain maintainer approval for PR #39 Actions; run exact-head CI and Package; fix failures before merge. Continue remaining restore/recovery/failure permutations, then resume W1/W2 atomic requirement reconciliation and real Obsidian Desktop integration proof.
+
+**No full Stage 7 or Stage 1–7 completion is claimed.**
+
