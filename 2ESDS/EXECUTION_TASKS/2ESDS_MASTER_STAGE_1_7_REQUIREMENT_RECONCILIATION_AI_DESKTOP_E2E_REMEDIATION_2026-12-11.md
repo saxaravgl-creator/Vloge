@@ -1,0 +1,1129 @@
+# 2ESDS — Единое мастер-ТЗ Stage 1–7: построчная сверка требований, восстановление UX и AI-driven E2E QA
+
+**Task ID:** 2ESDS-MASTER-STAGE-1-7-RECONCILIATION-AI-DESKTOP-E2E-2026-12-11  
+**Дата:** 11 декабря 2026  
+**Статус:** OWNER-AUTHORIZED — самостоятельное выполнение в рамках действующих полномочий  
+**Тип:** master remediation / requirements conformance / test architecture / UI and persistence verification  
+**Продукт:** Obsidian plugin 2ESDS  
+**Канонический продуктовый репозиторий:** https://github.com/MyFajr/2esds  
+**Каноническая продуктовая ветка:** delivery/android-installable  
+**Репозиторий требований и исторических документов:** https://github.com/MyFajr/TZ/tree/main/2ESDS  
+**Репозиторий текущего handoff/evidence:** https://github.com/saxaravgl-creator/Vloge/tree/coordination/2esds-master-handoff-2026-12-10  
+**Предыдущая задача Stage 1–7:** https://github.com/saxaravgl-creator/Vloge/blob/coordination/2esds-master-handoff-2026-12-10/2ESDS/EXECUTION_TASKS/2ESDS_STAGE_1_7_FULL_UI_INTERACTION_AUDIT_AND_RECURSIVE_COMPLETION_2026-12-10.md  
+**Предыдущая Gallery follow-up задача:** https://github.com/saxaravgl-creator/Vloge/blob/coordination/2esds-master-handoff-2026-12-10/2ESDS/EXECUTION_TASKS/2ESDS_GALLERY_UX_INTERACTION_IMPORT_LOCALIZATION_REMEDIATION_2026-12-11.md  
+**Индекс 236 исходных документов:** https://github.com/saxaravgl-creator/Vloge/blob/coordination/2esds-master-handoff-2026-12-10/2ESDS/MASTER_HANDOFF/2ESDS_SOURCE_DOCUMENT_INVENTORY_2026-12-10.md
+
+---
+
+# ЧАСТЬ I. ЦЕЛЬ, ПОЛНОМОЧИЯ И ИСТОЧНИКИ
+
+## 0. Главная цель
+
+Нужно не написать ещё один отчёт о предполагаемой готовности 2ESDS, а привести сам продукт в соответствие с первичными требованиями Stage 1–7 и доказать работоспособность каждого применимого пользовательского сценария.
+
+Владелец прямо разрешил исполнителю самостоятельно принимать технические решения в рамках принятых продуктовых правил. Исполнитель действует одновременно как:
+- senior software engineer;
+- product/UX engineer;
+- QA architect;
+- integration/E2E test engineer;
+- independent requirements auditor;
+- AI-driven test operator.
+
+**Целевой пользовательский результат:** человек открывает библиотеку, находит Palette или Background, видит красивый и достоверный предпросмотр, применяет или редактирует объект, выбирает его checkbox, добавляет в избранное, импортирует ZIP, а затем после перезапуска обнаруживает сохранённые данные на ожидаемом месте. Все видимые кнопки либо выполняют обещанное действие, либо честно скрыты/отключены с причиной.
+
+Главная цепочка доказательства:
+
+**требование → реальный UI control → доверенное пользовательское действие → typed Action ID → dispatcher → use case → repository/adapter → сохранённые данные → authoritative reload → правильное состояние UI → подтверждённая обратная связь.**
+
+Наличие UI-компонента, Action ID, handler, unit-теста, мок-результата или зелёного CI по отдельности не доказывает эту цепочку.
+
+## 1. Объём и ожидаемая глубина изменений
+
+Это не косметический patch и не безусловное переписывание всего проекта с нуля. Это **серьёзная ревизия примерно до 30% пользовательского UI/interaction surface и связанных интеграционных путей** — ориентировочная оценка масштаба, а не обязательный процент строк или файлов.
+
+Можно существенно переработать:
+- библиотеку Palette/Background и её навигацию;
+- карточки, категории и отображение объектов без категории;
+- сортировку, фильтры, Grid/List, плотность и поиск;
+- большой предпросмотр и связь preview с реальными semantic roles;
+- checkbox и selection;
+- внутреннюю навигацию 2ESDS;
+- import/export/backup user flows;
+- локализацию;
+- открытие plugin view через Obsidian Workspace;
+- автоматизацию проверок и доказательную инфраструктуру.
+
+Но нельзя автоматически заменять стабильные core-domain, semantic, effects, rendering или persistence modules только потому, что интерфейс требует обновления. Сначала найти и доказать дефект. Архитектуру менять только там, где это устраняет подтверждённую проблему и сохраняет контракты.
+
+**Stage 1–7 все входят в scope аудита.** Исправлять разрешено все подтверждённые дефекты, нужные для соответствия продукту, с обязательным сохранением owner-approved инвариантов. Нельзя ограничиваться read-only аудитом Stage 1–6, если найденная проблема прямо блокирует требуемое поведение и находится в разрешённой области проекта.
+
+**Stage 8, production release, tag и публикация в Community Plugins этим заданием не разрешаются.**
+
+## 2. Полномочия и самостоятельность
+
+Разрешено без дополнительных вопросов:
+1. Перечитать первичные спецификации, ADR, решения владельца, Stage 1–7 документы, аудит и историю изменений.
+2. Выполнить полную инвентаризацию source requirements и сверку с текущим кодом.
+3. Самостоятельно выбрать тестовые библиотеки и способы автоматизации, сначала сделав небольшой технический spike и зафиксировав решение.
+4. Создавать новые изолированные test vaults, fixture files, test profiles и копии сборки плагина.
+5. Перерабатывать UI и исправлять подтверждённые дефекты.
+6. Добавлять или обновлять тесты, scripts, CI jobs и evidence artifacts.
+7. Создавать focused implementation branches и PR в официальный продуктовый репозиторий.
+8. Самостоятельно принимать обычные решения о расположении элементов, структуре модулей, обработке состояний и тестовых сценариях в рамках принятых правил.
+9. Продолжать готовые независимые задачи, пока существуют полезные разрешённые READY-задачи; не останавливаться после одного отчёта или первой зелёной сборки.
+
+Owner decision требуется только там, где действие меняет ранее утверждённую семантику, нормативные ограничения, публичный формат данных или owner-only acceptance. Не блокировать независимые задачи ожиданием такого решения.
+
+## 3. Source-of-truth и иерархия требований
+
+В проекте зафиксирован индекс **236 файлов** исходной документации 2ESDS на snapshot 2026-12-10. Индекс хранит Git blob SHA и размеры файлов. Это индекс, а не замена первичных текстов.
+
+Обязательные источники:
+1. Live product source: upstream GitHub и фактическая ветка delivery/android-installable.
+2. AGENTS.md и действующие ADR, особенно ADR-001 и ADR-002.
+3. Первоначальные постановки Stage 1, Stage 2, Stage 3 и Stage 4, включая нормативные спецификации, ограничения и решения владельца.
+4. Каноническая UX/UI спецификация Stage 5–7: 2ESDS/STAGE_5_7_UX_UI_PRODUCT_SPEC.md.
+5. Stage 5 documents: 01_PRODUCT_INVENTORY, 02_INFORMATION_ARCHITECTURE, 03_USER_FLOWS, 04_VISUAL_SYSTEM, 05_WIREFRAMES, 06_COMPONENTS_COMMANDS, 06_ACTION_RECORDS, 07_INTERACTION_DATA_CONTRACTS, 08_COMPLETENESS_AUDIT.
+6. Stage 6 specification: 00_SCOPE_AND_GOVERNANCE, 01_ARCHITECTURE_AND_BOUNDARIES, 02_SHARED_CONTRACTS_AND_CAPABILITIES, 06_1_UI_FOUNDATION, 06_2_NAVIGATION, 06_3_CATALOGS, 06_4_ACTIONS_PREVIEW_FEEDBACK, 06_5_EDITORS, 06_6_SELECTION_BULK, 06_7_INTEGRATION_QA_ACCEPTANCE, 09_AI_EXECUTION_PROTOCOL, 10_RESEARCH_AND_DECISIONS.
+7. Все Stage 6 waves, owner QA, external audits и актуальные follow-up decisions, если они содержат нормативные требования или принятые owner decisions.
+8. Stage 7 original task и цепочка Stage 7 continuation tasks 01–24, особенно 24_STAGE_7_FINAL_RECURSIVE_CLOSURE_AND_STAGES_1_7_AUDIT.md.
+9. Текущий handoff, source-document inventory, findings registers, evidence index и самое новое Stage 1–7 execution task.
+10. Исторические execution reports и CI results — только как evidence на указанном в них SHA, не как доказательство актуального HEAD.
+
+При конфликте:
+- не переписывать первичное требование на основании позднего отчёта;
+- найти явное owner decision или superseding addendum;
+- сверить актуальный source/ADR и действующую ветку;
+- записать conflict и chosen authority в отдельный register;
+- не делать вывод «всё принято», если было только PROPOSED или ACCEPT WITH CONDITIONS.
+
+**Не считать все 236 документов 236 одинаково обязательными спецификациями.** Сначала классифицировать: primary requirement, owner decision, architecture/ADR, execution task, test contract, report/evidence, historical note, superseded proposal. В итоговую матрицу включать все действующие normative requirements и все применимые owner decisions. Исторические отчёты использовать как подсказки для поиска дефектов и регрессий, а не как новые product requirements сами по себе.
+
+## 4. Атомарная сверка: предложение за предложением
+
+Это один из главных критериев задачи.
+
+Для каждого нормативного источника:
+1. Прочитать документ целиком или весь нормативный раздел, а не отдельные совпавшие ключевые слова.
+2. Разбить требования на атомарные единицы: отдельное предложение с обязательством, каждый bullet, каждая строка таблицы, каждый пункт acceptance criteria, каждая схема/инвариант, каждый запрет и каждое owner decision.
+3. Не объединять несколько обязательств в один общий статус, если они могут быть выполнены отдельно.
+4. Не терять отрицательные требования: «не менять», «не добавлять», «не смешивать», «не применять», «не показывать» — это такие же проверяемые требования.
+5. Для каждого атома сохранить исходный документ, раздел/heading, номер строки или устойчивый anchor, исходную формулировку или точный короткий extract, ID, область продукта и evidence.
+6. Один атом может ссылаться на несколько тестов; один тест может доказывать несколько атомов только при явной карте покрытия.
+7. Если строка является историческим сообщением, proposal или отчётным claim, не превращать её в нормативное требование без оснований; классифицировать отдельно.
+8. Если требование неоднозначно, сохранить исходный текст, записать ambiguity и не придумывать владельцу новое решение.
+9. Любая непроверенная строка остаётся NOT VERIFIED. Отсутствие известного бага не означает PASS.
+10. После исправления повторно проверить все связанные requirement IDs и все upstream/downstream связи.
+
+Не делать вывод «236/236 PASS» только по факту наличия файла в inventory. Файлы должны быть открыты, классифицированы и разобраны до требований. Число атомов определить из реальных документов и сообщить в отчёте; не выдумывать заранее.
+
+---
+
+# ЧАСТЬ II. ПОЛНЫЙ ОБЪЁМ STAGE 1–7
+
+## 5. Stage 1 — Foundation / архитектура и инженерная база
+
+Перепроверить по исходному Stage 1 постановлению, ADR-001, AGENTS.md и текущему source:
+
+- modular monolith, единый plugin package и предсказуемая сборка;
+- границы core / features / app / platform и направление зависимостей;
+- чистое доменное ядро без Obsidian API, DOM, Node и непосредственного storage implementation;
+- composition root и явная регистрация адаптеров;
+- thin entry point;
+- отсутствие циклических зависимостей и обратных зависимостей;
+- единая архитектурная точка входа для UI, actions и storage;
+- lifecycle ownership: subscriptions, event listeners, views, observers, timers, async jobs;
+- cleanup после view close, plugin unload/reload и повторного открытия;
+- типобезопасность, lint, formatting, build reproducibility, package scripts;
+- архитектурные запреты и автоматические проверки;
+- изоляция тестов от реального пользовательского vault.
+
+Проверки:
+- static import-boundary tests;
+- dependency graph / cycle checks;
+- проверка чистоты core;
+- composition-root integration;
+- lifecycle open/close/reopen/reload/unload;
+- build и package checks;
+- тесты на отсутствие утечек listeners/subscriptions/jobs.
+
+**PASS** только если инварианты проверены на текущем точном SHA; исторический Stage 1 audit 2026-12-06 — baseline, не текущая сертификация.
+
+## 6. Stage 2 — Semantic Classes
+
+Проверить и сохранить:
+- ровно 30 утверждённых Semantic IDs;
+- ровно 5 утверждённых групп и их фиксированный состав/порядок;
+- неизменность definitions, IDs и group membership;
+- registry/catalog/validators и публичные типизированные контракты;
+- матрицу совместимости 435 пар с исходным распределением 32 ALLOWED / 12 DISALLOWED / 39 CONTEXTUAL / 352 UNDECIDED, если первичный документ не содержит более позднего принятого решения;
+- UNDECIDED нельзя автоматически переводить в ALLOWED;
+- диагностику неверных, неизвестных и неподдерживаемых сочетаний;
+- совместимость semantic classes с effects/rendering/UI;
+- тесты полного каталога и матрицы;
+- отсутствие дрейфа IDs в импорте, экспорте, preview и editor.
+
+Любое изменение 30 Semantic IDs, их определения или пяти групп запрещено без отдельного owner decision.
+
+## 7. Stage 3 — Effects / ADR-002
+
+Проверить:
+- точную границу Semantic Classes ↔ Effects ↔ Rendering;
+- EffectRegistry и provider contracts;
+- допустимые параметры и валидаторы;
+- maxLayers / resource budgets;
+- детерминированный порядок, composition и lifecycle cleanup;
+- unknown provider/effect безопасно отклоняется или получает согласованный fallback;
+- недоверенные CSS, script, URL, javascript: и иные unsafe descriptors запрещены;
+- эффекты не мутируют пользовательские заметки и не создают собственный альтернативный styling path;
+- Stage 4 потребляет согласованный effect/render plan;
+- текущий статус ADR-002 и его owner approval.
+
+Пока ADR-002 не принят владельцем:
+- не создавать production parser;
+- не добавлять новую note syntax;
+- не реализовывать непредусмотренные CM6 semantic decorations;
+- не внедрять ::: syntax;
+- не выдавать PROPOSED решение за принятое.
+
+Проверить, что preview и callouts используют утверждённые механизмы Obsidian/Stage 4, а не тайно обходят parser gate.
+
+## 8. Stage 4 — Rendering Engine
+
+Проверить все требования Stage 4 implementation specification и rendering audit:
+- отдельные validators для Palette и Background;
+- независимые Palette Engine и Background Engine;
+- отдельные payloads и Render Plans;
+- G-11-C / immutable deterministic Render Plan;
+- Effect Runtime и StylingController;
+- Reading View и Live Preview adapters;
+- surface-specific capability checks;
+- корректное поведение при неподдерживаемых слоях и diagnostics;
+- CSS scoping только внутри plugin/approved ESDS scope;
+- отсутствие глобальных theme overrides;
+- независимое применение Palette и Background;
+- правильное снятие одного оформления без повреждения второго;
+- cleanup при повторном применении, смене заметки, reload и unload;
+- запрет backgrounds на таблицах: ячейках, строках и колонках;
+- фиксированное поведение UI и отсутствие Light/Dark variants;
+- безопасность CSS и устойчивость к невалидным объектам.
+
+Проверить renderer на реальных fixtures и через Obsidian Desktop integration test. Нельзя считать unit tests render-plan достаточными для проверки реального DOM/CSS в Obsidian.
+
+## 9. Stage 5 — UX/UI и продуктовые контракты
+
+Сверить полностью все подэтапы 5.1–5.8 и owner-approved product specification:
+
+**5.1 Product Inventory**
+- зафиксировать, что уже есть/частично/нет/заблокировано;
+- сопоставить продуктовые сущности, функции, состояния и действия с кодом.
+
+**5.2 Information Architecture**
+- Palette и Background как самостоятельные типы;
+- Category как отдельная сущность/папка внутри typed scope;
+- Favorites/Recents/Trash/History;
+- телефонная и Desktop навигация;
+- карта экранов и переходов.
+
+**5.3 User Flows**
+- открыть библиотеку;
+- искать и фильтровать;
+- открыть category;
+- открыть большой preview;
+- применить/снять применение;
+- выбрать один/несколько объектов;
+- создать/редактировать/дублировать/удалить;
+- импортировать/экспортировать;
+- отменять/восстанавливать;
+- возвращаться по навигации без потери состояния.
+
+**5.4 Visual System**
+- fixed AMOLED UI, визуальная иерархия и контраст;
+- утверждённые поверхности, контуры, радиусы, расстояния, типографика;
+- единая система иконок;
+- использование фирменного неонового контура как акцента, не на каждой кнопке;
+- доступность и touch target rules;
+- согласованный вид на narrow/medium/wide panes.
+
+**5.5 Wireframes**
+- сопоставить экраны и control placement с принятыми wireframes;
+- различать owner-accepted макеты, предложения и устаревшие черновики;
+- не скрывать расхождения только из-за того, что экран функционален.
+
+**5.6 Components & Commands / 5.6A Action Records**
+- единый Action Registry;
+- stable IDs, labels, accessible names, icons, placement, capability, risk, feedback profiles;
+- реальные действия соответствуют action records;
+- команды видимы только при наличии соответствующего capability/handler;
+- ни одного декоративного/no-op control.
+
+**5.7 Interaction & Data Contracts**
+- явные state contracts и typed payloads;
+- обратная навигация и focus return;
+- независимость сущностей;
+- предсказуемые apply/unapply;
+- сортировка, фильтры, поиск, pagination, selection;
+- dirty drafts, editor validation, confirm/cancel;
+- импорт/экспорт и error outcomes;
+- отсутствие ложных сообщений об успехе.
+
+**5.8 Completeness Audit**
+- все исходные критерии и ограничения учтены;
+- все открытые owner conditions и ambiguity отмечены;
+- readiness спецификации не подменяет runtime acceptance.
+
+## 10. Stage 6 — UI implementation и все пользовательские действия
+
+Сверить все подэтапы 6.1–6.7 с Stage 5 contracts и кодом:
+
+- UI foundation и общая оболочка;
+- root/workspace navigation и view lifecycle;
+- Palette/Background catalogs и category screens;
+- search, sort, filter, pagination, lazy rendering, caching;
+- typed dispatcher и все 121 canonical Action ID;
+- все 13 feedback profiles;
+- apply/unapply, preview и rendering adapter;
+- Palette и Background editors;
+- selection и bulk operations;
+- modal/dialog flows, destructive confirmation, cancel, undo/retry;
+- accessibility/focus/keyboard;
+- localization;
+- integration, lifecycle, regression, error and performance checks.
+
+Старый Stage 1–7 audit Task 27 фиксировал Stage 6 как PARTIAL, включая:
+- 121 canonical Action ID / 13 profiles;
+- 22 Stage 7 actions без handlers на старом checkpoint;
+- 5 Stage 6 placeholders;
+- Activity Log wiring mismatch;
+- Undo/Redo/version restore gaps;
+- virtualization NOT VERIFIED.
+
+Это исторические leads для проверки, а не утверждение, что те же дефекты всё ещё существуют на новом HEAD. Исполнитель обязан открыть current source и доказать actual current status.
+
+Каждое из 121 действий перепроверить:
+- ID не изменён и не дублирован;
+- entrypoint на экране/в command palette;
+- correct typed input;
+- capability state;
+- handler and use case;
+- repository/persistence effect;
+- authoritative readback;
+- feedback;
+- destructive, cancel, retry, undo, conflict behavior;
+- тест и evidence.
+
+Deprecated aliases канонизировать до dispatch и не считать отдельным вторым действием.
+
+## 11. Stage 7 — Persistence, data integrity, import/export, recovery
+
+Сверить полностью requirements 7.1–7.7 и все действующие amendments:
+- repository ports и durable storage adapter;
+- полная библиотечная модель Palette/Background/Category;
+- сохранение всех полей, payloads, dates, favorites, tags, applied state/references и preferences по принятому контракту;
+- schema/version migrations;
+- CRUD и category lifecycle;
+- content hashes, checksums и package manifest;
+- ZIP parser/writer, структура и schema validation;
+- safe paths, no Zip Slip, limits и bounded resource processing;
+- import preflight, typed entries, category mapping, conflict handling, partial results;
+- запись/import transaction и recovery/rollback;
+- export одного объекта, selection, category, library и mixed package;
+- backup generation, integrity verify и restore;
+- Trash, object versions, Activity Log, Operation Journal;
+- external-change detection;
+- authoritative readback и generation conflict;
+- interrupted operation recovery;
+- failure modes: failed read, failed write, corrupted storage, unsupported schema, duplicate ID, missing category, cancel and retry.
+
+Все Palette и Background operations должны оставаться разделёнными по schema, category ownerKind и query scope. Mixed archive может содержать оба типа, но внутри остаются раздельные records.
+
+**Критический критерий:** UI сообщает об успешном импорте только после подтверждённого commit, durable save/readback и обновления typed catalog query. Успешный parse ZIP сам по себе не значит, что объект импортирован и доступен пользователю.
+
+---
+
+# ЧАСТЬ III. ПРОДУКТОВЫЕ ПРОБЛЕМЫ И UX REMEDIATION
+
+## 12. Gallery library — категории и элементы
+
+Сделать библиотеку похожей по логике на современную галерею дизайнов:
+
+- отдельная вкладка Palette и отдельная Background library;
+- визуальные category tiles / folders / albums;
+- реальные названия категорий, обложки/образцы и счётчики;
+- список отдельных объектов без категории;
+- внутри category — все соответствующие элементы typed scope;
+- empty categories видны и могут быть выбраны как destination;
+- Palette category не может содержать Background; Background category не может содержать Palette;
+- возвращение восстанавливает route/search/filter/sort/layout/density/scroll context;
+- категория не становится «пустой» из-за отсутствия видимых элементов, если есть ошибка загрузки;
+- не подменять названия категорий техническими IDs.
+
+Для каждой Palette card:
+- preview реальных semantic roles;
+- название и category;
+- favorite/applied state;
+- checkbox selection;
+- menu/context actions.
+
+Для Background card:
+- preview фактической композиции supported layers;
+- название/category/favorite/applied state;
+- checkbox selection;
+- никакой подмены Palette.
+
+## 13. Grid/List, density, sorting, filters and search
+
+Чётко разделить:
+- View: Grid / List;
+- Density: Large / Medium / Compact (и List как view, если так определено preference contract);
+- Item sorting;
+- Category sorting.
+
+Grid/List должен реально менять структуру и компоновку, не только подсветку переключателя. Density должна реально менять размер карточки/число колонок в пределах адаптивной ширины.
+
+Сверить все поддерживаемые варианты сортировки Stage 5:
+- default/category order;
+- Name A–Z / Z–A;
+- Updated newest / oldest;
+- Created newest / oldest;
+- Last used newest / oldest.
+
+Не добавлять сортировку по несуществующим данным. Не подставлять текущую дату, если дата отсутствует. Обеспечить deterministic tie-breaks (normalized name + stable ID, в соответствии с canonical spec).
+
+Category sorting (manual/name/count/date if field exists) независимо от item sorting.
+
+Filter/search:
+- query scope current category / entire current library;
+- separate typed scopes Palette/Background;
+- exact ranking per Stage 5 spec;
+- conjunctive filters unless canonical spec says otherwise;
+- visible active chips;
+- Reset filters не очищает query;
+- stale request responses не заменяют более новые результаты;
+- preserve query/filter/sort/selection on preview/back route;
+- explicit empty/loading/error/filtered-empty states.
+
+Large library:
+- current policy and initial pageSize/cursor contract must be checked against Stage 6 spec;
+- no unbounded DOM;
+- no full scan at every render;
+- selection not tied to mounted DOM;
+- no duplicates/skips between pages;
+- virtualisation only with evidence, focus and a11y testing.
+
+## 14. Большой полноценный Preview Palette / Background
+
+Нажатие на тело карточки открывает большой полноценный preview. Checkbox управляет selection и не открывает preview.
+
+Palette preview:
+- name/category/type;
+- H1/H2/H3 and supported heading styles;
+- body/secondary/accent/term/translation/pronunciation/example styles;
+- inline code and code block;
+- approved standard Obsidian Callouts;
+- semantic role colors for all applicable examples;
+- table remains without cell/row/column backgrounds;
+- neutral educational content, not a user note.
+
+Callouts:
+- display all supported/approved callout families and corresponding actual semantic-role mapping;
+- verify actual color accents, not just label presence;
+- callout types not supported by the current contract should not be invented;
+- no 32 decorative Callouts and no ::: syntax.
+
+Background preview:
+- real supported composite layers, baseColor, gradients and effects;
+- preserve source order, opacity and blend modes as permitted by the renderer;
+- report unsupported layer diagnostics instead of inventing a visual;
+- preview stays read-only and does not apply or mutate a note.
+
+Preview controls:
+- Previous;
+- Next;
+- Apply;
+- Favorite / Remove from favorites;
+- Trash / Delete with existing safe confirmation and Trash contract;
+- Close / Back;
+- Edit / More in a non-competing group;
+- current position indicator.
+
+Previous/Next follow the active filtered/sorted sequence and disable at boundaries; no wrap by default.
+
+Apply acts on the current object only and does not close preview. Palette apply preserves Background; Background apply preserves Palette. Preview close restores catalog context.
+
+## 15. Checkbox / Selection
+
+Checkbox remains visible on every Palette and Background card at all times. Normal card-body click opens preview; checkbox toggles selection only.
+
+Check:
+- single and multi-select;
+- touch/keyboard activation;
+- selection across view/density/sort/page/re-render;
+- selection snapshot semantics;
+- selected count and clear/exit;
+- typed scope safeguards;
+- bulk move/favorite/trash/export and per-item partial results;
+- no bulk apply of multiple Palettes or multiple Backgrounds unless explicitly supported;
+- focus and screen-reader state.
+
+## 16. Internal 2ESDS navigation and Obsidian launch
+
+Rework the internal 2ESDS bottom navigation (Palette, Background, Favorites, Recents, Menu) for clarity, hierarchy and adaptive width. Preserve all destinations and actions.
+
+Opening 2ESDS from Obsidian command palette/ribbon must open or reveal the main 2ESDS workspace in the central/root workspace, not default to the right sidebar. The previous source review found activateMainView() choosing getRightLeaf(false) before getLeaf(true); confirm on latest source and fix the root behavior.
+
+Test:
+- first activation;
+- activation while already open;
+- repeated activation without duplicates;
+- activation when current view is in another pane;
+- command palette and ribbon entrypoint;
+- focus/current leaf;
+- close/reopen;
+- no orphan view/listener.
+
+Obsidian's documented Workspace APIs distinguish root and side leaves. Use API-supported root leaf/workspace behavior and preserve view lifecycle.
+
+## 17. Russian localization
+
+Audit all visible strings in:
+- all screens and routes;
+- command palette and ribbon labels;
+- details/preview/editor;
+- context menus;
+- buttons, labels, tooltips, aria names;
+- empty/loading/error states;
+- ZIP and nested ZIP import wizard;
+- conflicts, progress, cancel and report;
+- backup/restore;
+- Trash, Activity Log, operation reports, diagnostics;
+- success/failure/partial outcomes.
+
+Do not leave English labels such as Palette Library, Edit, Version history, Inspect nested ZIP archives, Open, Back, Use this archive or Cancel when the user-facing interface is expected to be Russian.
+
+Use one typed RU locale dictionary; re-use existing strings where semantically identical; no scattered duplicate dictionaries; keep technical identifiers in English only when they are not user-facing.
+
+---
+
+# ЧАСТЬ IV. AI-DRIVEN TEST ARCHITECTURE
+
+## 18. Обязательная тестовая пирамида
+
+Тестирование должно быть многослойным. Ни один уровень по отдельности не заменяет остальные.
+
+### L0 — Static / architecture / schema checks
+- TypeScript typecheck.
+- ESLint / Prettier.
+- dependency boundaries and cycle checks.
+- import safety and prohibited APIs.
+- schema validators and ID invariants.
+- no TODO/placeholder/no-op in user-visible controls unless intentionally disabled with reason.
+- localization literal scan.
+- package manifest/version checks.
+
+### L1 — Unit tests
+- pure domain rules;
+- Palette/Background validators and render plans;
+- semantic IDs and compatibility matrix;
+- effects budgets and ordering;
+- sorting and deterministic tie-breaks;
+- query ranking;
+- filters;
+- selection model;
+- editors and validation;
+- action resolver and feedback profiles;
+- idempotency, confirmation and operation outcomes;
+- zip/package parsing and checksums;
+- persistence envelope and migration logic.
+
+### L2 — Contract and adapter tests
+- same repository contract suite against memory and durable adapters;
+- schema/read/write round-trip;
+- generation conflicts;
+- failure injection;
+- idempotency;
+- category ownership;
+- transaction/rollback;
+- interrupted operation recovery;
+- backup and restore.
+
+### L3 — UI/DOM behavior tests
+- render route;
+- find controls by role and accessible name;
+- click / type / keyboard;
+- confirm expected state transition;
+- assert repository/action calls and final rendered state;
+- verify feedback;
+- assert no duplicate mutation;
+- rerender and reopen route;
+- verify selection/focus persistence;
+- verify empty/loading/error/disabled states.
+
+Use existing framework-free MainViewRenderer and its lifecycle harness. Do not replace UI runtime just to make tests easier.
+
+### L4 — Real Obsidian Desktop integration / E2E (mandatory)
+
+**Primary recommendation: evaluate and adopt obsidian-integration-testing as the first-choice host-level harness.**
+
+Official current guide:
+https://mnaoumov.dev/obsidian-integration-testing/guides/getting-started/
+
+The harness runs test assertions inside a real Obsidian Desktop renderer, with real App, Vault and Workspace rather than mocks. Its setup can create an isolated temporary user-data-dir and temporary vault. It currently documents Node.js 22+ and an installed Obsidian Desktop shell. Pin a compatible package version only after a short proof-of-concept against the project's Node/Vitest/build configuration.
+
+Additional docs:
+- User input: https://mnaoumov.dev/obsidian-integration-testing/guides/user-input/
+- Agent driving: https://mnaoumov.dev/obsidian-integration-testing/guides/agents/
+- Vault fixtures: https://mnaoumov.dev/obsidian-integration-testing/guides/vaults/
+- Failure artifacts: https://mnaoumov.dev/obsidian-integration-testing/guides/failure-artifacts/
+- Version matrix: https://mnaoumov.dev/obsidian-integration-testing/guides/version-matrix/
+- Obsidian Dev Toolkit E2E overview: https://mnaoumov.dev/obsidian-dev-toolkit/guides/e2e-testing/
+
+Real Desktop E2E requirements:
+1. Launch the built plugin in an isolated Obsidian Desktop instance and a throwaway vault.
+2. Ensure the user's own Obsidian instance, vault list, settings and live vault are not touched.
+3. Enable the plugin through the real plugin lifecycle.
+4. Open the real 2ESDS view through the actual Obsidian command/ribbon route.
+5. Inspect visible controls in the actual Obsidian renderer.
+6. Perform real keyboard/mouse input via trusted input helpers supported by the harness.
+7. Verify Workspace leaf placement, view lifecycle, commands, Vault state and plugin data.
+8. Test import/export using files inside the temporary vault.
+9. Reopen/reload plugin and verify data still exists.
+10. Save screenshots and failure artifacts for every failed real-host test.
+
+The harness supports agent-driven inspection: an AI agent can attach to an already-running isolated Obsidian, query Workspace/Vault/UI state, click with trusted input, type and capture screenshots. Use this ability to debug and explore the UI, then convert successful exploratory sequences into repeatable committed tests.
+
+**Critical false-confidence warning:** untrusted DOM dispatchEvent(new MouseEvent/KeyboardEvent) may not be equivalent to real user input. Obsidian/CodeMirror can ignore events where isTrusted is false. Do not use dispatchEvent or direct handler invocation as the only evidence for a button or keyboard workflow. Use actual trusted input helpers for at least one test of each relevant UI interaction class.
+
+If Obsidian Desktop is unavailable in the current runner:
+- keep all other work moving;
+- attempt a documented supported local/CI runner setup;
+- if the CI provider cannot provide a desktop session, create or configure a dedicated isolated self-hosted runner only if repository and security permissions allow it;
+- otherwise report the exact blocker and mark real-host tests NOT RUN;
+- never silently replace real Obsidian E2E with mocks and claim PASS.
+
+### L5 — Visual / responsive / accessibility checks
+
+Use the real Obsidian screenshots when possible, and the DOM harness for component-level visual tests.
+
+Check:
+- gallery grid/list;
+- category tiles and uncategorized objects;
+- large Palette preview;
+- large Background preview;
+- Callouts and color accents;
+- selection/checkbox states;
+- internal bottom navigation;
+- sort/filter menus;
+- import wizard;
+- Desktop central/root workspace;
+- narrow, medium and wide viewport widths simulated within Desktop.
+
+Automate screenshot baselines only for deterministic screens; freeze time, seed deterministic fixtures, hide caret/volatile data and compare with controlled tolerance. Do not blindly update golden images to make failing tests green.
+
+Accessibility:
+- role/name/state;
+- keyboard and focus;
+- modal focus trap/return;
+- screen-reader labels;
+- color is not the only state indicator;
+- contrast;
+- visible focus;
+- touch-target geometry in responsive simulations;
+- reduced motion;
+- text scaling/zoom.
+
+### L6 — Playwright, when it adds value
+
+Playwright may be used for:
+- independent DOM component harnesses;
+- isolated preview-rendering page;
+- visual regression on browser-rendered components;
+- test reports, screenshots, trace collection and debugging;
+- any purpose for which the application is genuinely a browser page.
+
+Do not claim that Playwright page automation alone is a real Obsidian integration test. Obsidian is an Electron desktop application with application-specific plugin lifecycle, Workspace and Vault APIs. Use obsidian-integration-testing or a verified Obsidian-specific WebdriverIO service to exercise the actual host.
+
+Playwright Trace Viewer reference:
+https://playwright.dev/docs/trace-viewer
+
+### L7 — Optional Obsidian WebdriverIO service
+
+Evaluate wdio-obsidian-service if a true outside-in desktop UI driver is needed or if the integration harness cannot cover a specific interaction. Official WebdriverIO service documentation:
+https://webdriver.io/docs/wdio-obsidian-service
+
+It is a third-party service. Its documentation describes multiple Obsidian versions, sandboxing, vault switching and CI support. Do not add two overlapping UI automation frameworks without a demonstrated gap. Prefer the smaller toolset that proves the required interactions.
+
+## 19. AI agent execution protocol — the AI must actually operate the app
+
+An AI coding agent must not merely inspect source code and generate hypothetical test reports.
+
+Required loop:
+1. Read the task/requirements and select one scenario.
+2. Build the actual current plugin output.
+3. Launch or attach to an isolated Obsidian Desktop test instance.
+4. Open the temporary fixture vault and enable the built plugin.
+5. Inspect the UI via accessible roles/names and current DOM.
+6. Click controls using trusted input, type and use keyboard.
+7. Wait for the expected state transition.
+8. Verify resulting data through the public UI and authoritative Vault/plugin-data/repository path.
+9. Capture a screenshot and structured state/logs.
+10. If the scenario fails, identify root cause in source, fix it and run the test again.
+11. Convert the successful exploratory path into a repeatable committed test.
+12. Run the entire regression suite after a meaningful change.
+
+AI-specific rules:
+- never claim a control works because its element exists;
+- never claim persistence because a toast appeared;
+- never claim successful import because archive parsing passed;
+- never claim UI correctness from mocked Workspace/Vault only;
+- never use a direct internal state mutation to simulate the user action under test;
+- internal state inspection after a trusted click is allowed as verification, but the action itself must be user-like;
+- a test must fail when expected behavior is removed or broken;
+- tests that pass regardless of the user-visible result must be redesigned;
+- the agent must read screenshots and DOM state, and must inspect failure artifacts instead of retrying blindly;
+- no fabricated screenshots, logs, test counts or CI results;
+- agent exploratory actions must be logged with test id, exact build SHA, Obsidian version, vault fixture and final assertion;
+- once an exploratory action is proven useful, commit it as an automated regression test.
+
+## 20. Required real-host scenarios in isolated Desktop Obsidian
+
+At minimum:
+- plugin load/unload/reload;
+- plugin view open from command palette;
+- plugin view open from ribbon;
+- 2ESDS opens in central/root workspace as specified;
+- repeated activation reuses appropriate leaf without duplicates;
+- navigation among all five plugin destinations;
+- command and view registration;
+- Palette library with categories and uncategorized items;
+- Background library with categories and uncategorized items;
+- open category, return and preserve state;
+- checkbox select/unselect while card-body opens preview;
+- grid/list changes actual layout;
+- density changes real card size;
+- every supported sort option changes observed ordering;
+- filters combine and reset correctly;
+- search results and ranking;
+- large preview and Previous/Next boundary;
+- Apply Palette and Apply Background independently;
+- callouts and semantic colors appear in preview;
+- editor save, validation, save-copy and discard;
+- favorite and Trash with confirmation;
+- import single Palette ZIP;
+- import single Background ZIP;
+- import mixed bundle ZIP;
+- import 15-Palette test pack and confirm all 15 appear;
+- imported Background appears in Background catalog after commit and reload;
+- export and re-import round trip;
+- backup, verify and restore;
+- cancellation, conflict, failed write, recovery and no false-success;
+- plugin close/reopen and reload;
+- no duplicate listeners or stale UI after navigation cycles.
+
+For any action that legitimately cannot be exercised in the UI due to a current capability or owner-approved stage gate, prove it is hidden/disabled and that the disabled reason is accurate.
+
+---
+
+# ЧАСТЬ V. СКВОЗНЫЕ СЦЕНАРИИ, ДАННЫЕ И ДОКАЗАТЕЛЬСТВА
+
+## 21. Golden user journeys
+
+Create repeatable E2E journeys that cover complete user-visible workflows rather than isolated buttons.
+
+### Journey A — Find, preview, apply and favorite a Palette
+Open 2ESDS → Palette library → search/filter/sort → open a card → inspect large preview → Next/Previous → apply → verify independent Background state → favorite → back → verify catalog and favorites → reload plugin → verify persistence.
+
+### Journey B — Import 15 Palette and Background pack
+Open Menu/import → select the generated fixture ZIP → inspect manifest and contents → import intended entries → verify 15 Palette + categories + Background → open both typed libraries → sort and filter → select checkbox → apply/favorite → reload → verify no item loss or type mixing.
+
+### Journey C — Grid/List and categories
+Open Palette library → inspect folders and uncategorized items → open a category → change Grid/List → change density → sort by each available criterion → search → preserve state in preview/back → bulk-select and clear → repeat with Background.
+
+### Journey D — Preview fidelity
+Open several different Palettes → inspect all supported callout families and role colors → check term, translation, pronunciation, examples, inline code, code block, headings and tables → verify no table cell/row/column fills → verify no mutation to user note or applied state.
+Repeat for multiple Backgrounds with supported composite layers and explicit diagnostics for unsupported layers.
+
+### Journey E — Edit, cancel and restore
+Open an object → edit a value → validate → preview without losing draft → save or save-copy → reload and verify → test conflict/invalid payload → cancel dirty exit → verify no unwanted mutation → use version/restore only where implemented and confirmed.
+
+### Journey F — Export/backup/recovery
+Export one item, selection, category and full typed library → validate ZIP and manifest → re-import into a fresh vault → create backup → verify backup → restore into a disposable library → simulate interrupted operation/failing adapter → verify recovery/rollback and truthful report.
+
+### Journey G — Obsidian Workspace and lifecycle
+Activate from command palette and ribbon → confirm central/root location → activate again → confirm no duplicate view → switch notes/workspaces → close and reopen → reload plugin → unload plugin → inspect cleanup and preserved state.
+
+### Journey H — Keyboard/accessibility/localization
+Traverse all routes by keyboard → activate buttons and checkboxes → use Escape/Back → verify focus return → inspect accessible names → test every dialog/import screen in Russian → verify visible focus and no keyboard traps.
+
+## 22. Failure injection and resilience tests
+
+Use controlled fault injection in adapters and temporary vaults for:
+- storage unavailable;
+- read failure;
+- write failure;
+- stale generation/concurrent update;
+- JSON corruption;
+- checksum/hash mismatch;
+- ZIP structural corruption;
+- duplicate stable IDs;
+- missing/invalid category refs;
+- unsupported schema version;
+- cancellation before commit;
+- cancellation after a safe boundary;
+- partial import failure;
+- restore verification failure;
+- plugin reload during incomplete operation.
+
+Expected: typed failure, truthful UI, no false-success, safe rollback/recovery, no cross-type corruption, no loss of unrelated existing records, clear report.
+
+## 23. Test fixture corpus
+
+Use:
+- existing original owner-provided ZIP;
+- generated 15-Palette + 3-category + 1-Background pack, SHA-256: 98d8f279ed15040494b297a0584fc15c5167e6859d52f30b90109c2ba1118635;
+- valid and invalid Palette/Background fixtures;
+- minimal, empty, medium and large catalogue datasets;
+- duplicate, conflict and corrupted ZIPs;
+- legacy schema fixtures for migrations;
+- large temporary vault fixtures for navigation/lifecycle/scroll tests.
+
+The fixture pack is a test input, not a claim that the import code has passed. Every archive must be passed through the real parser/import pipeline inside the test environment.
+
+## 24. Evidence contract
+
+Every passing test/requirment evidence row must capture as applicable:
+- evidence ID;
+- atomic requirement ID;
+- test ID and test type (unit / contract / DOM / real Obsidian E2E / visual / a11y);
+- source document and section/line anchor;
+- product repository and exact commit SHA;
+- plugin version/build/package SHA where relevant;
+- Obsidian version and OS/runtime if host test;
+- test runner version and Node version;
+- fixture/vault id and seed;
+- exact user-like steps;
+- expected and actual outcome;
+- before/after state assertions;
+- screenshot/trace/log/report file reference;
+- date and result;
+- known limitations and retries.
+
+For failures, preserve:
+- screenshot;
+- DOM snapshot or UI trace;
+- console/errors/notices;
+- test output;
+- relevant persisted state snapshot from the disposable vault;
+- root cause and source code location;
+- regression test added and exact rerun result.
+
+Do not store actual owner data, note contents, real vault snapshots, secrets or unrelated personal content in evidence.
+
+---
+
+# ЧАСТЬ VI. TRACEABILITY, MATRIX, REGRESSION AND GATES
+
+## 25. Required requirement matrix
+
+Create an append-only, normalized matrix that covers every active atomic requirement across Stage 1–7.
+
+Required columns:
+1. Requirement ID (stable).
+2. Stage and substage.
+3. Source document path.
+4. Source blob SHA (and source branch/tree SHA).
+5. Section / paragraph / bullet / table-row anchor.
+6. Requirement type: functional / architectural / UI / data / security / accessibility / performance / negative constraint / owner decision.
+7. Exact requirement or accurate atomic paraphrase.
+8. Status: PASS / FAIL / PARTIAL / NOT TESTED / BLOCKED / NOT APPLICABLE / CONFLICT.
+9. Current source file(s) and code symbol(s).
+10. Actual behavior observed.
+11. Evidence ID(s).
+12. Test ID(s).
+13. Gap / defect ID.
+14. Fix commit SHA.
+15. Regression result.
+16. Reviewer note / unresolved ambiguity.
+
+No aggregate percentage may be used to hide P0/P1 failures. Coverage counts must distinguish:
+- source files classified;
+- normative requirements enumerated;
+- requirements with code mapping;
+- requirements with repeatable tests;
+- requirements with real Desktop Obsidian E2E;
+- requirements with passing evidence;
+- unresolved and not applicable counts.
+
+A requirement is PASS only if the expected behavior has been verified at the level appropriate to that requirement. A typecheck cannot pass a user-flow requirement. A mocked adapter test cannot pass a real Obsidian Workspace requirement. A screenshot cannot pass a persistence requirement.
+
+## 26. All-button/action matrix
+
+For all 121 canonical Action IDs and every visible user control, create a linked UI/action matrix:
+- visible label and accessible name;
+- route/screen/placement;
+- expected enabled/disabled/hidden state;
+- target type and typed input;
+- canonical Action ID;
+- dispatcher/handler/use case;
+- domain/persistence operation;
+- expected resulting state;
+- confirmation/cancel/retry/undo behavior;
+- feedback profile and message;
+- DOM/integration/real-host test ID;
+- evidence and final status.
+
+A visible control without a valid action is a defect. If unsupported or gated, it must be hidden or disabled with a clear reason. Never show an enabled no-op button.
+
+Test each action path through the real entrypoint. Shared handlers may share a test implementation only when every entrypoint's distinct target, context and expected effect are still independently asserted.
+
+## 27. Cross-stage invariant suite
+
+Always run:
+- Stage 1 dependency direction and core purity;
+- Stage 2 exact 30 IDs / 5 groups / compatibility matrix;
+- Stage 3 Effect Registry/budget/unsafe descriptor rejection/ADR-002 gate;
+- Stage 4 separate Palette/Background engines and validators, deterministic RenderPlan, CSS isolation and cleanup;
+- Stage 5 screen/user-flow/data contracts;
+- Stage 6 121 actions / 13 profiles / dispatcher / capability / feedback;
+- Stage 7 persistent write/readback, migrations, ZIP, backup, restore and recovery;
+- Palette/Background independence;
+- no false-success;
+- no direct UI repository mutation;
+- no Light/Dark variants;
+- no table cell/row/column backgrounds;
+- no 32 decorative Callouts;
+- no ::: syntax;
+- preview non-mutation;
+- no user-vault writes.
+
+## 28. Regression rules
+
+After each focused fix:
+1. Run targeted test.
+2. Run associated requirement matrix entries.
+3. Run real-host integration test for affected Obsidian/UI behavior.
+4. Run broader feature regression.
+5. Run cross-stage invariants.
+6. Run full check:full.
+7. Rebuild installable package.
+8. Verify exact package structure, manifest, version, SHA-256 and artifact contents.
+9. Ensure all checks are tied to the same exact final product SHA.
+
+If full suite is green but an E2E scenario fails, the scenario remains FAIL. If E2E passes but an atomic source requirement is unverified, the requirement remains NOT TESTED. Do not average them into an overall PASS.
+
+## 29. Severity / stop policy
+
+P0: data loss/corruption, cross-type corruption, security bypass, fake-success on irreversible operations, wrong backup restore. Block affected release candidate.
+
+P1: core user journey broken, import object missing, major navigation or preview unusable, major buttons no-op, incorrect sorting/selection, accessibility blocker.
+
+P2: non-critical UX, localization gaps in secondary areas, visual layout defects, missing convenience flows.
+
+P3: minor style/text polish or low-impact diagnostics.
+
+Do not stop unrelated workstreams because one isolated defect needs investigation. Record blocker and continue independent READY work.
+
+## 30. Definition of done
+
+This master task is technically complete only when:
+- primary normative sources for Stages 1–7 and all 236 inventory files have been classified;
+- active requirements have been atomically enumerated, with exact source anchors;
+- every requirement has a justified status, code mapping and evidence or a visible blocker;
+- all P0/P1 defects in authorized scope are fixed and regression-tested;
+- Gallery/Preview/import/sorting/checkbox/localization/navigation journeys pass;
+- all applicable 121 Action IDs are classified and real UI paths have adequate proof;
+- L0–L5 checks pass, and L4 real Obsidian Desktop integration has run in an isolated environment;
+- no test uses only untrusted synthetic click/key dispatch as the proof of a real user action;
+- full check:full and Package pass on exact same final product SHA;
+- ZIP and checksums independently verified;
+- evidence report and handoff readback-verified;
+- remaining gaps are explicitly NOT TESTED/BLOCKED/NOT APPLICABLE, with reason;
+- owner acceptance is not claimed until owner explicitly accepts.
+
+If real Obsidian Desktop cannot be launched due to an environment limitation, the implementation may be technically advanced but this master task's Desktop E2E gate remains NOT VERIFIED; report precisely what blocked it. Do not state full acceptance.
+
+**Real Android device / user's own phone / user's own desktop vault are NOT required for this task.** Real Obsidian Desktop integration in an isolated temporary vault is required. Android device acceptance remains a later, separate owner-side step.
+
+---
+
+# ЧАСТЬ VII. WORKSTREAMS AND IMPLEMENTATION ORDER
+
+## 31. Mandatory execution waves
+
+### W0 — Restore state and freeze baseline
+- Re-fetch delivery/android-installable HEAD.
+- Check PRs, compare, CI/Package runs and release state.
+- Read current product build and package.
+- Read current Vloge handoff and 236-file inventory.
+- Confirm source branches and blob SHAs.
+- Create a clean working branch from the verified delivery HEAD.
+- No reset/force-push/history rewrite.
+
+### W1 — Requirements atomization
+- Classify 236 source files.
+- Read all primary normative specs and owner decisions for Stages 1–7.
+- Enumerate atomically.
+- Generate conflict/supersession register.
+- Create requirements matrix and per-stage coverage index.
+- Preserve historical evidence and distinguish old branch/SHA status.
+
+### W2 — Independent product code audit
+- Map each requirement to source modules, user routes and test IDs.
+- Inspect actual UI and package output.
+- Reproduce known problems.
+- Inventory visible controls and placeholders.
+- Add executable tests for confirmed failures before/alongside fixes.
+
+### W3 — AI Desktop QA harness proof-of-concept
+- Evaluate obsidian-integration-testing against current Node/Vitest/build scripts.
+- Install only after verifying version/compatibility and maintainability.
+- Launch isolated Obsidian Desktop and temporary vault.
+- Load current plugin build.
+- Prove real trusted click, key input, screenshot capture, vault readback and cleanup.
+- Commit a smoke test before broad scenario expansion.
+- If unsupported, evaluate wdio-obsidian-service as alternative; do not add overlapping tools without reason.
+
+### W4 — Core gallery, Preview and selection repair
+- Implement actual folder/category and item card browse;
+- implement uncategorized items;
+- large preview with controls;
+- real Grid/List and density;
+- sort/filter/query;
+- always-available checkbox selection;
+- preserve state on navigation.
+
+### W5 — Stage 4/5/6 conformance and visual details
+- verify semantic colors and Callouts;
+- Background composite preview;
+- independent apply/unapply;
+- internal bottom nav;
+- accessibility, keyboard and localization;
+- root/central Obsidian workspace opening.
+
+### W6 — Stage 7 import/persistence/recovery repair
+- trace ZIP import end-to-end;
+- verify Palette, Background and mixed bundle flows;
+- authoritative catalog refresh/readback;
+- export round-trip;
+- migration/backup/restore/recovery;
+- failure injection and no false-success.
+
+### W7 — Real-host and regression expansion
+- add every required Obsidian integration scenario;
+- AI can explore, inspect and screenshot, then codify;
+- complete action matrix;
+- run large fixture data and route lifecycle;
+- visual baseline and accessibility tests.
+
+### W8 — Final exact-SHA certification
+- full check:full;
+- full Obsidian Desktop Integration suite;
+- relevant Playwright/DOM visual suite;
+- Package;
+- exact artifact/checksum readback;
+- requirements matrix and evidence;
+- independent review of open findings;
+- handoff update and readback.
+
+### W9 — Recursive completion
+After W8, review every FAIL/PARTIAL/NOT TESTED row and every open P0/P1/P2 finding:
+- if in-scope, safe and READY, fix it;
+- if blocked, document the exact blocker and continue unrelated work;
+- if not applicable, prove why;
+- if owner decision required, record the precise question and continue independent tasks.
+Repeat W2–W9 until no useful READY work remains in authorized scope.
+
+## 32. Required documents and deliverables
+
+Publish dated, append-only files in Vloge:
+1. MASTER Stage 1–7 execution report with exact SHA and overall scope.
+2. Source inventory classification addendum for the 236 files.
+3. Atomic Stage 1–7 Requirements Traceability Matrix.
+4. Cross-stage Invariants Matrix.
+5. All 121 Action UI-to-Persistence E2E Matrix.
+6. Obsidian Desktop Integration Test Plan and run report.
+7. Gallery/Preview/Callout/Color acceptance matrix.
+8. Sorting/Filter/Grid/List/Selection matrix.
+9. Import/Export/ZIP/Backup/Restore/Recovery matrix.
+10. Localization/accessibility matrix.
+11. Findings register with severity and root-cause evidence.
+12. Updated Master Handoff and resume checkpoint.
+13. Product PR(s) and exact-SHA CI/Package.
+14. Verified installable ZIP and SHA-256 manifest.
+15. Failure artifacts and screenshots/traces linked to test IDs.
+
+Do not rewrite the 236 source documents or delete old reports to make the new task appear consistent. Add dated evidence and explicit supersession pointers only.
+
+## 33. Product code PR policy
+
+- Use upstream MyFajr/2esds as canonical product source.
+- Work from the live delivery/android-installable HEAD, not from stale Stage 7 or old fork branch.
+- Use focused branch and PR(s) back to delivery/android-installable.
+- Keep Vloge as requirements/evidence/handoff repository.
+- Do not merge automatically without PR review and exact-SHA checks.
+- Never edit user's live Obsidian vault or personal data.
+- Do not make a release/tag or change default branch under this task.
+
+---
+
+# ЧАСТЬ VIII. RESEARCH REFERENCES AND TECHNICAL DECISIONS
+
+## 34. External tooling research
+
+Research snapshot: 11 December 2026.
+
+**obsidian-integration-testing**
+- Getting started: https://mnaoumov.dev/obsidian-integration-testing/guides/getting-started/
+- User input / trusted events: https://mnaoumov.dev/obsidian-integration-testing/guides/user-input/
+- Driving Obsidian from an agent: https://mnaoumov.dev/obsidian-integration-testing/guides/agents/
+- Vault fixtures: https://mnaoumov.dev/obsidian-integration-testing/guides/vaults/
+- Failure artifacts: https://mnaoumov.dev/obsidian-integration-testing/guides/failure-artifacts/
+- Version matrix: https://mnaoumov.dev/obsidian-integration-testing/guides/version-matrix/
+
+The current docs describe real Obsidian execution, isolated temporary profile/vault, App/Vault/Workspace without mocks, agent access through CDP, trusted input, screenshot/state artifacts and a Vitest-compatible path. The current getting-started guide documents an installed Desktop app and Node 22+ requirement. Verify current compatibility before pinning a specific dependency version.
+
+**WebdriverIO Obsidian Service**
+- https://webdriver.io/docs/wdio-obsidian-service
+Third-party alternative for outside-in E2E, sandboxed Obsidian versions, vault switching and CI support. Consider only if the primary harness has a demonstrated coverage gap.
+
+**Playwright**
+- Trace Viewer: https://playwright.dev/docs/trace-viewer
+Use for traceable DOM/browser component tests, screenshots and isolated visual surfaces. Do not mistake browser-only automation for real Obsidian host integration.
+
+**Obsidian Developer Docs**
+- https://docs.obsidian.md/
+- Workspace guide: https://github.com/obsidianmd/obsidian-developer-docs/blob/main/en/Plugins/User%20interface/Workspace.md
+
+Do a small POC before adopting any new dependency. Pin versions, keep lockfile controlled and prove the test tool can load the exact plugin output.
+
+---
+
+# ЧАСТЬ IX. FINAL REPORTING RULES
+
+## 35. Финальная отчётность
+
+Короткое сообщение владельцу должно содержать:
+- ссылку на единое master-ТЗ;
+- ссылку на обновлённый MASTER HANDOFF;
+- implementation PR(s);
+- exact SHA;
+- exact-SHA CI/Package results;
+- count: atomic requirements enumerated / verified / fail / partial / not tested;
+- count of action paths tested from real UI;
+- real Obsidian Desktop E2E status and environment;
+- links to screenshot/trace/failure evidence;
+- final installer ZIP and checksum;
+- unresolved blockers.
+
+Не писать «готово», «всё работает», «все кнопки проверены», «Stage 1–7 certified» без соответствующих row-level evidence.
+
+Если контекст или инструменты обрывают выполнение, сначала записать checkpoint в GitHub:
+- точный current commit;
+- последний опубликованный report;
+- завершённые workstreams;
+- непроверенные матрицы;
+- остаточные findings;
+- точный следующий шаг;
+- какие проверки не запускались и почему.
+
+**Главное правило:** ни одно требование не считается выполненным потому, что ИИ написал об этом в отчёте. Доказательство — только воспроизводимый тест правильного уровня и наблюдаемый фактический результат.
