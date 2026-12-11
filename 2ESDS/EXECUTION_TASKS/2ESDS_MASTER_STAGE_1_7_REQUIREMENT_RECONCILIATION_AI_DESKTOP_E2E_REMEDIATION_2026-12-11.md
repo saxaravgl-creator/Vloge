@@ -2176,3 +2176,93 @@ These are focused UI-runtime and typecheck results; full Vitest and real Obsidia
 
 **No full Stage 7 or Stage 1–7 completion is claimed.**
 
+
+
+---
+
+## 51. A new Inspect invalidates previous uncommitted import state
+
+**Workstream:** W6 — Stage 7 discrete import inspection state / stale-intent prevention.  
+**Finding severity:** P1 — cancelling or failing a new inspection could leave an older ZIP intent active and commit-ready.  
+**Product base:** `MyFajr/2esds:delivery/android-installable`, SHA `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
+
+### 51.1 Reproduced stale import intent
+
+The discrete workflow stores one active `importOperation` between inspect, choose entries, conflict resolution and commit.
+
+Before the fix, starting a second `action.import.inspect` did not invalidate a previously inspected but uncommitted operation until a new package had been fully decoded and previewed. If the second picker, ZIP decoder or nested-archive dialog failed/cancelled, the previous import operation remained in memory.
+
+A subsequent `action.import.commit` could therefore apply the first ZIP even though the latest Inspect attempt had been cancelled.
+
+### 51.2 Fix submitted in PR #39
+
+At the start of every valid Stage 7 `action.import.inspect`, the action now sets `importOperation = null` before entering the async picker/decode/nested archive workflow.
+
+Result:
+- new inspection starts → previous uncommitted import intent is invalidated;
+- picker failure or cancellation → no previous intent remains;
+- malformed ZIP → no previous intent remains;
+- nested archive inspection cancellation → no previous intent remains;
+- new valid inspection completes → only that new package becomes active.
+
+This does not affect a durable transaction already attempted: such an intent is already marked committed and still requires a new Inspect for another import.
+
+### 51.3 Regression scenario and result
+
+Added to `tests/integration/stage7-import-pipeline.test.ts`:
+1. First inspection reads ZIP A and selects its Palette record.
+2. Second inspection reads ZIP B but the nested-archive adapter returns `null`.
+3. Second inspect returns warning `Nested archive inspection cancelled`.
+4. A subsequent commit attempt is refused with `Run import inspect first`.
+5. Target library remains empty; ZIP A is not applied and ZIP B was never accepted.
+
+**Focused UI-runtime result:** PASS — stale import intent invalidated and no data imported.
+
+**Strict TypeScript:**
+- `tsc --noEmit -p tsconfig-source-check.json`: PASS.
+- `tsc --noEmit -p tsconfig-test-check.json`: PASS.
+
+Additional combined runtime checks after this change also passed:
+- malformed selection modal IDs and unrelated category destination keys are rejected;
+- invalid conflict actions are rejected and commit is blocked until a valid resolution is retried;
+- explicit empty selection refuses commit;
+- cancelled selection modal imports zero records;
+- invalid selection retries import only the explicitly selected record.
+
+These are focused runtime/typecheck checks, not full Vitest or real Obsidian Desktop E2E.
+
+### 51.4 Latest PR / CI checkpoint
+
+- Draft PR: [#39 — Stage 7 scoped import and backup integrity fixes](https://github.com/MyFajr/2esds/pull/39).
+- Latest exact head: `1735044ae8278b3a9a85db4ca02eb6831d27e29c`.
+- Base: `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
+- Eight files changed; latest PR additions/deletions reported by GitHub.
+- OPEN / DRAFT / NOT MERGED.
+- Latest exact-head Actions runs: `48717306492` and `48717306497`; both ended `action_required`. No test/build/package job executed.
+
+| Item | Status |
+|---|---|
+| Scoped ZIP replace P0 fix | IMPLEMENTED IN PR #39; CI PENDING |
+| Typed import wizard scope | IMPLEMENTED IN PR #39; runtime verified |
+| Backup history integrity | IMPLEMENTED IN PR #39; runtime verified |
+| Provenance/category hash readback | IMPLEMENTED IN PR #39; runtime verified |
+| Partial import warning feedback | IMPLEMENTED IN PR #39; runtime verified |
+| Partial import one-shot commit | IMPLEMENTED IN PR #39; runtime verified |
+| ZIP export error feedback | IMPLEMENTED IN PR #39; runtime verified |
+| Background catalog projection | UI test + runtime verified |
+| Nested ZIP malformed/missing child handling | typed failures + valid sibling test verified |
+| Import dialog failure/cancellation | UI tests + runtime verified |
+| Fresh-session interrupted-import recovery | durable envelope round-trip + rollback verified |
+| Empty/invalid import selection safety | P1 fix + regression tests/runtime verified |
+| Selection/conflict modal payload validation | P1 fix + runtime verified |
+| Stale import intent invalidation on new Inspect | P1 fix + runtime verified |
+| Full Vitest / check:full | NOT RUN |
+| Exact-head CI / Package | BLOCKED: GitHub Actions `action_required` |
+| PR merge / official delivery integration | NOT DONE |
+| Stage 7 overall | PARTIAL / NOT CERTIFIED |
+| Master Stage 1–7 overall | NOT CERTIFIED |
+
+**Next actions:** obtain maintainer approval for PR #39 Actions; run exact-head CI and Package; fix failures before merge. Continue remaining Stage 7 crash/cancellation/conflict permutations, then resume W1/W2 atomic requirement reconciliation and real Obsidian Desktop integration proof.
+
+**No full Stage 7 or Stage 1–7 completion is claimed.**
+
