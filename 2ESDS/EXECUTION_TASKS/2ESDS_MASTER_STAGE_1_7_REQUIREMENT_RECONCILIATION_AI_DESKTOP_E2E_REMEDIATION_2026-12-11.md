@@ -1293,3 +1293,80 @@ Next actions:
 
 **Current decision:** implementation is submitted for review, but not accepted/merged/certified. Do not treat Stage 7 as complete until repository Actions are approved and required exact-SHA CI/Package checks pass.
 
+
+
+---
+
+## 39. Stage 7 backup integrity — verify object versions and undo/redo history
+
+**Workstream:** W6 — Stage 7 Backup / Restore / Recovery integrity.  
+**Finding severity:** P1 — unverified backup history could be restored as trusted state.  
+**Source baseline:** `MyFajr/2esds:delivery/android-installable`, SHA `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
+
+### 39.1 Reproduced backup-integrity gap
+
+`createBackup()` stores the complete `LibrarySnapshot` alongside a validated package. The package includes records, recents, preferences, trash and activity events, but not `objectVersions`, `undoEntries` or `redoEntries`.
+
+Before this fix, `restoreBackup()` compared the snapshot and package after stripping those three history fields, then passed the original snapshot to `library.importSnapshot()`. A modified version/undo/redo history therefore bypassed the package comparison and could be loaded into the destination while all package-backed data still matched.
+
+### 39.2 Implemented fix submitted in PR #39
+
+New backups now include a top-level `historyIntegrity` field calculated using the project's synchronous SHA-256 `integrityHash()` over a deterministic JSON object containing:
+- `objectVersions`;
+- `undoEntries`;
+- `redoEntries`.
+
+Restore behavior:
+1. Package-backed snapshot data is still compared with the integrity-verified package.
+2. When `historyIntegrity` is present, restore verifies it against the exact history fields from the source snapshot before applying anything.
+3. On mismatch or malformed digest, restore returns `BACKUP_HISTORY_INTEGRITY` without mutating the destination library.
+4. Backups created before this field existed remain readable. Their unverified history fields are omitted on restore; package-verified library data continues to restore. This compatibility trade-off is intentional and prevents trusting unhashed history.
+
+Changes are in:
+- `src/features/persistence/backup-restore.ts`;
+- `tests/unit/persistence/backup-restore.test.ts`.
+
+### 39.3 Added tests and observed results
+
+Added regression coverage for:
+- valid backup preserving object-version history and undo entries;
+- tampered object-version record rejected with `BACKUP_HISTORY_INTEGRITY`;
+- tampered redo-entry metadata rejected with `BACKUP_HISTORY_INTEGRITY`;
+- legacy backup without history digest restoring verified package data while omitting unverified version history.
+
+**Local exact-source checks:**
+- Git blob for the tested `backup-restore.ts`: `ef7dd275122d87523d3a3f06cd4cf47b450d2ddc` — matches the PR branch.
+- Git blob for the tested `backup-restore.test.ts`: `5b567e71877bdc1f48addc10b2bf1c2d157ee5c7` — matches the PR branch.
+- Strict source TypeScript check passed: `tsc --noEmit -p /tmp/backup-audit-tsconfig.json`.
+- Strict unit-test TypeScript check passed with the local Vitest type declaration stub: `tsc --noEmit -p /tmp/backup-audit-test-tsconfig.json`.
+- Runtime smoke passed using the project TypeScript modules: valid backup restores current record, one object version and one undo entry; tampered version and redo data are refused before target mutation; legacy backup remains readable and does not restore unhashed version history.
+- This is a focused runtime check, not a Vitest run or full `check:full`.
+
+### 39.4 PR and CI state
+
+- Draft PR: [#39 — Stage 7 scoped import and backup integrity fixes](https://github.com/MyFajr/2esds/pull/39).
+- Canonical product base remains `delivery/android-installable` SHA `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
+- Latest head at this checkpoint: `dda14c2c731900db0840fb77d7e2bc55b59f1e9f`.
+- Four files changed; 455 additions / 15 deletions.
+- PR status: OPEN / DRAFT / NOT MERGED.
+- Latest exact-head CI runs: `48713173691` and `48713173689`; both ended `action_required`. There are still no executed check jobs. Repository maintainer approval is required before CI and Package can run.
+- No exact-SHA green CI, Package result, package refresh or merge is claimed.
+
+### 39.5 Stage 7 status
+
+| Item | Status |
+|---|---|
+| Scoped ZIP replace P0 fix | IMPLEMENTED IN PR #39; CI PENDING |
+| Typed merge wizard P2 fix | IMPLEMENTED IN PR #39; targeted runtime verified |
+| Backup history P1 integrity fix | IMPLEMENTED IN PR #39; targeted strict typecheck/runtime verified |
+| Legacy backup compatibility | PACKAGE DATA RESTORES; unverified history intentionally omitted |
+| Full Vitest / check:full | NOT RUN |
+| Exact-head CI / Package | BLOCKED: GitHub Actions `action_required` |
+| PR merge / official delivery integration | NOT DONE |
+| Stage 7 overall | PARTIAL / NOT CERTIFIED |
+| Master Stage 1–7 overall | NOT CERTIFIED |
+
+**Next actions:** obtain maintainer approval for PR #39 Actions, run exact-head CI and Package, fix any failures, review diff, and only then consider merging. Continue Stage 7 mixed-bundle import, conflict resolution, Background catalog readback, rollback/fault injection, and backup/recovery matrix. Keep sections 36–38 findings open until their code/build/test gates are resolved.
+
+**No full Stage 7 or Stage 1–7 completion is claimed.**
+
