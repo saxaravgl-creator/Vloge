@@ -96,3 +96,29 @@ Relevant source SHAs:
 Detailed checkpoint: [Process 2A-2a report](../EXECUTION_REPORTS/2ESDS_PROCESS_2A_2A_CORE_BOUNDARY_AND_STORAGE_REVIEW_2026-12-11.md).
 
 **Status:** source-level core purity scan — clean; S1-02/S1-03/S1-05/S1-08 remain PARTIAL as indicated. Full cycles, unload behavior and complete Stage 1 source reconciliation are still open.
+
+
+## 6. Process 2A-2b — dependency graph and lifecycle addendum (2026-12-11)
+
+**Exact product baseline:** `MyFajr/2esds:delivery/android-installable` @ `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.  
+**Detailed report:** [Process 2A-2b dependency graph and lifecycle review](../EXECUTION_REPORTS/2ESDS_PROCESS_2A_2B_DEPENDENCY_GRAPH_LIFECYCLE_REVIEW_2026-12-11.md).
+
+This addendum supersedes only the open questions in §4–5 above; previous source evidence and historic statuses are retained.
+
+### 6.1 Updated atomic Stage 1 evidence
+
+| ID | New Process 2A-2b evidence | Current status |
+|---|---|---|
+| S1-02 | Static relative-import graph assembled from all 92 tracked `src/**/*.ts(x)` files. Entry point delegates to the single composition root. Core imports remain within core; features depend on core/feature modules; platform adapters depend on core and feature contracts. One three-module runtime SCC exists in `callout-styles.ts`, `callout-contract.ts`, `callout-render.ts`. Platform view wrapper → feature renderer/tokens is retained as a design review note. | **PARTIAL** — graph is mapped; runtime cycle is a refactoring candidate, not a reproduced behavior defect; no committed no-cycle guard evidenced. |
+| S1-03 | Reconfirmed 39 core files and no detected core→app/features/platform edge or forbidden Obsidian/DOM/Node/storage dependency at the exact baseline. | **PARTIAL** — source isolation scan clean; no dedicated automated boundary/cycle regression gate evidenced. |
+| S1-05 | `ESDSPlugin.onunload(): void` starts `void librarySession.persist()` and does not observe the result. `LibrarySession.persist()` is queued and returns a typed result; `flushPending()` is available but not used by unload. Existing teardown tests cover owned style-root cleanup, not final persistence through the real plugin hook. | **PARTIAL** — final flush is best-effort; impact on durable data is unproven; real host unload/reload is not verified. |
+| S1-08 | Central adapter owns normal library and note-assignment storage operations; one direct composition-root read remains at `plugin.ts:251` (`extractNoteAssignments(await this.loadData())`). No direct `this.saveData()` in the composition root was found. | **PARTIAL** — confirmed storage-boundary exception; no data-loss defect reproduced. |
+
+### 6.2 Findings carried forward
+
+- **ARCH-2A-2B-01:** callout module runtime import cycle — medium architectural risk; extract family definitions/constants into a leaf module in a separate code task and add a no-cycle regression check.
+- **ARCH-2A-2B-02:** direct note-assignment host read in composition root — medium boundary deviation; route through a typed adapter helper or validated startup snapshot.
+- **ARCH-2A-2B-03:** unload final persistence is fire-and-forget — medium lifecycle limitation; data-loss impact not established; define and test the shutdown guarantee.
+- **ARCH-2A-2B-04:** no inspected test exercises the actual `ESDSPlugin.onunload()` final-persistence path — test gap; add a focused lifecycle regression test.
+
+**No product implementation or tests were changed in Process 2A-2b.** The above evidence is static source/test inspection at the exact SHA named above. Do not interpret it as runtime certification. S1-02/S1-03/S1-05/S1-08 remain PARTIAL; Stage 1–2 and Stage 1–7 are not certified.
