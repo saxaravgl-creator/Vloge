@@ -2010,3 +2010,91 @@ Added UI-action tests for:
 
 **No full Stage 7 or Stage 1–7 completion is claimed.**
 
+
+
+---
+
+## 49. Partial import commit is one-shot: prevent replay after durable partial results
+
+**Workstream:** W6 — Stage 7 best-effort partial import / duplicate-commit prevention.  
+**Finding severity:** P1 — a partially persisted best-effort transaction could be submitted again using the same inspected intent.  
+**Product base:** `MyFajr/2esds:delivery/android-installable`, SHA `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
+
+### 49.1 Defect reproduced through the registered UI action
+
+The discrete import state had a `committed` flag, but `action.import.commit` set it only when the commit feedback tone was `success`.
+
+Best-effort imports can persist one or more successful records while another selected record fails (for example, because a selected destination category no longer exists). Such an operation correctly returns warning feedback, but its durable subset has already been saved. Before the fix, the same inspected operation remained eligible for a second commit.
+
+The reproduced setup:
+- ZIP contains one Palette category and one Palette referencing it.
+- Selection includes both records.
+- The Palette has a stale/missing destination category ID.
+- First commit persists the category and returns partial-result warning for the Palette.
+- A second commit against the same inspection was previously accepted and re-ran the import operation.
+
+### 49.2 Fix submitted in PR #39
+
+The discrete action now marks the inspected operation `committed = true` immediately after `commitPreparedImport()` resolves, regardless of whether the result feedback is success or warning.
+
+Rationale:
+- the transaction function has already reached its durable commit/partial-result handling;
+- reusing the original inspection after that point would replay a stale intent against a changed library;
+- a retry must re-inspect the archive and rebuild its preview, conflict set and selection against the new authoritative state.
+
+Dialog failures that occur **before** the durable commit attempt remain retryable and do not consume the inspection. Storage/persistence failures still return their warning; the commit attempt is nevertheless one-shot.
+
+### 49.3 Regression scenario and observed result
+
+Added to `tests/integration/stage7-import-pipeline.test.ts`:
+1. Build ZIP with Palette category + Palette.
+2. Return selected keys for both and a deliberately missing Palette destination category.
+3. First commit returns `Import partially completed`; the category is saved and the Palette is not.
+4. Call `reloadFromHost()`; assert the partial committed state is authoritative.
+5. Call commit again with the same inspection; assert warning `already committed` and exact snapshot equality.
+
+**Focused runtime result: PASS**
+- First commit: warning; category remains; Palette rejected.
+- Authoritative reload: PASS; snapshot unchanged.
+- Second commit: warning “This inspected package was already committed; run import inspect again for a new import”.
+- No second transaction replay; the post-first-commit snapshot remains unchanged.
+
+**Strict TypeScript checks:**
+- `tsc --noEmit -p tsconfig-source-check.json`: PASS.
+- `tsc --noEmit -p tsconfig-test-check.json`: PASS.
+
+These are focused typechecks and a UI-runtime reproduction, not a Vitest run or full `check:full`.
+
+### 49.4 Latest PR / CI checkpoint
+
+- Draft PR: [#39 — Stage 7 scoped import and backup integrity fixes](https://github.com/MyFajr/2esds/pull/39).
+- Latest exact head: `b240bea4105d372d988c96d2dac98e86b1ac0ab0`.
+- Base: `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
+- Eight files changed; 1,494 additions / 59 deletions.
+- OPEN / DRAFT / NOT MERGED.
+- Latest exact-head Actions runs: `48716640057` and `48716640204`; both ended `action_required`. No test/build/package job executed; maintainer approval remains pending.
+
+| Item | Status |
+|---|---|
+| Scoped ZIP replace P0 fix | IMPLEMENTED IN PR #39; CI PENDING |
+| Typed import wizard scope | IMPLEMENTED IN PR #39; runtime verified |
+| Backup history integrity | IMPLEMENTED IN PR #39; runtime verified |
+| Provenance/category hash readback | IMPLEMENTED IN PR #39; runtime verified |
+| Partial import warning feedback | IMPLEMENTED IN PR #39; runtime verified |
+| Partial import duplicate-commit prevention | IMPLEMENTED IN PR #39; runtime verified |
+| ZIP export error feedback | IMPLEMENTED IN PR #39; runtime verified |
+| Background catalog projection | UI test + runtime verified |
+| Nested ZIP malformed/missing child handling | typed failures + valid sibling test verified |
+| Import dialog failure/cancellation | UI tests + runtime verified |
+| Fresh-session interrupted-import recovery | durable envelope round-trip + rollback verified |
+| Empty/invalid import selection safety | P1 fix + regression tests/runtime verified |
+| Full Vitest / check:full | NOT RUN |
+| Exact-head CI / Package | BLOCKED: GitHub Actions `action_required` |
+| PR merge / official delivery integration | NOT DONE |
+| Stage 7 overall | PARTIAL / NOT CERTIFIED |
+| Master Stage 1–7 overall | NOT CERTIFIED |
+
+**Next actions:** obtain maintainer approval for PR #39 Actions; run exact-head CI and Package; fix failures before merge. Continue remaining Stage 7 conflict/cancellation/recovery permutations and then resume W1/W2 atomic requirement reconciliation and real Obsidian Desktop integration proof.
+
+**No full Stage 7 or Stage 1–7 completion is claimed.**
+
