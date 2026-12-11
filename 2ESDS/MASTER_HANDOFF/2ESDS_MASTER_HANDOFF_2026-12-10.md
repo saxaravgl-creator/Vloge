@@ -1045,3 +1045,36 @@ A focused lifecycle/resource-ownership implementation is preserved in [MyFajr/2e
 **Project status:** this is one completed implementation checkpoint only. Stage 1–7 remain **NOT CERTIFIED COMPLETE**; the wider master task and its audit evidence remain outstanding.
 
 **Execution boundary:** the owner explicitly instructed to save this checkpoint and **not proceed to the next block**. Pause implementation here until the owner asks to continue.
+
+
+---
+
+## 24. W0-A — live product state / branch and PR revalidation checkpoint
+
+**Updated:** 2026-12-11  
+**Detailed report:** [W0-A live state revalidation checkpoint](../EXECUTION_REPORTS/2ESDS_W0_A_LIVE_STATE_REVALIDATION_CHECKPOINT_2026-12-11.md)
+
+### 24.1 Canonical baseline and access
+
+- Canonical product repository: `MyFajr/2esds`.
+- Canonical `delivery/android-installable` remains at exact HEAD `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
+- The connected GitHub account has read-only access to the canonical repository; the owner working fork and Vloge evidence repository are writable.
+- Do not use the fork's existing `delivery/android-installable` as a baseline: it is at `56aaf5fecc2e752e4b1f17a117099306db482703`, diverged from canonical by 1 commit ahead / 3 behind (merge base `9f7438fe41eb4a823f04a6833a35832d915ad92d)). Do not reset or rewrite that branch.
+- W0-B working branch must be created separately in the writable fork from the exact canonical SHA `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
+
+### 24.2 Live PR and exact-SHA status
+
+- PR #39: OPEN / DRAFT / NOT MERGED; base canonical delivery at `11b0c3b`; head fork branch at `398922eb2c33d8e990d86e9cbf65a673c6f81978`. CI and Package runs `48718824898` / `48718825109` completed as `action_required`; no PASS is established.
+- PR #42: OPEN / DRAFT / NOT MERGED; head `001f2911521b7df961310ae5dbdef5fb31fc63fc`; exact-head CI `48831105395` and Package `48831105372` SUCCESS.
+- PR #43: OPEN / DRAFT / NOT MERGED; stacked on #42; head `c39069873d22ed31066fefa52dfdc819bbda09d9`; exact-head CI `48831780850` and Package `48831780946` SUCCESS.
+- PR #44: OPEN / DRAFT / NOT MERGED; stacked on #43; head `db876038d3c5d3b573dda5e19636dbdd105d4c8e`; exact-head CI `48835638376` and Package `48835638388` SUCCESS; PR-triggered runs `48836183044` / `48836182971` SUCCESS; recorded test total 103 files / 1,112 tests.
+- Dependency chain: #42 → #43 → #44. All remain unmerged; a successful stacked PR is not evidence that changes are integrated into the canonical delivery branch.
+- PR #39 is separate and still waits on maintainer approval for its Actions checks.
+
+### 24.3 Release and execution boundary
+
+- The Releases page showed one published stable release: `0.1.0` (2026-12-06).
+- No product files, product branches, PRs, CI workflows, releases or tags were changed during W0-A.
+- No merge, retarget, approval, release or tag action was performed.
+- W0-A is COMPLETE. W0-B is NOT STARTED; next work is artifact/handoff/inventory verification and creation of a clean fork branch from canonical SHA `11b0c3b`.
+
