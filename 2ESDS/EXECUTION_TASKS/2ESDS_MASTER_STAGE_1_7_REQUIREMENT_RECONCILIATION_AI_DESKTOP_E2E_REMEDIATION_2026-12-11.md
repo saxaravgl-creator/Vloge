@@ -2266,3 +2266,101 @@ These are focused runtime/typecheck checks, not full Vitest or real Obsidian Des
 
 **No full Stage 7 or Stage 1–7 completion is claimed.**
 
+
+
+---
+
+## 52. Serialize import UI state transitions and protect asynchronous dialogs from races
+
+**Workstream:** W6 — Stage 7 discrete import action concurrency / state-machine safety.  
+**Finding severity:** P1 — overlapping modal/commit actions could race against the mutable in-memory import intent.  
+**Product base:** `MyFajr/2esds:delivery/android-installable`, base SHA `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
+
+### 52.1 Race conditions found
+
+The discrete import workflow spans several asynchronous actions and stores state in a mutable `importOperation` variable. The dispatcher invokes handlers asynchronously without serializing them.
+
+Two race classes were confirmed:
+1. While the entry-selection modal was awaiting its result, another Commit could execute with the default selection (before the user had confirmed one). Cancel/new Inspect could also replace the global operation before the old modal resolved, and the old handler could write its result into the new operation.
+2. While the merge/replace mode chooser was open, another Commit, Cancel or Inspect could act on the same operation before the first Commit had selected a mode and entered the durable transaction.
+
+### 52.2 Fix submitted in PR #39
+
+Added explicit pending-state flags to the import operation:
+- `selectionPending`;
+- `conflictResolutionPending`;
+- `commitPending`;
+and a closure-level `importInspectionInProgress` guard.
+
+Behavior:
+- overlapping Inspect operations are refused;
+- Inspect is blocked while a durable commit is pending;
+- Commit is blocked while entry/conflict dialogs are open;
+- selection and conflict modals cannot overlap each other;
+- each modal captures the operation object and verifies identity after `await`; if Cancel/new Inspect replaced it, the late result is discarded;
+- Commit claims `commitPending` before opening the mode chooser and holds it through the durable transaction;
+- duplicate Commit, Cancel and Inspect are blocked while that flag is active;
+- all error/cancel/unresolved-conflict paths release the pending flag; transaction completion releases it in `finally`;
+- invalid runtime mode values other than `merge` and `replace` are refused.
+
+### 52.3 UI-action regression coverage and runtime evidence
+
+Added focused integration tests:
+1. Open entry-selection modal → Commit is blocked → explicit Cancel clears the operation → late modal resolution is discarded → no record imported.
+2. Open merge/replace mode chooser through Commit → duplicate Commit, Cancel and Inspect are blocked → resolve mode → exactly one import completes.
+3. A mode adapter returning invalid string `replace-all` produces warning and commits nothing.
+
+Combined with prior Stage 7 checks, the focused runtime scripts were re-run after these changes:
+- modal payload validation: invalid selected IDs, foreign category destination keys and invalid conflict actions are refused;
+- import dialog rejection/cancellation and explicit retry;
+- explicit empty selection and invalid selection block commit;
+- stale import intent cleared after a newer Inspect is cancelled;
+- partial durable import is one-shot and cannot be replayed;
+- entry-selection / mode dialog concurrency locks behave as expected;
+- mixed bundle authoritative reload and catalog projection;
+- backup restore, commit-marker rollback and fresh-session interrupted-import recovery;
+- nested ZIP malformed/missing child failures and valid sibling selection;
+- export category/type isolation and save-failure warning.
+
+Strict TypeScript source and integration-test checks pass:
+`tsc --noEmit -p tsconfig-source-check.json` and `tsc --noEmit -p tsconfig-test-check.json`.
+
+These are focused runtime/typecheck results, not a full Vitest run or real Obsidian Desktop modal E2E.
+
+### 52.4 Latest PR / CI checkpoint
+
+- Draft PR: [#39 — Stage 7 scoped import and backup integrity fixes](https://github.com/MyFajr/2esds/pull/39).
+- Exact PR head: `7f195a7f5668f3ba45e3972a9a6c684e3814e2bc`.
+- Base SHA: `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
+- State: `open`; draft: `true`; merged: `false`; mergeable: `true`.
+- Changed files: 8; additions: 1892; deletions: 73.
+- Latest Actions for this exact head: `48717941305`: completed/action_required; `48717941371`: completed/action_required.
+- CI is not considered passing unless the exact-head CI and Package jobs complete successfully. Current workflow runs with conclusion `action_required` have no test/package result and require repository maintainer approval.
+
+| Item | Status |
+|---|---|
+| Scoped ZIP replace P0 fix | IMPLEMENTED IN PR #39; CI PENDING |
+| Typed import wizard scope | IMPLEMENTED IN PR #39; runtime verified |
+| Backup history integrity | IMPLEMENTED IN PR #39; runtime verified |
+| Provenance/category hash readback | IMPLEMENTED IN PR #39; runtime verified |
+| Partial import warning feedback | IMPLEMENTED IN PR #39; runtime verified |
+| Partial import one-shot commit | IMPLEMENTED IN PR #39; runtime verified |
+| ZIP export error feedback | IMPLEMENTED IN PR #39; runtime verified |
+| Background catalog projection | UI test + runtime verified |
+| Nested ZIP malformed/missing child handling | typed failures + valid sibling test verified |
+| Import dialog failure/cancellation | UI tests + runtime verified |
+| Fresh-session interrupted-import recovery | durable envelope round-trip + rollback verified |
+| Empty/invalid import selection safety | P1 fix + regression tests/runtime verified |
+| Selection/conflict modal payload validation | P1 fix + runtime verified |
+| Stale import intent invalidation on new Inspect | P1 fix + runtime verified |
+| Overlapping modal/commit race guards | P1 fix + runtime verified |
+| Full Vitest / check:full | NOT RUN |
+| Exact-head CI / Package | NOT VERIFIED / approval gate |
+| PR merge / official delivery integration | NOT DONE |
+| Stage 7 overall | PARTIAL / NOT CERTIFIED |
+| Master Stage 1–7 overall | NOT CERTIFIED |
+
+**Next actions:** obtain maintainer approval for PR #39 Actions; run exact-head CI and Package; fix failures before merge. Continue remaining Stage 7 crash/cancellation/conflict permutations, then resume W1/W2 atomic requirement reconciliation and real Obsidian Desktop integration proof.
+
+**No full Stage 7 or Stage 1–7 completion is claimed.**
+
