@@ -1657,3 +1657,79 @@ This explicitly covers the full persistence-to-catalog projection for Background
 
 **Stage 7 remains PARTIAL / NOT CERTIFIED. No package or official delivery branch update is claimed.**
 
+
+
+---
+
+## 44. UI-origin ZIP export: category dependencies, type isolation and save-failure handling
+
+**Workstream:** W6 — Stage 7 Export / ZIP round-trip / error feedback.  
+**Finding severity:** P2 — save errors in object/category/selection export could escape the ActionDispatcher as rejected promises rather than a user-visible warning.  
+**Product base:** `MyFajr/2esds:delivery/android-installable`, SHA `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
+
+### 44.1 Source audit finding
+
+- `action.library.export` had a surrounding try/catch and already converted file-save errors to warning feedback.
+- The shared `exportRecordsToZip()` helper used by `action.object.export`, `action.category.export` and `action.selection.export` caught neither an exception from `fileIO.saveZipFile()` nor unexpected encoder/host failures. It used `finally` only to clear `activeExport`.
+- `ActionDispatcher.dispatch()` awaits the registered handler without a general catch. Therefore a rejected file-picker/download operation escaped the normal `ActionFeedback` path for those three routes.
+
+### 44.2 Fix submitted in PR #39
+
+The shared helper now catches exceptions, records an activity-log entry:
+- action ID `action.object.export`;
+- code `ZIP_EXPORT_FAILED`;
+- original error message;
+- `ok: false`.
+
+It returns warning feedback `ZIP export failed: ...` and still clears the active export state in `finally`.
+
+The direct library export action retains its existing catch behavior.
+
+### 44.3 UI-origin ZIP export evidence
+
+Added integration coverage through the actual registered `action.object.export` UI action:
+1. A Palette with a referenced Palette category is exported while a Background also exists.
+2. The produced ZIP is decoded through the project's ZIP decoder.
+3. The archive contains only the Palette and its required category, never the Background.
+4. Only the exported Palette's recent event is included.
+5. The live library's records/category relationship remain unchanged.
+6. When the file save adapter rejects with `download permission denied`, dispatch resolves with warning feedback (not a rejected promise) and `ZIP_EXPORT_FAILED` is recorded.
+
+A separate `action.library.export` integration test invokes the export wizard with only one Palette selected. `selectLibraryExportRecords()` automatically includes its required category, excludes other items/types and includes only that Palette's recents in the resulting ZIP.
+
+**Targeted runtime outcome:** all three export checks passed:
+- object export with category/type isolation;
+- export wizard selection with automatic category dependency;
+- rejected save converted to warning and activity-log failure.
+
+Strict TypeScript checks for source and integration tests passed.
+
+### 44.4 Latest PR / CI checkpoint
+
+- Draft PR: [#39 — Stage 7 scoped import and backup integrity fixes](https://github.com/MyFajr/2esds/pull/39).
+- Latest exact head: `40a4db6046fe50c24204dcdb4269ec8c73132703`.
+- Base: `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
+- Six files changed; 955 additions / 24 deletions.
+- OPEN / DRAFT / NOT MERGED.
+- Latest exact-head Actions runs: `48715372336` and `48715372310`; both ended `action_required` and no job ran.
+- Full Vitest/check:full, CI/Package, official merge and installer rebuild remain pending.
+
+| Item | Status |
+|---|---|
+| Scoped ZIP replace P0 fix | IMPLEMENTED IN PR #39; CI PENDING |
+| Typed import wizard P2 fix | IMPLEMENTED IN PR #39; runtime verified |
+| Backup history integrity P1 fix | IMPLEMENTED IN PR #39; runtime verified |
+| Provenance/category hash readback P1 fix | IMPLEMENTED IN PR #39; mixed-bundle readback verified |
+| Partial import warning P2 fix | IMPLEMENTED IN PR #39; runtime verified |
+| Object/category/selection export save-failure handling | IMPLEMENTED IN PR #39; UI runtime verified |
+| Library export wizard category dependency/type isolation | UI integration test and runtime verified |
+| Full Vitest / check:full | NOT RUN |
+| Exact-head CI / Package | BLOCKED: GitHub Actions `action_required` |
+| PR merge / official delivery integration | NOT DONE |
+| Stage 7 overall | PARTIAL / NOT CERTIFIED |
+| Master Stage 1–7 overall | NOT CERTIFIED |
+
+**Next actions:** obtain maintainer approval for PR #39 Actions; run exact-head CI and Package; fix failures before merge. Continue remaining ZIP edge cases and recovery testing, then resume W1/W2 requirement atomization and real Obsidian Desktop integration.
+
+**No full Stage 7 or Stage 1–7 completion is claimed.**
+
