@@ -1166,3 +1166,33 @@ Both PR branches now scope the package-refresh workflow permission to their own 
 **Remaining gates:** review and integrate only through the approved canonical workflow; complete the Stage 7 clause-to-code-to-test matrix and remaining ZIP boundary/security and migration/fault permutations; perform real Obsidian Desktop end-to-end testing in an isolated vault. The current execution environment has no Obsidian Desktop executable, so real-host E2E remains BLOCKED and is not represented as a product PASS.
 
 **Overall status:** these two focused remediations have green exact-head CI and Package evidence, but Stage 7 remains PARTIAL and Stages 1–7 remain NOT CERTIFIED. PR #39 remains separately open as previously recorded. No merge, release, tag or Stage 8 work was performed.
+
+
+---
+
+## 26. Гибкий план выполнения и контрольная точка Process 1 — 2026-12-11
+
+Выполнение мастер-ТЗ разбито на четыре управляемых процесса: (1) baseline и текущая очередь PR — около 20%; (2) атомизация источников и аудит Stage 1–4 — около 25%; (3) UX/UI и Action IDs Stage 5–6 — около 25%; (4) Stage 7, Obsidian Desktop E2E, полная регрессия и certification — около 30%. Большие процессы заранее дробятся на подпроцессы; количество checkpoint-ов гибкое и не ограничено четырьмя.
+
+**Подробный план и отчёт Process 1:** [2ESDS_ADAPTIVE_EXECUTION_PLAN_AND_PROCESS_1_CHECKPOINT_2026-12-11.md](../EXECUTION_REPORTS/2ESDS_ADAPTIVE_EXECUTION_PLAN_AND_PROCESS_1_CHECKPOINT_2026-12-11.md).
+
+### 26.1 Live product state
+
+- Canonical product: `MyFajr/2esds:delivery/android-installable`.
+- Canonical HEAD: `11b0c3b683bafc0e26bb9038f0539a0cc0334743`, package `0.1.3`.
+- Stage 7: PARTIAL; Stage 1–7: NOT CERTIFIED.
+- No product PR merged in Process 1.
+
+### 26.2 Exact PR / CI / Package state
+
+- [PR #39](https://github.com/MyFajr/2esds/pull/39), head `398922eb2c33d8e990d86e9cbf65a673c6f81978`: OPEN / DRAFT / NOT MERGED; CI `48718824898` and Package `48718825109` are ACTION_REQUIRED. Do not copy a PASS claim from focused local checks.
+- [PR #40](https://github.com/MyFajr/2esds/pull/40), head `800a2eb79f1f7a38a6270d9a971c7399b18c95c0`: OPEN / DRAFT / NOT MERGED; exact-head CI `48794382561` SUCCESS; Package `48794382551` SUCCESS. Earlier red runs belong to a superseded SHA, not the current PR head.
+- [PR #41](https://github.com/MyFajr/2esds/pull/41), head `3f01253b0e7b10dc03ebfed5cb382812c2cc20fd`: OPEN / DRAFT / NOT MERGED; exact-head CI `48791571018` SUCCESS; Package `48791570983` SUCCESS.
+- PR #40 and #41 оба меняют allow-list в `.github/workflows/package.yml`; при интеграции сохранить объединённый список веток и повторить Package на новом exact SHA.
+
+### 26.3 Process 1 closeout / next step
+
+Process 1 завершён: live baseline и PR state перечитаны; статусы проверены на точных SHA; расхождение старых/новых CI результатов PR #40 объяснено; merge dependency PR #40/#41 зафиксирована; adaptive execution plan опубликован.
+
+**Следующий шаг:** Process 2A — открыть inventory 236 документов и первичные Governance/AGENTS/ADR/Stage 1–2 источники, классифицировать authority и начать атомарную requirements matrix. Desktop E2E остаётся отдельным обязательным gate; отсутствие Desktop в прошлой среде не трактовать как PASS.
+
