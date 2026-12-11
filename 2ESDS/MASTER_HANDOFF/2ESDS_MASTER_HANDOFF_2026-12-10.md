@@ -1237,3 +1237,48 @@ Updated matrix: [Stage 1–2 atomic matrix](../INTEGRATION_AUDIT/STAGE_1_2_ATOMI
 - Код продукта не менялся; новый тест не добавлялся; Stage 1 status остаётся PARTIAL.
 
 **Process 2A-2a: DONE.** Next: Process 2A-2b — import cycles, adapter boundary and unload semantics, затем Stage 1 source closure.
+
+
+---
+
+## 29. Process 2A-2b — полный import graph, cycle and lifecycle checkpoint (2026-12-11)
+
+**Detailed report:** [2ESDS_PROCESS_2A_2B_DEPENDENCY_GRAPH_LIFECYCLE_REVIEW_2026-12-11.md](../EXECUTION_REPORTS/2ESDS_PROCESS_2A_2B_DEPENDENCY_GRAPH_LIFECYCLE_REVIEW_2026-12-11.md).  
+**Updated matrix:** [Stage 1–2 atomic requirements matrix](../INTEGRATION_AUDIT/STAGE_1_2_ATOMIC_REQUIREMENTS_MATRIX_PROCESS_2A_2026-12-11.md).
+
+### 29.1 Exact baseline and branch separation
+
+Live read at this checkpoint:
+- Canonical product: `MyFajr/2esds:delivery/android-installable` — `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
+- Product owner fork `saxaravgl-creator/2esds:delivery/android-installable` is a different ref at `56aaf5fecc2e752e4b1f17a117099306db482703`; it was not substituted for the canonical baseline.
+- Product PR #39 remains OPEN / DRAFT / NOT MERGED, head `398922eb2c33d8e990d86e9cbf65a673c6f81978`, based on canonical SHA `11b0c3b...`. PR #39's Stage 7 implementation is separate from this source-review checkpoint.
+- Evidence is saved on Vloge branch `coordination/2esds-stage1-7-30pct-2026-12-11`, under Vloge PR #3 (OPEN / DRAFT / NOT MERGED).
+
+### 29.2 Process 2A-2b result
+
+- **Process 2A-2b: DONE.** A static relative-import graph was assembled from all 92 tracked production TypeScript files at the exact canonical product SHA; 39 core files are represented.
+- The entry point remains a thin delegate to the single composition root. The static graph shows core dependencies staying inside core, with feature and platform boundaries recorded in the detailed report.
+- One runtime strongly connected component was found among `callout-styles.ts`, `callout-contract.ts` and `callout-render.ts`. This is a confirmed source-level import cycle and an architectural risk, but no initialization failure or rendering defect was reproduced. Proposed fix: extract callout family definitions/aliases/types into a leaf module and add a no-cycle regression check in a separate implementation task.
+- A direct `this.loadData()` remains in `src/app/lifecycle/plugin.ts:251` for note assignments; no direct `this.saveData()` remains in the composition root. Normal library writes and readbacks are owned by `plugin-data-adapter.ts`.
+- `onunload(): void` starts `void librarySession.persist()` and does not await or observe the typed result. The current final flush is therefore best-effort; data loss was not reproduced. Existing teardown tests do not exercise final persistence through the real plugin hook.
+- Findings registered: ARCH-2A-2B-01 (runtime cycle), -02 (direct host read), -03 (fire-and-forget unload persistence), -04 (missing unload persistence regression test).
+
+### 29.3 Stage status and evidence limits
+
+- S1-02: PARTIAL — graph mapped; runtime cycle/refactoring candidate remains.
+- S1-03: PARTIAL — source isolation scan clean; no dedicated automated boundary/cycle gate.
+- S1-05: PARTIAL — cleanup tested in simulation; final unload persistence not awaited; real host not verified.
+- S1-08: PARTIAL — central adapter used except one direct note-assignment read.
+- Process 2A overall: IN PROGRESS.
+- Stage 1 atomization remains incomplete pending reconciliation of the original Stage 1 source in the authoritative source archive.
+- Stage 1, Stage 2 and Stage 1–7 are **NOT CERTIFIED**. No product files/tests changed in this block; no merge, release, tag or Stage 8 action.
+
+### 29.4 Next bounded block — Process 2A-2c
+
+1. Search the authoritative source archive for the original Stage 1 requirement source and compare exact wording to ADRs, architecture documents and the master task. If a standalone source truly does not exist, document the complete search scope and map every requirement to the approved primary sources rather than inventing missing text.
+2. Finish the atomic Stage 1 matrix and mark unmapped/ambiguous requirements explicitly.
+3. Prepare a separate product implementation proposal for the callout cycle and composition-root storage read. Do not mix source changes into this evidence-only PR.
+4. Define the unload persistence guarantee and add an actual plugin-hook unit/integration test; keep real Obsidian host evidence separately marked until performed.
+5. For any implementation change, use a focused product branch/PR and exact-SHA CI + Package gates. Keep PR #39 and all historic product evidence as separate workstreams.
+
+**Resume invariant:** verify live branch heads again before resuming; use only evidence tied to exact source SHA. This §29 and the Process 2A-2b report are the durable resume point.
