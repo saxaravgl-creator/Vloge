@@ -225,3 +225,32 @@ Section 8 above records the initial 2A-2d audit state. This §9 is the subsequen
 ### 9.3 No certification uplift
 
 The original standalone Stage 1 source remains NOT LOCATED. S1-C01…C24 remain derived atoms from current accepted sources, not recovered original Stage 1 wording. Stage 1 remains PARTIAL / NOT CERTIFIED; Stage 1–7 remains NOT CERTIFIED. PR #42 is not merged.
+
+
+## 10. Process 2A-2f — persistence adapter boundary remediation
+
+**Detailed implementation report:** [Process 2A-2f note-assignment adapter remediation](../EXECUTION_REPORTS/2ESDS_PROCESS_2A_2F_NOTE_ASSIGNMENT_ADAPTER_REMEDIATION_2026-12-11.md).  
+**Product PR:** [MyFajr/2esds #43 — route note-assignment reads through adapter](https://github.com/MyFajr/2esds/pull/43), OPEN / DRAFT / NOT MERGED; stacked on PR #42.
+
+### 10.1 Final exact-head evidence
+
+- PR #43 final head: `c39069873d22ed31066fefa52dfdc819bbda09d9`.
+- Base: product PR #42 final head `001f2911521b7df961310ae5dbdef5fb31fc63fc`.
+- [CI run 48832297139](https://github.com/MyFajr/2esds/actions/runs/48832297139): SUCCESS on exact PR #43 head; 100 test files / 1,108 tests passed.
+- [Package run 48832297117](https://github.com/MyFajr/2esds/actions/runs/48832297117): SUCCESS on exact PR #43 head; source/build reproducibility, exact dist inventory, SHA-256, ZIP integrity and artifact upload passed.
+
+### 10.2 Updated atom/findings interpretation
+
+| Atom / finding | Updated state |
+|---|---|
+| S1-C11 — single persistence adapter boundary | **REMEDIATED ON OPEN / DRAFT PR #43**; direct composition-root read replaced with typed adapter operation; AST guard rejects direct host data calls outside the adapter |
+| ARCH-2A-2B-02 — direct note-assignment `this.loadData()` at `plugin.ts:251` | **REMEDIATED ON OPEN / DRAFT PR #43** |
+| ARCH-2A-2B-01 / S1-C07 — Callout runtime import cycle | **REMEDIATED ON OPEN / DRAFT PR #42**; PR #43 is stacked on that branch |
+| ARCH-2A-2B-03 — fire-and-forget final persistence in synchronous `onunload()` | **OPEN** |
+| ARCH-2A-2B-04 — missing real plugin-hook final-persistence regression test | **OPEN** |
+
+The implementation preserves the existing `noteAssignments` key, version-1 normalization and empty-state compatibility. A real storage read failure is returned as typed failure and prevents the app from proceeding with a false empty-state.
+
+This §10 updates only the storage-boundary atom. The unload lifecycle issue remains explicitly unresolved.
+
+**Stage 1 status:** PARTIAL / NOT CERTIFIED. **Stage 1–7:** NOT CERTIFIED. PR #43 is not merged.
