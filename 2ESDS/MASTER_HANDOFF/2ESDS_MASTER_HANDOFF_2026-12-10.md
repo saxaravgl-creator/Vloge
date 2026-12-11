@@ -1078,9 +1078,9 @@ Still outstanding:
 - Подготовлены приоритеты оставшихся блоков и точная операция для следующей сессии.
 
 **Проверенное текущее состояние:**
-- Product base: \`MyFajr/2esds:delivery/android-installable\` — \`11b0c3b683bafc0e26bb9038f0539a0cc0334743\`.
-- PR #39: OPEN / DRAFT / NOT MERGED; head \`398922eb2c33d8e990d86e9cbf65a673c6f81978\`.
-- CI run \`48718824898\` and Package run \`48718825109\`: \`action_required\`; jobs not started; exact-head gates remain BLOCKED awaiting maintainer approval.
+- Product base: `MyFajr/2esds:delivery/android-installable` — `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
+- PR #39: OPEN / DRAFT / NOT MERGED; head `398922eb2c33d8e990d86e9cbf65a673c6f81978`.
+- CI run `48718824898` and Package run `48718825109`: `action_required`; jobs not started; exact-head gates remain BLOCKED awaiting maintainer approval.
 - Stage 7: PARTIAL. Stage 1–7: NOT CERTIFIED. Owner acceptance: PENDING.
 - No merge, release, tag, Stage 8 or real-host PASS claimed.
 
@@ -1088,9 +1088,10 @@ Still outstanding:
 
 ## 24. Resume protocol — current evidence branch
 
-Документация и checkpoint доступны на новой ветке, созданной от актуального \`Vloge/main\`, без переноса diverged history старой coordination branch:
+Документация и checkpoint доступны на новой ветке, созданной от актуального `Vloge/main`, без переноса diverged history старой coordination branch:
 
-- Branch: \`coordination/2esds-stage1-7-30pct-2026-12-11\`.
+- Branch: `coordination/2esds-stage1-7-30pct-2026-12-11`.
+- Documentation PR: [Vloge PR #3](https://github.com/saxaravgl-creator/Vloge/pull/3) — OPEN / DRAFT; changes are preserved in this branch and available for review.
 - [MASTER TASK](../EXECUTION_TASKS/2ESDS_MASTER_STAGE_1_7_REQUIREMENT_RECONCILIATION_AI_DESKTOP_E2E_REMEDIATION_2026-12-11.md).
 - [Gallery UX task](../EXECUTION_TASKS/2ESDS_GALLERY_UX_INTERACTION_IMPORT_LOCALIZATION_REMEDIATION_2026-12-11.md).
 - [30% execution checkpoint](../EXECUTION_REPORTS/2ESDS_STAGE_1_7_30PCT_EXECUTION_CHECKPOINT_2026-12-11.md).
