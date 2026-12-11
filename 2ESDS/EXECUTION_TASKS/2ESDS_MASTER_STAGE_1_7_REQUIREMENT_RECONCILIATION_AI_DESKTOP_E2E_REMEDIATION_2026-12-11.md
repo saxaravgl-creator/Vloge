@@ -1127,3 +1127,63 @@ Do a small POC before adopting any new dependency. Pin versions, keep lockfile c
 - какие проверки не запускались и почему.
 
 **Главное правило:** ни одно требование не считается выполненным потому, что ИИ написал об этом в отчёте. Доказательство — только воспроизводимый тест правильного уровня и наблюдаемый фактический результат.
+
+
+---
+
+## 36. Исполнительский checkpoint — независимый аудит Grok ZIP (2026-12-11)
+
+**Тип записи:** append-only execution evidence; нормативные требования выше не изменяются.  
+**Исполнительский срез:** W0 закрыт; первый независимый W2-срез выполнен по корневой активации Workspace, русской локализации, ZIP UI и согласованности source/build. Это около 35–40% запланированного начального аудиторского среза, а не процент готовности всего мастер-задания.
+
+### 36.1 Проверенные источники и baseline
+
+- Проверен архив владельца `grok-workspace.zip`; SHA-256: `4ef82eeb3aeea85b5368e087bf0b7e9883e19ab23270cbba4873bf464dd5aa10` (1,821,402 bytes).
+- Архив содержит вложенный продуктовый проект `2esds/`, но **не содержит Git metadata** (`.git`). Поэтому его локальная ветка, авторство конкретных diff и commit SHA из архива не устанавливаются.
+- Канонический продуктовый HEAD повторно подтверждён: `MyFajr/2esds:delivery/android-installable` = `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
+- Активная handoff-ветка: `saxaravgl-creator/Vloge:coordination/2esds-master-handoff-2026-12-10`, HEAD на момент проверки: `886f52f7131bf18656dae5082a30ac581a18974f`.
+- Проверяемый master task blob до этой записи: `0eb2797dea7b1dabb0bf30cfe3292862b90b8b24`.
+
+### 36.2 Что реально присутствует в Grok ZIP
+
+1. **Workspace placement — SOURCE CHANGE FOUND / REGRESSION NOT PROVEN.**  
+   `src/app/lifecycle/plugin.ts` использует новый helper `resolveNewMainViewLeaf(workspace)`; `src/platform/obsidian/view/resolve-main-leaf.ts` возвращает `workspace.getLeaf(true)`. Это реальное изменение относительно официального baseline, где в `plugin.ts` оставался `workspace.getRightLeaf(false) ?? workspace.getLeaf(true)`. Однако тест `tests/unit/plugin-main-view-activation.test.ts` отсутствует; поиск по tests не нашёл проверок `resolveNewMainViewLeaf`, `getRightLeaf` или `activateMainView`. Статус: **PARTIAL**, не PASS.
+2. **RU dictionary — CHANGE FOUND / COMPLETENESS NOT PROVEN.**  
+   `src/features/shared-ui/i18n-ru.ts` изменён; в архивной версии насчитано 234 top-level dictionary keys, а не заявленные в сообщении Mistral примерно 590. В `register-actions.ts` и `main-view-renderer.ts` есть изменения, но в пользовательских строках остались английские сообщения/подписи. Это не доказывает полную RU-локализацию.
+3. **ZIP wizard localization — NOT FIXED IN ARCHIVE.**  
+   Реальный Obsidian UI wizard находится в `src/platform/obsidian/persistence/package-file-io.ts` (не путать с интерфейсом `src/features/persistence/package-file-io.ts`). Файл в ZIP имеет тот же Git blob SHA, что и официальный baseline: `b0266ba5f1cf45a85b77073380a00fcaa317635e`. В нём по-прежнему присутствуют английские UI строки, например “Inspect nested ZIP archives”, “Import library”, “Choose package records”, “Resolve import conflicts”, “Use this archive”, “Apply import”. Статус локализации ZIP wizard: **FAIL/PARTIAL**.
+4. **Build consistency — FAIL.**  
+   `main.js` и `dist/2esds/main.js` в архиве идентичны; SHA-256 обоих: `8d6f3d9fa0a02fae3318a02cfdc61e8fb5846bdd1ce9418988596ba3d1ff5f89`. Их Git blob SHA совпадает с артефактом официального baseline, а в bundle сохраняются английские строки (“Search field focused”, “Activity History” и др.), при этом новые RU-строки из изменённых исходников отсутствуют. Следовательно, ZIP содержит изменённые TS source, но не подтверждает пересборку bundle из этих исходников.
+5. **Regression test inventory.** В архиве 98 файлов `*.test.ts`/`*.spec.ts`; заявленный Mistral файл `plugin-main-view-activation.test.ts` отсутствует. Это число файлов, а не число тест-кейсов.
+6. **No provenance proof.** Архив без Git history не позволяет подтвердить заявленный commit `a107951`. Названный Mistral execution report не найден в текущей активной Vloge coordination tree по указанному пути; его наличие в отдельной локальной среде этим не опровергается, но здесь он не является доступным подтверждением.
+
+### 36.3 Проверки, выполненные на архиве
+
+- Пять изменённых TS-файлов успешно прошли `typescript.transpileModule` без syntax diagnostics. Это только проверка синтаксиса, не полноценный typecheck.
+- `npm run check:full` **не прошёл**: TypeScript остановился на отсутствующих type definitions/modules (`chai`, `codemirror`, `deep-eql`, `estree`, `json-schema`, `json5`, `node`, `tern`, `whatwg-mimetype`, `ws`).
+- Попытка `npm ci` заблокирована временной DNS/registry ошибкой `EAI_AGAIN registry.npmjs.org`; поэтому Vitest, ESLint, Prettier и build не были выполнены. Числа `1105/1105` и `99 files` из narrative Mistral не воспроизведены на приложенном ZIP и **не засчитаны** как доказательство.
+- `node scripts/validate-package.mjs` выдал `Package OK: 2esds@0.1.3`; этот валидатор проверяет наличие/метаданные package outputs, но не доказывает, что bundle собран из текущих изменённых source.
+- `unzip -t` для вложенного installer ZIP и `sha256sum -c dist/SHA256SUMS.txt` прошли. Это подтверждает структурную целостность архива и его внутренних checksums, но не source/build consistency.
+- Obsidian Desktop executable в среде не обнаружен; real Desktop E2E не запускался. Статус: **NOT RUN / NOT VERIFIED**.
+
+### 36.4 Текущий статус выполнения
+
+| Workstream | Статус | Основание |
+|---|---|---|
+| W0 — live baseline / source state | DONE | Официальный HEAD и активная Vloge ветка повторно прочитаны |
+| W1 — atomization 236 source docs | NOT STARTED | Требования ещё не разобраны построчно |
+| W2 — independent code audit | PARTIAL | Выполнен первый срез по view, localization, ZIP UI, bundle |
+| W3 — real Obsidian Desktop E2E POC | NOT RUN / BLOCKED | В среде нет Obsidian Desktop |
+| W4–W9 | NOT STARTED | Требуют продолжения после данного checkpoint |
+
+**Stage 1–7 certification не заявляется.** Ни Grok ZIP, ни повествовательный отчёт Mistral не заменяют row-level evidence. Также не заявляется, что весь объём мастер-задания выполнен на 35–40%.
+
+### 36.5 Следующие действия — приоритет
+
+1. Восстановить зависимости в доступной среде и повторить typecheck, lint, test suite и build на точном архивном source snapshot; зафиксировать фактические версии и exit codes.
+2. Добавить тест Workspace placement, проверяющий поведение при наличии правой sidebar и отсутствие её использования как default launch target.
+3. Довести RU localization на фактическом UI path: `platform/obsidian/persistence/package-file-io.ts`, все пользовательские feedback в `register-actions.ts`, и оставшиеся подписи в `main-view-renderer.ts`.
+4. Пересобрать bundle из текущих source; проверить содержимое `main.js`, package checksum и повторно выполнить package validation на том же SHA.
+5. Провести real Obsidian Desktop trusted-input smoke test в изолированном профиле/temporary vault, когда доступна установленная Desktop среда; до этого Desktop gate остаётся NOT VERIFIED.
+6. Затем продолжить W1/W2 и формировать атомарную requirements/action/evidence matrix, не подменяя её общими процентами или историческими CI результатами.
+
