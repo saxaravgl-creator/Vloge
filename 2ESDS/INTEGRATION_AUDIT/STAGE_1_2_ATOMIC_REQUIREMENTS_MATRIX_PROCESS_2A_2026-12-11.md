@@ -14,13 +14,13 @@
 | ID | Атомарное требование | Источник | Текущий code/test/evidence | Статус |
 |---|---|---|---|---|
 | S1-01 | Один feature-oriented modular monolith, один plugin package/build; не переходить к microservices/multi-package без решения | ADR-001 §§Decision/Consequences; architecture overview | Product repo содержит один package/build и feature-oriented `src/`; package.json @ current HEAD; exact-head CI+Package green | **PARTIAL** — layout подтверждён; полная dependency-boundary сверка ещё не выполнена |
-| S1-02 | Направление зависимостей: `main → app → features → core`; platform/infrastructure implementations wired at app | AGENTS.md; ADR-001; architecture overview | `src/main.ts` → `ESDSPlugin`; `src/app/lifecycle/plugin.ts` — composition root; full import graph/cycle scan ещё не выполнен | **NOT TESTED** |
-| S1-03 | `src/core` не импортирует Obsidian API, DOM/UI, Node/Electron или storage APIs | AGENTS.md; architecture overview; Stage1–7 task §3.1 | Core directory current tree enumerated; dedicated exhaustive prohibited-import scan not run in this checkpoint | **NOT TESTED** |
+| S1-02 | Направление зависимостей: `main → app → features → core`; platform/infrastructure implementations wired at app | AGENTS.md; ADR-001; architecture overview | В 39 core-файлах не найдено импортов в другие слои; composition root импортирует features + platform; полный импорт-граф и циклы ещё не проверены | **PARTIAL** — проверена только часть границ, полный graph/cycle gate впереди |
+| S1-03 | `src/core` не импортирует Obsidian API, DOM/UI, Node/Electron или storage APIs | AGENTS.md; architecture overview; Stage1–7 task §3.1 | Все 39 файлов `src/core/**/*.ts` просмотрены; совпадений по Obsidian/Electron/Node/fs/path/DOM/storage/Vault не найдено; scan выполнен на exact HEAD | **PARTIAL** — source scan чистый, но отдельного автоматического boundary regression test пока не найдено |
 | S1-04 | Thin entry point; composition root собирает зависимости и host adapters явно | ADR-001; architecture overview | `src/main.ts` SHA `38c63549bf5b8b7526b40c2f9a81591305dd8a80` — 2-line delegate/default export; `src/app/lifecycle/plugin.ts` SHA `4701180ac0394043327128997dd375c81537066e` constructs services and registers views/actions/adapters | **PASS** — source-level criterion only; not a host-runtime claim |
-| S1-05 | Lifecycle resources have explicit owners and cleanup on view/plugin teardown | AGENTS.md; architecture overview | `plugin.ts` registers events/extensions/views and cleanup; `tests/unit/teardown-idempotency.test.ts` SHA `324da0f1538fd48d689864a01a2075aec11f9d71` covers double-dispose/style-root cleanup (7 tests); exact-head CI passed | **PARTIAL** — style teardown proved; complete real plugin/view lifecycle not covered by this test |
+| S1-05 | Lifecycle resources have explicit owners and cleanup on view/plugin teardown | AGENTS.md; architecture overview | `plugin.ts` registers events/extensions/views and clears owned roots on unload; `teardown-idempotency.test.ts` covers CSS/style-root double-dispose; `onunload()` fires `void librarySession.persist()` | **PARTIAL** — real Obsidian unload and final durable flush are not verified by this test |
 | S1-06 | Strict TypeScript, lint/format/test/build/package checks are enabled and truthful | ADR-001; package.json; tsconfig.json | `tsconfig.json` SHA `27a99e91e600f62a6cf4c3a1f337160da2bac6cd` enables strict/noUncheckedIndexedAccess/exactOptionalPropertyTypes etc; package scripts `check:full`; exact-head CI+Package SUCCESS; 98 test files / 1,103 tests | **PASS** — automated gate at exact HEAD |
 | S1-07 | Android runtime remains supported; no Node/Electron/fs in runtime source; manifest is not desktop-only | AGENTS.md; manifest contract | `manifest.json` SHA `037d3775cd2d6f8109751aaf47ebdd37413ef943`, `isDesktopOnly:false`; `tests/unit/package-f-runtime-io.test.ts` SHA `1239151b6fb5f357c33ef4c6d270e0d1422b77ec` scans tracked runtime TS for Node/Electron APIs; exact-head run PASS | **PASS** — static mobile compatibility gate; physical Android runtime is separate/unverified |
-| S1-08 | Persistent state uses the approved adapter/repository boundary; no scattered direct Plugin.loadData/saveData | AGENTS.md; architecture overview | `plugin.ts` reads note assignments via one direct `this.loadData()` in composition root and delegates save via `saveNoteAssignmentsToPluginData`; storage adapter usage needs full cross-repo call-site audit | **PARTIAL** — audit lead, not yet confirmed defect |
+| S1-08 | Persistent state uses the approved adapter/repository boundary; no scattered direct Plugin.loadData/saveData | AGENTS.md; architecture overview | `PluginDataHost`, `loadLibraryFromPluginData`, `saveLibraryToPluginData` and `saveNoteAssignmentsToPluginData` are centralized in `plugin-data-adapter.ts`; 16 app/persistence files reviewed; one direct `this.loadData()` remains in composition root | **PARTIAL** — adapter is central; decide whether the one composition-root read needs an explicit adapter helper |
 
 ## 2. Stage 2 — Semantic Classes
 
@@ -55,3 +55,44 @@ Live official branch HEAD: `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
 6. Keep runtime-host evidence separate: unit/CI tests above are not a real Obsidian host run.
 
 **Current scope status:** Stage 1–2 requirements have a first mapped subset. This file is a living matrix and must be extended; no Stage 1, Stage 2 or Stage 1–7 certification is claimed.
+
+
+## 5. Process 2A-2a — core boundary and persistence source review
+
+Baseline: `MyFajr/2esds:delivery/android-installable` @ `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
+
+### 5.1 Core source scan
+
+- Exact tree: 92 tracked `src/**/*.ts(x)` files; 39 files in `src/core/`.
+- All 39 core files were read from the exact branch.
+- No imports/references found for Obsidian, Electron, Node built-ins, fs/path/os/process/network/crypto APIs, DOM globals/types, browser storage, PluginDataHost or Vault.
+- No import/re-export specifiers were found from core into `features`, `app`, `platform` or `infrastructure`.
+- This was a manual source scan, not a committed regression test. It does not prove absence of all import cycles or dynamically constructed dependencies.
+
+### 5.2 Feature/platform structure
+
+- The app composition root is the single `src/app/lifecycle/plugin.ts`.
+- Feature modules use core and other feature contracts.
+- The Obsidian ItemView wraps the framework-free `MainViewRenderer`; it imports the feature renderer and `features/shared-ui/tokens`. Current architecture docs do not explicitly prohibit this host-view-to-feature presentation dependency; it is a review note, not a confirmed violation.
+- A full import graph/cycle analysis remains open.
+
+### 5.3 Persistence boundary
+
+Central adapter path verified:
+- `PluginDataHost` contract and generic library load/save live in `src/features/persistence/plugin-data-adapter.ts`.
+- Library writes use a per-host queue, generation/hash validation, authoritative readback and reconciliation.
+- Note assignments save via `saveNoteAssignmentsToPluginData`, with read-modify-write-readback and the same write queue.
+- `LibrarySession.persist()` serializes writes and returns a typed result; tests cover failures, concurrency and reload.
+- One direct host read `this.loadData()` remains in the composition root at `plugin.ts:251` before `extractNoteAssignments`; no direct save at that site. This is not yet a confirmed defect.
+- `onunload()` starts `void librarySession.persist()`; unload/final-flush completion is not covered by an actual Obsidian unload test.
+
+Relevant source SHAs:
+- `plugin.ts`: `4701180ac0394043327128997dd375c81537066e`;
+- `plugin-data-adapter.ts`: `4d5f68aa290749ee5636687734cb4cea83a1c19d`;
+- `library-session.ts`: `add2ac80c5a2bfef87c210c08d4053238dc15ef4`;
+- `library-session.test.ts`: `ac7c88e5334e9703eefb3c461add56090e78e0dd`;
+- `teardown-idempotency.test.ts`: `324da0f1538fd48d689864a01a2075aec11f9d71`.
+
+Detailed checkpoint: [Process 2A-2a report](../EXECUTION_REPORTS/2ESDS_PROCESS_2A_2A_CORE_BOUNDARY_AND_STORAGE_REVIEW_2026-12-11.md).
+
+**Status:** source-level core purity scan — clean; S1-02/S1-03/S1-05/S1-08 remain PARTIAL as indicated. Full cycles, unload behavior and complete Stage 1 source reconciliation are still open.
