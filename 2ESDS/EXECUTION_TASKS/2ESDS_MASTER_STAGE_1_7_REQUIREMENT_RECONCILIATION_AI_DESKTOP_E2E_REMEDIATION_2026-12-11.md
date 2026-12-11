@@ -2453,3 +2453,23 @@ These are focused runtime/typecheck checks, not a full Vitest run or real Obsidi
 
 **No full Stage 7 or Stage 1–7 completion is claimed.**
 
+
+
+---
+
+## 38. Адаптивное разбиение выполнения на checkpoint-процессы — 2026-12-11
+
+Исполнение единого мастер-ТЗ ведётся крупными процессами с обязательным дроблением на законченные подпроцессы. Ориентиры: Process 1 — около 20%, Process 2 (Stage 1–4) — около 25%, Process 3 (Stage 5–6) — около 25%, Process 4 (Stage 7 + Desktop E2E + финальная регрессия) — около 30%. Это оценка распределения работы, не критерий готовности и не срок.
+
+Если процесс/подпроцесс получается слишком большим, он заранее разбивается на 2A/2B или 4A–4F. Количество checkpoint-ов не фиксировано. Каждый завершённый подпроцесс обязан завершаться:
+1. exact-SHA status re-read;
+2. targeted tests и соответствующими более широкими проверками;
+3. записью изменённых файлов, commit/PR, тестов, CI/Package, evidence и блокеров;
+4. readback-проверкой обновлённого execution report и MASTER HANDOFF;
+5. указанием следующего конкретного шага.
+
+Не использовать проценты вместо атомарных requirement statuses. Не переносить результаты со старых SHA. При остановке сначала фиксировать точку восстановления; не делать вид, что незапущенная проверка прошла.
+
+**Актуальная операционная разбивка и checkpoint Process 1:** [2ESDS_ADAPTIVE_EXECUTION_PLAN_AND_PROCESS_1_CHECKPOINT_2026-12-11.md](../EXECUTION_REPORTS/2ESDS_ADAPTIVE_EXECUTION_PLAN_AND_PROCESS_1_CHECKPOINT_2026-12-11.md).
+
+Статус Process 1: DONE. Process 2A — NEXT. Полный master scope остаётся открытым; Stage 1–7 не сертифицированы.
