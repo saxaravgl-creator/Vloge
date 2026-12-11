@@ -858,3 +858,242 @@ The targeted UI repair findings listed above are closed in code and covered by C
 - Physical Android/Desktop Obsidian host QA remains **NOT RUN / OWNER-DEFERRED**.
 - Stage 1–7 therefore remain **NOT CERTIFIED COMPLETE**. Stage 8, releases and tags remain out of scope.
 
+---
+
+## 20. Новое owner-authorized задание — Gallery UX, preview, ZIP import и сквозной UI QA (2026-12-11)
+
+Владелец передал новые воспроизводимые проблемы по библиотеке 2ESDS и двум скриншотам Palette Library / details-preview. Новое задание создано и является следующим активным follow-up после финальной установки Stage 1–7 в official delivery branch.
+
+**Task:** [2ESDS_GALLERY_UX_INTERACTION_IMPORT_LOCALIZATION_REMEDIATION_2026-12-11.md](https://github.com/saxaravgl-creator/Vloge/blob/coordination/2esds-stage1-7-30pct-2026-12-11/2ESDS/EXECUTION_TASKS/2ESDS_GALLERY_UX_INTERACTION_IMPORT_LOCALIZATION_REMEDIATION_2026-12-11.md)
+
+**Продуктовый baseline при создании задания:**
+- MyFajr/2esds, delivery/android-installable.
+- HEAD: 11b0c3b683bafc0e26bb9038f0539a0cc0334743.
+- Версия 0.1.3.
+- Exact-SHA CI PASS: 98 test files / 1,103 tests — https://github.com/MyFajr/2esds/actions/runs/48545220330.
+- Exact-SHA Package PASS — https://github.com/MyFajr/2esds/actions/runs/48545220405.
+- PR #36 и #37 merged; эти результаты являются baseline, а не доказательством устранения новых замечаний.
+
+**Новые направления remediation:**
+1. Gallery-style Palette и Background catalogs: категории как визуальные папки, индивидуальные карточки, объекты без категории.
+2. Большой полноценный preview с семантическими цветами и Callouts, Previous/Next/Apply/Favorite/Trash/Close.
+3. Реальная сортировка, отдельные режимы Grid/List и density; стабильное сохранение query/filter/selection state.
+4. Checkbox у каждой Palette/Background в любое время; открытие preview по нажатию на тело карточки.
+5. Переработка внутренней bottom navigation 2ESDS.
+6. Открытие 2ESDS в центральной вкладке Obsidian, а не в правой sidebar. В коде baseline обнаружен путь activateMainView(), который сначала запрашивает getRightLeaf(false); новая задача требует исправить его.
+7. Полная русская локализация видимого UI, включая ZIP/nested ZIP wizard и feedback.
+8. Сквозная проверка import → repository → durable storage → authoritative reload → catalog display, в особенности для Background.
+9. UI-origin E2E/DOM/integration tests для всех применимых controls; одного наличия Action ID/handler недостаточно.
+
+**Отдельный тестовый ZIP:** 15 разных Palette + 3 Palette categories (две непустые, одна пустая) + 1 Background. SHA-256: 98d8f279ed15040494b297a0584fc15c5167e6859d52f30b90109c2ba1118635. Архив создан в формате 2ESDS ZIP; все записи и package checksums сверены при генерации. Fixture предназначен для воспроизводимой проверки каталога, сортировки, категорий, selection и импорта обоих типов.
+
+**Граница QA:** физические Android/Desktop Obsidian проверки владельца явно исключены из новой задачи и не являются блокером. Выполняются source, unit, integration, DOM/UI-harness, accessibility-structure и responsive simulation tests. Нельзя выдавать их за проверку реального host/device.
+
+**Текущий статус:** ТЗ опубликовано; remediation implementation ещё не выполнялась в рамках этого задания. Следующий исполнитель начинает с live re-fetch delivery HEAD, воспроизводит проблемы на fixture, реализует исправления и публикует evidence/PR. Не объявлять Stage 1–7 полностью сертифицированными на основании предыдущего CI.
+
+
+
+---
+
+## 21. Единое мастер-ТЗ Stage 1–7 и AI-driven Desktop E2E — 2026-12-11
+
+**Новый главный execution task:** [2ESDS_MASTER_STAGE_1_7_REQUIREMENT_RECONCILIATION_AI_DESKTOP_E2E_REMEDIATION_2026-12-11.md](https://github.com/saxaravgl-creator/Vloge/blob/coordination/2esds-stage1-7-30pct-2026-12-11/2ESDS/EXECUTION_TASKS/2ESDS_MASTER_STAGE_1_7_REQUIREMENT_RECONCILIATION_AI_DESKTOP_E2E_REMEDIATION_2026-12-11.md)
+
+Task ID: 2ESDS-MASTER-STAGE-1-7-RECONCILIATION-AI-DESKTOP-E2E-2026-12-11  
+Task creation commit: c60c008ee7954793df75ba8920edda11f61f2912  
+Task scope: full atomic Stage 1–7 requirements reconciliation, confirmed product fixes, AI-driven UI testing, isolated real Obsidian Desktop E2E, Gallery/Preview repair, persistence and ZIP verification, localization, evidence and final exact-SHA certification.
+
+### 21.1 Live baseline revalidation
+
+- Canonical product: MyFajr/2esds.
+- Canonical branch: delivery/android-installable.
+- Live HEAD re-read at task preparation: 11b0c3b683bafc0e26bb9038f0539a0cc0334743.
+- This exact product baseline is version 0.1.3.
+- Baseline CI: 98 test files / 1,103 tests, SUCCESS — https://github.com/MyFajr/2esds/actions/runs/48545220330.
+- Baseline Package: SUCCESS — https://github.com/MyFajr/2esds/actions/runs/48545220405.
+- PR #36 and #37 are merged.
+- Old CI/Package results are baseline only. Any implementation change requires new exact-SHA evidence.
+
+### 21.2 Primary-source coverage
+
+The Vloge handoff references an inventory of 236 source documents in MyFajr/TZ/2ESDS:
+[236-source-document inventory](https://github.com/saxaravgl-creator/Vloge/blob/coordination/2esds-stage1-7-30pct-2026-12-11/2ESDS/MASTER_HANDOFF/2ESDS_SOURCE_DOCUMENT_INVENTORY_2026-12-10.md).
+
+The new master task requires:
+- classify every source file by authority and type;
+- read primary requirements and owner decisions for Stages 1–7;
+- enumerate every active normative sentence, bullet, table row, invariant, prohibition and acceptance criterion atomically;
+- map each atomic requirement to source anchor, code, test, exact SHA and evidence;
+- keep historical report claims separate from normative requirements;
+- distinguish PASS / FAIL / PARTIAL / NOT TESTED / BLOCKED / NOT APPLICABLE / CONFLICT;
+- never mark a user-facing requirement PASS because a button/handler exists or because unit tests/CI are green.
+
+### 21.3 AI-driven QA and real Obsidian Desktop
+
+The new master task makes a multi-layer QA system mandatory:
+- static and architecture tests;
+- unit tests;
+- repository/adapter contract tests;
+- DOM/UI behavior tests;
+- real Obsidian Desktop integration tests in a temporary isolated vault/profile;
+- visual, responsive and accessibility checks;
+- full ZIP/persistence/backup/recovery round-trip;
+- full regression after each remediation.
+
+Primary candidate harness: obsidian-integration-testing:
+https://mnaoumov.dev/obsidian-integration-testing/guides/getting-started/
+
+Supporting guides:
+- trusted user input: https://mnaoumov.dev/obsidian-integration-testing/guides/user-input/
+- AI agent driving Obsidian: https://mnaoumov.dev/obsidian-integration-testing/guides/agents/
+- isolated vault fixtures: https://mnaoumov.dev/obsidian-integration-testing/guides/vaults/
+- failure screenshots/state artifacts: https://mnaoumov.dev/obsidian-integration-testing/guides/failure-artifacts/
+
+The research confirms a real Obsidian App/Vault/Workspace test path without mocks, isolated temporary profile/vault support and the ability for an agent to inspect, click, type and screenshot the application. The current guide documents Node.js 22+ and an installed Obsidian Desktop app. Tool version and integration with this repo's Vitest/build config must be proven by a small committed POC before broad adoption.
+
+**Trusted-input rule:** untrusted DOM dispatchEvent keyboard/mouse events and direct handler calls are not sufficient proof of a real UI interaction. At least one genuine trusted-input path is required for every tested interaction class. Exploratory agent steps must be converted into repeatable committed tests.
+
+Playwright is supplementary for DOM/browser-rendered components, isolated preview surfaces, visual tests and traces; it does not replace real Obsidian host integration:
+https://playwright.dev/docs/trace-viewer
+
+WDIO Obsidian Service remains an optional alternative only if a specific coverage gap justifies it:
+https://webdriver.io/docs/wdio-obsidian-service
+
+### 21.4 Device/environment boundary
+
+- Real Obsidian Desktop integration is now IN SCOPE, but only in a controlled temporary test profile and disposable vault.
+- Do not use the owner's normal Obsidian profile, real vault, notes, settings or plugin data.
+- The owner does not have to install intermediate builds or manually click controls.
+- Physical Android device, owner's phone and owner's own desktop vault are NOT required for this task.
+- Android testing remains a separate later owner-side activity.
+- If the test runner cannot launch Obsidian Desktop, report the exact environment blocker and leave the real-host gate NOT VERIFIED. Do not silently substitute mocked tests.
+
+### 21.5 Gallery/Preview and product repair
+
+The task incorporates the previous Gallery UX follow-up and adds broader Stage 1–7 conformance. Required UX areas include:
+- category folders, individual Palette/Background cards and uncategorized objects;
+- real Grid/List and density changes;
+- correct item and category sorting, filters and query;
+- always-available checkbox selection;
+- large Palette/Background preview, semantic roles, supported Callouts and Previous/Next/Apply/Favorite/Trash/Close;
+- improved internal 2ESDS navigation;
+- opening the plugin in Obsidian central/root workspace;
+- full Russian UI strings;
+- ZIP import/readback, especially Background visibility;
+- durable save, restore and recovery verification.
+
+Existing 15-Palette + 3-category + 1-Background fixture remains a required import test input:
+SHA-256 98d8f279ed15040494b297a0584fc15c5167e6859d52f30b90109c2ba1118635.
+
+### 21.6 Supersession and task priority
+
+The new master task is now the primary execution instruction for the next implementation cycle. It incorporates:
+- 2ESDS_STAGE_1_7_FULL_UI_INTERACTION_AUDIT_AND_RECURSIVE_COMPLETION_2026-12-10.md;
+- 2ESDS_GALLERY_UX_INTERACTION_IMPORT_LOCALIZATION_REMEDIATION_2026-12-11.md;
+- the previously documented user-reported Gallery/Preview/import/localization defects;
+- the new real Obsidian Desktop AI-driven QA requirements.
+
+Those earlier task documents remain intact as history and detailed inputs. They are not competing instructions. Where an earlier task is narrower or conflicts with the new master plan, use the new master task while preserving all source owner-approved requirements.
+
+### 21.7 Current execution status
+
+- Master task: PUBLISHED and readback verification pending completion of this handoff update.
+- Product implementation of this new master scope: NOT STARTED by this documentation change.
+- Real Obsidian Desktop E2E POC: NOT RUN yet.
+- Atomic 236-source requirement reconciliation: NOT RUN yet.
+- Stage 1–7 certification: NOT CLAIMED.
+- Stage 8/release/tag: OUT OF SCOPE.
+
+The next executor starts from a fresh live read of the official product branch and performs W0 → W9 from the new master task. No stale source SHA, historical CI count or old PASS summary may be copied as current evidence.
+
+
+---
+
+## 22. Stage 7 scoped ZIP import and backup-integrity remediation checkpoint
+
+**Last updated:** 2026-12-11  
+**Execution task:** [Stage 1–7 requirement reconciliation / AI Desktop E2E remediation](../EXECUTION_TASKS/2ESDS_MASTER_STAGE_1_7_REQUIREMENT_RECONCILIATION_AI_DESKTOP_E2E_REMEDIATION_2026-12-11.md)  
+**Product repository:** `MyFajr/2esds`  
+**Canonical product baseline:** `delivery/android-installable` at `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
+
+### 22.1 Current implementation delivery
+
+A focused Stage 7 remediation set has been prepared on the product fork and submitted as **draft PR #39**:
+
+[PR #39 — Stage 7 scoped import and backup integrity fixes](https://github.com/MyFajr/2esds/pull/39)
+
+Checkpoint recorded in the execution task:
+- PR head: `398922eb2c33d8e990d86e9cbf65a673c6f81978`.
+- Base: `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
+- PR state: open, draft, not merged; mergeable at the recorded checkpoint.
+- Changed files: 8; additions: 1,965; deletions: 73.
+- Exact-head Actions runs `48718825109` and `48718824898` were `completed/action_required`; this is an approval gate, not a passing CI result. No full CI/Package success is claimed.
+
+The PR scope includes scoped ZIP replacement, typed import wizard state, backup history integrity, provenance/category hash readback, partial-import warning and one-shot commit behavior, ZIP export error feedback, nested ZIP failure handling, interrupted-import recovery, and import modal/commit race guards.
+
+### 22.2 Additional Stage 7 concurrency hardening
+
+Two concurrency areas were investigated and covered with focused integration/runtime checks:
+
+1. **Import workflow**
+   - Commit is blocked while entry-selection or conflict-resolution dialogs are open.
+   - Overlapping Inspect/modal actions are refused.
+   - Modal results are checked against the exact inspected operation after awaiting; stale results after Cancel/new Inspect are discarded.
+   - Duplicate Commit, Cancel and Inspect are blocked while the merge/replace chooser and durable commit are pending.
+   - Runtime-invalid import mode values are rejected.
+   - Regression tests cover late modal resolution after cancellation and duplicate actions during a pending mode chooser.
+
+2. **Backup restore**
+   - Duplicate Restore, Restore/Inspect, Backup/Create and backup cancel are blocked while restore persistence is pending.
+   - The guard is released in `finally`; unexpected persistence errors produce warning feedback and mark the session unhealthy because the durable outcome may be uncertain.
+   - A regression test holds `PluginDataHost.saveData()` and verifies that competing actions are rejected while the first restore completes to the expected backup snapshot.
+
+Focused runtime and strict source/test TypeScript checks were recorded as passing in the execution task. These checks are **not** a substitute for full Vitest, exact-head CI/Package or real Obsidian Desktop E2E.
+
+### 22.3 Evidence and limitations
+
+The detailed finding, implementation notes, regression scenarios, exact PR checkpoint and status matrix are recorded in Sections 52–53 of the execution task linked above. That execution task is the detailed evidence ledger; this master handoff is the navigation/status summary.
+
+Still outstanding:
+- repository maintainer approval for PR #39 Actions;
+- full exact-head CI and Package success;
+- review/fix of any CI failures and merge into the canonical product branch;
+- remaining Stage 7 recovery/failure permutations;
+- atomic reconciliation of all authoritative Stage 1–7 requirements;
+- real Obsidian Desktop isolated-vault E2E with trusted user input, visual/accessibility evidence and failure artifacts.
+
+**Status:** Stage 7 remediation is PARTIAL and awaiting CI/maintainer gate. Master Stage 1–7 is NOT CERTIFIED. No claim of merge, release, full regression pass or real Desktop E2E completion is made. Do not treat the fork PR or focused runtime checks as official delivery until the canonical repository contains the reviewed merge and exact-SHA evidence.
+
+---
+
+## 23. Исполнение первой 30%-й части оставшегося плана — checkpoint 2026-12-11
+
+Подробный отчёт: [2ESDS_STAGE_1_7_30PCT_EXECUTION_CHECKPOINT_2026-12-11.md](../EXECUTION_REPORTS/2ESDS_STAGE_1_7_30PCT_EXECUTION_CHECKPOINT_2026-12-11.md).
+
+**Выполнено в этом checkpoint:**
+- W0: live baseline, canonical branch/HEAD, PR #39 и exact-head Actions перепроверены.
+- W1/W2: выполнена первая ограниченная Stage 7 clause-to-code-to-test сверка для области PR #39.
+- Проверены 3 implementation files и 5 test files на точном PR head; сохранены blob SHAs и названия тестовых сценариев.
+- W3: Desktop E2E environment preflight; реальный Obsidian Desktop executable отсутствует в рабочей среде, network/DNS блокирует установку harness. Host E2E помечен BLOCKED, не заменён mock PASS.
+- Подготовлены приоритеты оставшихся блоков и точная операция для следующей сессии.
+
+**Проверенное текущее состояние:**
+- Product base: \`MyFajr/2esds:delivery/android-installable\` — \`11b0c3b683bafc0e26bb9038f0539a0cc0334743\`.
+- PR #39: OPEN / DRAFT / NOT MERGED; head \`398922eb2c33d8e990d86e9cbf65a673c6f81978\`.
+- CI run \`48718824898\` and Package run \`48718825109\`: \`action_required\`; jobs not started; exact-head gates remain BLOCKED awaiting maintainer approval.
+- Stage 7: PARTIAL. Stage 1–7: NOT CERTIFIED. Owner acceptance: PENDING.
+- No merge, release, tag, Stage 8 or real-host PASS claimed.
+
+**Следующий блок:** получить Actions approval и выполнить exact-head CI/Package; продолжить Stage 7.1–7.7 matrix (ZIP boundaries/security, migration, restore failure permutations, CRUD/activity residuals). Полное разбиение и критерии — в checkpoint report.
+
+## 24. Resume protocol — current evidence branch
+
+Документация и checkpoint доступны на новой ветке, созданной от актуального \`Vloge/main\`, без переноса diverged history старой coordination branch:
+
+- Branch: \`coordination/2esds-stage1-7-30pct-2026-12-11\`.
+- [MASTER TASK](../EXECUTION_TASKS/2ESDS_MASTER_STAGE_1_7_REQUIREMENT_RECONCILIATION_AI_DESKTOP_E2E_REMEDIATION_2026-12-11.md).
+- [Gallery UX task](../EXECUTION_TASKS/2ESDS_GALLERY_UX_INTERACTION_IMPORT_LOCALIZATION_REMEDIATION_2026-12-11.md).
+- [30% execution checkpoint](../EXECUTION_REPORTS/2ESDS_STAGE_1_7_30PCT_EXECUTION_CHECKPOINT_2026-12-11.md).
+- This handoff is append-only; previous sections and historical claims are retained.
+
+Новый исполнитель начинает с §23–24 и checkpoint report, затем перепроверяет live product state. Не переносить исторический статус или PASS на новый SHA автоматически.
