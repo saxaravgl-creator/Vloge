@@ -1433,3 +1433,64 @@ These are final exact-PR-head checks. Earlier intermediate attempts failed on th
 5. Keep PR #42 open for review and separate from the next remediation. Do not merge either PR as part of this checkpoint.
 
 **Resume invariant:** verify live product PR #42 head and checks before continuing. Keep the missing original Stage 1 primary source visible. Never carry CI/Package PASS to a new SHA without rechecking.
+
+
+---
+
+## 33. Process 2A-2f — note-assignment persistence adapter boundary remediation (2026-12-11)
+
+**Detailed report:** [2ESDS_PROCESS_2A_2F_NOTE_ASSIGNMENT_ADAPTER_REMEDIATION_2026-12-11.md](../EXECUTION_REPORTS/2ESDS_PROCESS_2A_2F_NOTE_ASSIGNMENT_ADAPTER_REMEDIATION_2026-12-11.md).  
+**Updated matrix:** [Stage 1–2 atomic requirements matrix](../INTEGRATION_AUDIT/STAGE_1_2_ATOMIC_REQUIREMENTS_MATRIX_PROCESS_2A_2026-12-11.md).  
+**Product PR:** [MyFajr/2esds #43 — route note-assignment reads through adapter](https://github.com/MyFajr/2esds/pull/43).  
+**Dependency:** PR #43 is stacked on [PR #42 — remove Callout runtime import cycle](https://github.com/MyFajr/2esds/pull/42).
+
+### 33.1 Implementation and commit state
+
+- Product branch: `delivery/stage1-note-assignment-adapter-2026-12-11`.
+- Branch base: final PR #42 head `001f2911521b7df961310ae5dbdef5fb31fc63fc`.
+- Final PR #43 head: `c39069873d22ed31066fefa52dfdc819bbda09d9`.
+- Added typed `loadNoteAssignmentsFromPluginData(host)` to the central adapter.
+- Composition root no longer directly calls `this.loadData()`; it requests a typed result through the adapter.
+- Existing note-assignment key/version and legacy normalization were preserved. A real host read error stops startup explicitly rather than allowing an unreadable store to masquerade as an empty assignment state.
+- Added adapter tests for legacy normalization, unsupported/absent payload fallback and typed host read failure.
+- Added an AST architecture guard that rejects direct `loadData/saveData` calls outside the persistence adapter.
+- Added only the exact remediation branch to the Package workflow generated-output allowlist; standard Package automation regenerated and committed `main.js`, `dist/2esds/main.js`, SHA256SUMS and the install ZIP.
+
+### 33.2 Final exact-PR-head gates
+
+Both required PR-event workflows completed SUCCESS on the **same final PR #43 head** `c390698...`:
+- CI: [run 48832297139](https://github.com/MyFajr/2esds/actions/runs/48832297139) — SUCCESS; **100 test files / 1,108 tests** passed.
+- Package: [run 48832297117](https://github.com/MyFajr/2esds/actions/runs/48832297117) — SUCCESS; manifest/version, exact dist inventory, source/build reproducibility, SHA-256, ZIP and artifact upload all passed. Package output logged: `Package verified: inventory, SHA-256 and ZIP structure OK`.
+- Package artifact ID: `16549160388`; size 454,141 bytes; non-expired when checked.
+
+### 33.3 Updated finding state
+
+- ARCH-2A-2B-02 / S1-C11 — direct note-assignment host read in composition root: **REMEDIATED ON OPEN / DRAFT PR #43**; AST single-adapter guard passes on exact final PR head.
+- ARCH-2A-2B-01 / S1-C07 — Callout runtime import cycle: **REMEDIATED ON OPEN / DRAFT PR #42**; #43 is stacked on top of it.
+- ARCH-2A-2B-03 — final persistence remains fire-and-forget inside synchronous `onunload()`: **OPEN**.
+- ARCH-2A-2B-04 — no focused regression test exercises final pending persistence through the actual plugin hook: **OPEN**.
+- Original standalone Stage 1 primary specification: **NOT LOCATED** in the checked-in TZ archive.
+- PR #43 is OPEN / DRAFT / NOT MERGED; GitHub reports mergeable. It depends on PR #42. Neither PR was merged or released.
+
+### 33.4 Process state and next bounded block
+
+- Process 2A-1: DONE.
+- Process 2A-2a: DONE.
+- Process 2A-2b: DONE.
+- Process 2A-2c: PARTIAL — original Stage 1 primary source remains NOT LOCATED; accepted source set and 24 derived atoms mapped.
+- Process 2A-2d: PARTIAL — initial code/config/test evidence mapping for all 24 derived atoms published.
+- Process 2A-2e: DONE — Callout runtime cycle remediation implemented and verified on OPEN / DRAFT PR #42.
+- **Process 2A-2f: DONE — direct note-assignment read moved behind the persistence adapter; final exact-head CI/Package passed; PR #43 is OPEN / DRAFT and stacked on #42.**
+- Process 2A overall: IN PROGRESS.
+- Stage 1 remains PARTIAL / NOT CERTIFIED.
+- Stage 1–7 remains NOT CERTIFIED.
+- Vloge PR #3 remains a separate OPEN / DRAFT / NOT MERGED evidence PR.
+
+**Next bounded block — Process 2A-2g:**
+1. Complete a source inventory of all plugin-owned Obsidian lifecycle resources (events, DOM handlers, intervals, observers, child components, view instances and external references).
+2. Add a focused unit test that invokes the actual `ESDSPlugin.onunload()` implementation with a pending persistence operation; assert precisely what the host's synchronous `void` hook guarantees and what it cannot await.
+3. Review whether `LibrarySession.persist()` is the correct final best-effort call or whether the app should flush only from a controlled async action/reload path. Preserve the honest limitation: a synchronous host hook cannot await an arbitrary Promise.
+4. Make any lifecycle behavior change in a separate focused product branch/PR stacked only after the current dependency chain is reconciled. Run exact-head CI and Package.
+5. Continue remaining S1-C10/C13/C15/C22 evidence independently (lifecycle registration, Android API inventory, TS suppression inventory and keyboard/focus/accessibility trace).
+
+**Resume invariant:** verify PR #42 and #43 live heads/checks before new work. PR #43 depends on #42. Its evidence is tied to `c390698...`. Do not claim unload durability or Stage 1 certification. The missing original Stage 1 primary source remains an explicit provenance gap.
