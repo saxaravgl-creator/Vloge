@@ -194,3 +194,42 @@ The current execution environment has Node.js and Xvfb available, but no Obsidia
 6. Все изменения продукта — отдельная implementation branch и PR в `delivery/android-installable`; документацию и результаты сохранять здесь, в Vloge.
 
 **Итог checkpoint:** W0 подтверждён; первая ограниченная часть W1/W2 выполнена на уровне источников/кода/тестов; W3 preflight выполнен и честно помечен BLOCKED. Stage 7 остаётся PARTIAL, Stage 1–7 — NOT CERTIFIED. Никакого слияния, релиза или Stage 8 не выполнялось.
+
+
+---
+
+## 8. Follow-up exact-head remediation results — 2026-12-11
+
+This section supersedes earlier “CI pending / action_required” statements only for the two new focused draft PRs #40 and #41. It does **not** supersede the separate PR #39 checkpoint above.
+
+### 8.1 PR #40 — ZIP object payload limits
+
+- PR: https://github.com/MyFajr/2esds/pull/40
+- Branch: `fix/stage7-zip-object-payload-limit-2026-12-11`
+- Exact current head: `771ccb02f5b03a0c3b7af72a01520d7ef2389b36`
+- CI `48791571119`: SUCCESS.
+- Package `48791571255`: SUCCESS.
+- TypeScript, lint, formatting, unit tests, build, package validation, manifest/version consistency, exact four-file installable inventory, source reproducibility, SHA-256 and ZIP structure/entry integrity all passed at the recorded exact head.
+
+The ZIP implementation now keeps the 16 MiB limit for metadata entries (manifest/recents) and removes the undocumented blanket per-entry limit for Palette/Background/category record payloads. The shared policy limits remain 50 MiB per archive, 150 MiB across the decompressed archive tree, 10,000 entries, depth 3, and a shared 32 MiB retained nested-archive budget. Regression coverage includes >16 MiB object records and a nested ZIP >16 MiB within the shared nested budget.
+
+A branch-isolation review found that unrelated migration-startup edits had entered the intermediate PR #40 diff. `src/app/lifecycle/plugin.ts` and `tests/unit/package-d-plugin-wiring.test.ts` were restored to the canonical base version. The current PR #40 changed-file list is ZIP-only source/tests, package-refresh workflow and generated package artifacts.
+
+### 8.2 PR #41 — migration backup before recovery write
+
+- PR: https://github.com/MyFajr/2esds/pull/41
+- Branch: `fix/stage7-migration-backup-before-recovery-2026-12-11`
+- Exact current head: `3f01253b0e7b10dc03ebfed5cb382812c2cc20fd`
+- CI `48791571018`: SUCCESS.
+- Package `48791570983`: SUCCESS.
+- TypeScript, lint, formatting, unit tests, build, package validation, manifest/version consistency, exact four-file installable inventory, source reproducibility, SHA-256 and ZIP structure/entry integrity all passed at the recorded exact head.
+
+Startup now persists and verifies a pre-migration backup candidate before interrupted-import recovery can make its first durable write. A failure to create, validate or persist the candidate makes the library unhealthy and prevents Stage 7 recovery writes. The later migration commit clears the durable backup marker only after the migrated library has been committed and verified.
+
+### 8.3 Scope and acceptance boundary
+
+Both PRs remain OPEN / DRAFT / NOT MERGED. Each package-refresh workflow condition has been scoped to its own branch; temporary formatter diagnostic workflow steps were removed. Generated Android installable outputs were rebuilt by the authorized Package workflow and passed reproducibility, manifest, inventory, checksum and ZIP checks.
+
+These exact-head results close the CI/Package gate for the two focused remediations only. They do not complete PR #39, the full Stage 7 clause matrix, all migration/restore/ZIP failure permutations, or Stage 1–7 certification.
+
+Real Obsidian Desktop E2E remains BLOCKED in the current environment because the Obsidian Desktop executable is unavailable. It is not replaced with a mock PASS. No merge, release, tag or Stage 8 action was performed.
