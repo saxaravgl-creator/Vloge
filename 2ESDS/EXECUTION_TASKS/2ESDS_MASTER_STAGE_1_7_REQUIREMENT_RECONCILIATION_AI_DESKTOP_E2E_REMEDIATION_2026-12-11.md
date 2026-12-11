@@ -2098,3 +2098,81 @@ These are focused typechecks and a UI-runtime reproduction, not a Vitest run or 
 
 **No full Stage 7 or Stage 1–7 completion is claimed.**
 
+
+
+---
+
+## 50. Validate selection and conflict-resolution modal payloads before allowing commit
+
+**Workstream:** W6 — Stage 7 discrete import wizard / modal adapter payload validation.  
+**Finding severity:** P1 — unvalidated modal results could select non-existent package records or apply untrusted conflict actions.  
+**Product base:** `MyFajr/2esds:delivery/android-installable`, SHA `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
+
+### 50.1 Source audit finding
+
+The discrete import workflow validated `selectedKeys` supplied through Action input, but the result from `fileIO.reviewImportEntries()` was previously copied directly into import state. It did not independently verify:
+- every selected record key belongs to the inspected package;
+- category destination mapping keys refer to selected Palette/Background items;
+- category destination values are `null` or string values.
+
+Similarly, the result returned by `fileIO.reviewConflicts()` was accepted without runtime validation, despite crossing an async UI adapter boundary. The import operation therefore relied solely on compile-time types for data returned at runtime.
+
+### 50.2 Fix submitted in PR #39
+
+The modal payload is now validated before it is committed into the operation state:
+- selected IDs must be strings and exist in the inspected package;
+- destination-map entries must reference selected Palette/Background records and have valid destination value types;
+- conflict keys must belong to the inspected conflict set;
+- conflict actions must be exactly `skip`, `replace` or `duplicate`.
+
+A malformed result sets a failed selection or failed conflict-resolution flag. Commit is refused until the user repeats the step with valid values or cancels the import. Valid subsequent input clears the failed flag.
+
+### 50.3 Regression tests and runtime evidence
+
+Added UI-action integration tests:
+1. Unknown selected record ID returned by the selection modal → warning, commit blocked, target library unchanged.
+2. Category destination entry for a non-selected record → warning, commit blocked, no import.
+3. Invalid action returned by conflict modal → warning, commit blocked, no mutation; valid explicit `skip` retry clears the failure and lets the commit finish.
+
+**Focused runtime result:** PASS for all three cases.
+
+**Strict TypeScript:**
+- `tsc --noEmit -p tsconfig-source-check.json`: PASS.
+- `tsc --noEmit -p tsconfig-test-check.json`: PASS.
+
+These are focused UI-runtime and typecheck results; full Vitest and real Obsidian Desktop modal E2E remain NOT RUN.
+
+### 50.4 Latest PR / CI checkpoint
+
+- Draft PR: [#39 — Stage 7 scoped import and backup integrity fixes](https://github.com/MyFajr/2esds/pull/39).
+- Latest exact head: `c91f6d46f8bacad3eec52bb4d00833477b6015f5`.
+- Base: `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
+- Eight files changed; latest additions/deletions reported in PR metadata.
+- OPEN / DRAFT / NOT MERGED.
+- Latest exact-head Actions runs: `48716990203` and `48716990111`; both ended `action_required`. No test/build/package job executed.
+
+| Item | Status |
+|---|---|
+| Scoped ZIP replace P0 fix | IMPLEMENTED IN PR #39; CI PENDING |
+| Typed import wizard scope | IMPLEMENTED IN PR #39; runtime verified |
+| Backup history integrity | IMPLEMENTED IN PR #39; runtime verified |
+| Provenance/category hash readback | IMPLEMENTED IN PR #39; runtime verified |
+| Partial import warning feedback | IMPLEMENTED IN PR #39; runtime verified |
+| Partial import one-shot commit | IMPLEMENTED IN PR #39; runtime verified |
+| ZIP export error feedback | IMPLEMENTED IN PR #39; runtime verified |
+| Background catalog projection | UI test + runtime verified |
+| Nested ZIP malformed/missing child handling | typed failures + valid sibling test verified |
+| Import dialog failure/cancellation | UI tests + runtime verified |
+| Fresh-session interrupted-import recovery | durable envelope round-trip + rollback verified |
+| Empty/invalid import selection safety | P1 fix + regression tests/runtime verified |
+| Selection/conflict modal payload validation | P1 fix + runtime tests verified |
+| Full Vitest / check:full | NOT RUN |
+| Exact-head CI / Package | BLOCKED: GitHub Actions `action_required` |
+| PR merge / official delivery integration | NOT DONE |
+| Stage 7 overall | PARTIAL / NOT CERTIFIED |
+| Master Stage 1–7 overall | NOT CERTIFIED |
+
+**Next actions:** obtain maintainer approval for PR #39 Actions; run exact-head CI and Package; fix failures before merge. Continue remaining Stage 7 conflict/cancellation/recovery permutations and then resume W1/W2 atomic requirement reconciliation and real Obsidian Desktop integration proof.
+
+**No full Stage 7 or Stage 1–7 completion is claimed.**
+
