@@ -1444,3 +1444,100 @@ The source audit confirmed:
 
 **No full Stage 7 or Stage 1–7 completion is claimed.**
 
+
+
+---
+
+## 41. Mixed-bundle import readback: preserve provenance and optional category hash
+
+**Workstream:** W6 — Stage 7 mixed ZIP bundle, merge conflict resolution and authoritative reload.  
+**Finding severity:** P1 — successful import could leave the session unable to verify an authoritative readback at the same persisted generation.  
+**Product base:** `MyFajr/2esds:delivery/android-installable`, SHA `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
+
+### 41.1 New defect discovered by mixed-bundle UI test
+
+A mixed ZIP was imported through the registered `action.import.bundle` action. The fixture contained:
+- an existing Palette and Palette category in the target;
+- incoming versions of the same stable IDs with changed names (conflicts);
+- a new Background record.
+
+Conflict resolution selected `duplicate` for the incoming Palette/category and imported the Background.
+
+**Before fix:**
+- UI action returned success;
+- copied Palette and category were created and their category reference was remapped correctly;
+- Background was imported;
+- `LibrarySession.reloadFromHost()` returned `GENERATION_CONFLICT` at the same generation, because reconstructed authoritative data did not equal the last committed snapshot.
+
+This is not a cosmetic mismatch: the session correctly refused to replace its in-memory state when the authoritative readback was different at an unchanged generation.
+
+### 41.2 Root causes confirmed
+
+Two normalization issues existed in `MemoryLibraryRepository.importSnapshot(..., "replace")`, which is used by storage loading, authoritative readback and backup restore:
+
+1. **Import provenance rewritten during readback.** The method recalculated `importProvenance.result` for every record that already had provenance. When the source was a persisted snapshot loaded in replace mode, a historical `copied` or `updated` result was rewritten to `created`. Provenance is persisted history and must not be reinterpreted during restore/readback.
+2. **Optional category contentHash added during readback.** Categories created by the current repository may legitimately omit `contentHash`. The replace path always assigned a new hash, so a saved category with no hash was different after reconstruction despite the same generation.
+
+### 41.3 Implemented fix submitted in PR #39
+
+In `src/features/persistence/library-repository.ts`:
+- Only merge-mode imports recalculate an existing provenance result to `created`, `updated` or `copied`.
+- Replace mode preserves incoming provenance exactly; this makes storage readback and backup restore idempotent.
+- For a category with no incoming `contentHash`, replace mode preserves the absent optional field. If a category already carries a hash, the hash is still refreshed after ID/reference remapping. Palette and Background records keep their existing hash recomputation behavior.
+
+This change avoids suppressing the generation conflict check; it makes the reconstructed snapshot match the persisted one.
+
+### 41.4 Regression evidence
+
+Added:
+- A snapshot-replacement integration test with `created`, `copied` and `updated` provenance entries. It asserts the outcomes are unchanged and exact category/record snapshots match after replace.
+- A mixed-bundle UI-action test using real ZIP encoding, registered action dispatch, conflict selection and duplicate ID remapping. It asserts:
+  - original Palette/category remain unchanged;
+  - duplicated Palette/category exist;
+  - copied Palette points to the copied category;
+  - Background import succeeds;
+  - `reloadFromHost()` returns `RELOADED`;
+  - the copied relationship and all imported records remain after authoritative readback.
+
+**Observed local runtime after fix:**
+- mixed bundle UI import: PASS;
+- copied Palette/category duplication and remapped category link: PASS;
+- incoming Background visible: PASS;
+- authoritative readback: `RELOADED`, generation unchanged and snapshot equality verified.
+
+The new UI scenario reproduced the failure before this fix and passed afterward.
+
+### 41.5 Validation and latest PR checkpoint
+
+- Strict TypeScript source check: PASS (`tsc --noEmit -p tsconfig-source-check.json`).
+- Strict TypeScript test check: PASS (`tsc --noEmit -p tsconfig-test-check.json`).
+- Mixed-bundle targeted runtime: PASS.
+- Backup UI runtime rerun after the repository readback change: PASS for verified history restore, tampered history refusal, failed backup creation and commit-marker rollback/reload.
+- Full Vitest / `check:full`: NOT RUN; npm registry remains unavailable in the local environment.
+- Draft PR: [#39 — Stage 7 scoped import and backup integrity fixes](https://github.com/MyFajr/2esds/pull/39).
+- Exact PR head: `40e667e0660acfddb1ef0f6e8f4336ad9c56530b`.
+- Base remains `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
+- Six files changed; 734 additions / 23 deletions.
+- Latest exact-head Actions runs: `48714520766` and `48714520772`; both ended `action_required`, with no job execution. Maintainer approval is still required.
+- PR remains OPEN / DRAFT / NOT MERGED. No exact-SHA green CI, Package result, merge or installer rebuild is claimed.
+
+### 41.6 Current status
+
+| Item | Status |
+|---|---|
+| Scoped ZIP replace P0 fix | IMPLEMENTED IN PR #39; CI PENDING |
+| Typed import wizard P2 fix | IMPLEMENTED IN PR #39; targeted runtime verified |
+| Backup history integrity P1 fix | IMPLEMENTED IN PR #39; targeted unit/UI runtime verified |
+| Backup commit-marker rollback | fault-injection UI-action test added; targeted runtime passes |
+| Provenance + category hash readback P1 fix | IMPLEMENTED IN PR #39; exact snapshot readback verified |
+| Mixed-bundle import conflicts / duplicate remapping | UI-action integration test added; targeted runtime passes |
+| Full Vitest / check:full | NOT RUN |
+| Exact-head CI / Package | BLOCKED: GitHub Actions `action_required` |
+| PR merge / official delivery integration | NOT DONE |
+| Stage 7 overall | PARTIAL / NOT CERTIFIED |
+| Master Stage 1–7 overall | NOT CERTIFIED |
+
+**Next actions:** obtain maintainer approval for PR #39 Actions; run exact-head CI and Package; fix failures before merge. Continue remaining Stage 7 edge cases (nested ZIP selection, category destination conflicts, background catalog refresh and interrupted import recovery), then resume atomic W1/W2 requirement reconciliation and Desktop E2E proof.
+
+**No full Stage 7 or Stage 1–7 completion is claimed.**
+
