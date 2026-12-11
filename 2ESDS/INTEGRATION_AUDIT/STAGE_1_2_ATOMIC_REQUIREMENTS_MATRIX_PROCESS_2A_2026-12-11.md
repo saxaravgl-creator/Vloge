@@ -194,3 +194,34 @@ All 24 rows below are source-grounded audit atoms derived from the accepted sour
 | S1-C23…C24 | Current bounded changes obey minimal-scope, feature-branch and truthful-reporting rules | **VERIFIED for this execution only**; not a historical repository-wide certification |
 
 **Important:** these are derived atoms from current accepted sources, not original Stage 1 primary IDs. The source gap remains OPEN. Stage 1 and Stage 1–7 remain NOT CERTIFIED.
+
+
+## 9. Process 2A-2e — Callout runtime import-cycle remediation on product PR #42
+
+**Detailed implementation report:** [Process 2A-2e Callout cycle remediation](../EXECUTION_REPORTS/2ESDS_PROCESS_2A_2E_CALLOUT_CYCLE_REMEDIATION_2026-12-11.md).  
+**Product PR:** [MyFajr/2esds #42 — fix(architecture): remove callout runtime import cycle](https://github.com/MyFajr/2esds/pull/42).
+
+### 9.1 Final source and gate evidence
+
+- Original product base: `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
+- Final PR head: `001f2911521b7df961310ae5dbdef5fb31fc63fc`.
+- PR #42: OPEN / DRAFT / NOT MERGED; GitHub reports mergeable.
+- [CI run 48829981115](https://github.com/MyFajr/2esds/actions/runs/48829981115): SUCCESS on exact final PR head; 99 test files and 1,104 tests passed.
+- [Package run 48829981090](https://github.com/MyFajr/2esds/actions/runs/48829981090): SUCCESS on exact final PR head; source/build reproducibility, four-file dist inventory, SHA-256 and ZIP integrity all passed.
+
+### 9.2 Updated atom/findings interpretation
+
+| Atom / finding | Updated state |
+|---|---|
+| S1-C05 — inward dependency direction | **PARTIAL / VERIFIED ON PR HEAD** for the focused internal relative-import graph; PR remains unmerged and wider architecture certification is separate |
+| S1-C07 — no runtime cycles | **REMEDIATED ON OPEN / DRAFT PR #42**; AST import-graph regression test passes on exact final PR head; do not imply base branch already contains it |
+| ARCH-2A-2B-01 — Callout runtime cycle | **REMEDIATED ON OPEN / DRAFT PR #42** by leaf module extraction and stable re-exports |
+| ARCH-2A-2B-02 — direct note-assignment `this.loadData()` in `plugin.ts:251` | **OPEN** |
+| ARCH-2A-2B-03 — fire-and-forget final persistence in `onunload()` | **OPEN**; durable data loss not reproduced; real host behavior not verified |
+| ARCH-2A-2B-04 — no test of real plugin-hook final persistence | **OPEN** |
+
+Section 8 above records the initial 2A-2d audit state. This §9 is the subsequent remediation update for S1-C05/S1-C07 and ARCH-2A-2B-01 only; it does not retroactively change the historical checkpoint or close unrelated obligations.
+
+### 9.3 No certification uplift
+
+The original standalone Stage 1 source remains NOT LOCATED. S1-C01…C24 remain derived atoms from current accepted sources, not recovered original Stage 1 wording. Stage 1 remains PARTIAL / NOT CERTIFIED; Stage 1–7 remains NOT CERTIFIED. PR #42 is not merged.
