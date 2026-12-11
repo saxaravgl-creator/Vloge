@@ -1733,3 +1733,79 @@ Strict TypeScript checks for source and integration tests passed.
 
 **No full Stage 7 or Stage 1–7 completion is claimed.**
 
+
+
+---
+
+## 45. Nested ZIP archive failures: typed results, recoverable sibling selection
+
+**Workstream:** W6 — Stage 7 nested ZIP inspection / selection and archive-depth validation.  
+**Product base:** `MyFajr/2esds:delivery/android-installable`, SHA `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
+
+### 45.1 Existing nested ZIP protection rechecked
+
+The current ZIP implementation already enforces:
+- maximum nesting depth: 3;
+- per-archive size: 50 MiB;
+- per-entry uncompressed size: 16 MiB;
+- total uncompressed nested archive tree: 150 MiB;
+- nested ZIP memory budget: 32 MiB;
+- total entry count: 10,000;
+- strict path/name checks, duplicate-path rejection, checksum and declared-size validation;
+- shared `ZipImportBudget` across nested archive decoding.
+
+Existing unit tests already verify shared nested budgets, inner archive extraction, depth 3 and rejection beyond that depth, oversized individual nested archive and aggregate nested archive payloads.
+
+### 45.2 Nested open error handling reviewed
+
+`openNestedLibraryZip(parent, path)` returns a typed `Promise<ParsedZipPackage | ZipPackageError>`:
+- missing path produces `ZIP_NESTED_MISSING`;
+- archive decoding errors are returned as typed ZIP failures by `decodeLibraryZip`;
+- successful nested decode increments depth and uses the same shared budget.
+
+The Obsidian `NestedZipBrowserModal` consumes the resolved result: it clears its opening state, displays the failure code/message, or pushes the valid child archive onto its navigation stack. No unhandled rejected-promise path was reproduced for malformed nested input; no product-code change was justified by this pass.
+
+### 45.3 Added regression test
+
+Added to `tests/unit/persistence/zip-container.test.ts`:
+1. Build an outer ZIP with one malformed nested ZIP and one valid nested ZIP.
+2. Opening a nonexistent child returns `ZIP_NESTED_MISSING`.
+3. Opening the malformed child returns `ZIP_END`.
+4. The valid sibling remains openable after both failures and returns the expected package at depth 2.
+
+This checks that failed child selection returns a typed failure and does not prevent subsequent valid nested archive selection.
+
+**Runtime outcome:** PASS — `PASS nested ZIP: missing/broken child returns typed error; valid sibling remains readable`.
+
+**Strict type checks:** source TypeScript PASS; test TypeScript PASS. This is a focused runtime/typecheck, not a Vitest run or real Obsidian Desktop modal E2E.
+
+### 45.4 Latest PR / CI checkpoint
+
+- Draft PR: [#39 — Stage 7 scoped import and backup integrity fixes](https://github.com/MyFajr/2esds/pull/39).
+- Latest exact head: `75e0d3690ef922f7e9ee2aeb2cedd52ce12f7ce5`.
+- Base: `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
+- Seven files changed; 985 additions / 24 deletions.
+- OPEN / DRAFT / NOT MERGED.
+- Latest exact-head Actions runs: `48715649129` and `48715649171`; both ended `action_required`, no test/build/package job executed.
+- Full Vitest/check:full, CI/Package, official merge and installer rebuild remain pending.
+
+| Item | Status |
+|---|---|
+| Scoped ZIP replace P0 fix | IMPLEMENTED IN PR #39; CI PENDING |
+| Typed import wizard P2 fix | IMPLEMENTED IN PR #39; runtime verified |
+| Backup history integrity P1 fix | IMPLEMENTED IN PR #39; runtime verified |
+| Provenance/category hash readback P1 fix | IMPLEMENTED IN PR #39; mixed-bundle readback verified |
+| Partial import warning P2 fix | IMPLEMENTED IN PR #39; runtime verified |
+| ZIP export error feedback P2 fix | IMPLEMENTED IN PR #39; runtime verified |
+| Background catalog projection after mixed import | UI test + runtime verified |
+| Nested ZIP missing/malformed child handling | typed failure + valid sibling test added; runtime verified |
+| Full Vitest / check:full | NOT RUN |
+| Exact-head CI / Package | BLOCKED: GitHub Actions `action_required` |
+| PR merge / official delivery integration | NOT DONE |
+| Stage 7 overall | PARTIAL / NOT CERTIFIED |
+| Master Stage 1–7 overall | NOT CERTIFIED |
+
+**Next actions:** obtain maintainer approval for PR #39 Actions; run exact-head CI and Package; fix failures before merge. Continue remaining W6 conflict/cancellation/recovery cases, then resume W1/W2 requirement atomization and real Obsidian Desktop integration proof.
+
+**No full Stage 7 or Stage 1–7 completion is claimed.**
+
