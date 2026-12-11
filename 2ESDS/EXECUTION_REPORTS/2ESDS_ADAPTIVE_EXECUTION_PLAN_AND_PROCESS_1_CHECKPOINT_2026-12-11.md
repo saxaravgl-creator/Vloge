@@ -76,3 +76,27 @@
 **Process 1 status: DONE.**  
 **Overall master task status: IN PROGRESS; no certification claim.**
 
+
+
+---
+
+## 5. Process 2A — гибкое дробление
+
+| Подпроцесс | Охват | Выходной критерий | Статус |
+|---|---|---|---|
+| **2A-1** | Сверить 236-file inventory с live TZ; folder/type breakdown; owner authority/ADR reconciliation; первый mapping Stage 1–2 | Опубликованы inventory addendum, первичная atomic matrix и checkpoint; exact-SHA CI/Package re-read | **DONE** |
+| **2A-2** | Полная атомизация Stage 1; dependency/import graph; core purity; composition root; lifecycle/cleanup; storage adapter call sites | Каждая Stage 1 строка связана с source anchor, code/test/evidence или честным открытым статусом | NEXT |
+| **2A-3** | Найти и привязать полную Stage 2 source specification; проверить все 30 definitions, 5 groups, 435 pairs, Unicode/validator rules, parser contracts | Полная Stage 2 matrix, source SHA и code/test evidence без promotion UNDECIDED | QUEUED |
+| **2A-4** | Завершить authority/supersession register; классифицировать оставшиеся inventory files индивидуально; reconciliate historical claims | Каждый документ имеет authority/type/supersession/current relevance; открытые source gaps и conflicts зафиксированы | QUEUED |
+
+Если 2A-2, 2A-3 или 2A-4 окажется крупнее ожидаемого, он дополнительно разбивается на 2A-2a/2A-2b и т. п. Проценты не являются целью или доказательством завершения.
+
+### Process 2A-1 closeout
+
+- Inventory snapshot SHA: `96c8b4dcc0621f0abc2573f9be0ea157ef889aae` — 236 rows.
+- Live TZ main SHA: `b010edfcd117493e09badc695345295bafbff60e` — 237 2ESDS files.
+- Product baseline: `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
+- Exact CI: `48545220330` PASS (98 files / 1,103 tests); Package `48545220405` PASS.
+- Initial Stage 1–2 matrix and source inventory addendum are linked from §27 of the MASTER HANDOFF.
+
+Next: Process 2A-2, not a Stage-wide certification claim.
