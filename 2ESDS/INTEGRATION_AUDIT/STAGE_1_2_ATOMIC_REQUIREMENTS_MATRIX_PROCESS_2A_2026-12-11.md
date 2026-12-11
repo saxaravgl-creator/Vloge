@@ -122,3 +122,55 @@ This addendum supersedes only the open questions in §4–5 above; previous sour
 - **ARCH-2A-2B-04:** no inspected test exercises the actual `ESDSPlugin.onunload()` final-persistence path — test gap; add a focused lifecycle regression test.
 
 **No product implementation or tests were changed in Process 2A-2b.** The above evidence is static source/test inspection at the exact SHA named above. Do not interpret it as runtime certification. S1-02/S1-03/S1-05/S1-08 remain PARTIAL; Stage 1–2 and Stage 1–7 are not certified.
+
+
+## 7. Process 2A-2c — Stage 1 source reconciliation and derived atom register (2026-12-11)
+
+**Detailed source report:** [Process 2A-2c source reconciliation](../EXECUTION_REPORTS/2ESDS_PROCESS_2A_2C_STAGE1_SOURCE_RECONCILIATION_2026-12-11.md).
+
+### 7.1 Source provenance outcome
+
+Live `MyFajr/TZ:main` was verified at `b010edfcd117493e09badc695345295bafbff60e` (tree `77b148ea526782bd19221f3bdcabe05fb9626f45`): 237 files under `2ESDS/`. A recursive path review and available repository history did not identify a standalone original Stage 1 / Phase 1 / Foundation specification.
+
+The 2026-12-06 Stage 1 Audit lists F-01…F-08 and says it used “Stage 1 постановка в TZ”, but it does not name that document's path or SHA. The audit is historical evidence, not the missing primary source.
+
+Current accepted product-side sources were read at exact product SHA `11b0c3b683bafc0e26bb9038f0539a0cc0334743`:
+- `AGENTS.md` — `9c720934505137c10ad8ce68ea01d9374a933532`;
+- accepted ADR-001 — `87a09f520da9ba388614592d7bca013bcef7fe72`;
+- accepted ADR-022 — `edabddb689e062cbcd7bf0654b07267df49b2b8b`;
+- Architecture overview — `8f3bfba62a947fca0fd4b9632948c723ea397334`.
+
+### 7.2 Derived audit atoms (not original Stage 1 IDs)
+
+All 24 rows below are source-grounded audit atoms derived from the accepted sources above. They are **not** claimed to be verbatim clauses or canonical IDs from the missing original Stage 1 document. Their detailed source references and wording are in the linked report.
+
+| Derived atom | Atomic obligation (concise) | Mapping / evidence state |
+|---|---|---|
+| S1-C01 | One feature-oriented modular monolith, plugin, repository, production bundle and installable package | SOURCE MAPPED; code verification remains SHA-bound |
+| S1-C02 | No microservices, multiple packages, internal plugin framework or heavyweight DI without concrete evidence | SOURCE MAPPED; no change proposed |
+| S1-C03 | Explicit app/core/features/platform boundaries | SOURCE MAPPED; partial source review |
+| S1-C04 | Thin `src/main.ts` delegates to composition root | SOURCE MAPPED; source checked in 2A-2b |
+| S1-C05 | Inward dependency direction; host adapters wired through app | SOURCE MAPPED; 92-file graph reviewed in 2A-2b |
+| S1-C06 | Small explicit typed feature contracts; constructor/function injection | SOURCE MAPPED; deeper contract audit pending |
+| S1-C07 | No cycles, global service locators or implicit mutable singletons | SOURCE MAPPED; callout runtime cycle found; remediation pending |
+| S1-C08 | Pure core: no Obsidian/DOM/UI/Electron/Node/storage imports | SOURCE MAPPED; 39 core files source-scanned in 2A-2a |
+| S1-C09 | Explicit ownership and cleanup for listeners, timers, observers, DOM and child resources | SOURCE MAPPED; runtime verification partial |
+| S1-C10 | Use Obsidian lifecycle helpers / child ownership for event and DOM registrations | SOURCE MAPPED; full call-site inventory pending |
+| S1-C11 | Single repository/adapter persistence boundary; no scattered direct Plugin data calls | SOURCE MAPPED; direct note-assignment read at `plugin.ts:251` remains |
+| S1-C12 | Persisted contract changes require migration and regression tests | SOURCE MAPPED; separate migration verification pending |
+| S1-C13 | Android support; `isDesktopOnly: false`; no Node/Electron/filesystem in Android runtime | SOURCE MAPPED; manifest verified, full API inventory pending |
+| S1-C14 | TypeScript strict mode and selected strict compiler flags | SOURCE MAPPED; config inspected |
+| S1-C15 | No `any`/TS suppression/strict-rule disable without documented local reason | SOURCE MAPPED; ESLint rule/config inspected |
+| S1-C16 | esbuild single `main.js` bundle and configured externals | SOURCE MAPPED; build config inspected |
+| S1-C17 | npm lock/reproducible install; pinned development Node and compatible engine range | SOURCE MAPPED; `.nvmrc` 24.23.0, engine `>=22` |
+| S1-C18 | Accepted ESLint/typescript-eslint/Obsidian lint + Prettier, type-aware lint | SOURCE MAPPED; config inspected |
+| S1-C19 | Real Vitest tests for pure logic and UI-independent units; no fictitious test evidence | SOURCE MAPPED; fresh full run tracked separately |
+| S1-C20 | Exact-SHA typecheck/lint/format/test/build/package-validation gates | SOURCE MAPPED; per-SHA proof required |
+| S1-C21 | ZIP/manifest/bundle/checksum all correspond to same source SHA | SOURCE MAPPED; per-SHA package proof required |
+| S1-C22 | Accessible names/states, visible focus, keyboard patterns and focus restoration | SOURCE MAPPED; full UI accessibility audit pending |
+| S1-C23 | Smallest cohesive changes; no broad rewrite/speculative abstraction | SOURCE MAPPED; change-review rule |
+| S1-C24 | Task-scoped changes, feature branches, truthful reporting of executed checks | SOURCE MAPPED; execution governance |
+
+**Interpretation:** SOURCE MAPPED does not mean code/test VERIFIED. The Stage 1 source gap remains OPEN; all derived atoms need exact code/test evidence and explicit statuses. Historic F-01…F-08 remain trace labels only.
+
+**Stage 1 status:** PARTIAL / NOT CERTIFIED. **Stage 1–7: NOT CERTIFIED.**
