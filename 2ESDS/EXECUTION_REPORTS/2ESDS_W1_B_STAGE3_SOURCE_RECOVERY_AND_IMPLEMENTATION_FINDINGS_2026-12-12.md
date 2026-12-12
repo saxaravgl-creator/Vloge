@@ -171,3 +171,39 @@ The provider exception now emits `EFFECT_PROVIDER_VALIDATION_FAILED`, marks only
 The fork delivery branch is now two commits ahead / zero behind canonical `11b0c3b`. Both remediation PRs (#5 and #6) are fork-only; official upstream remains unchanged. No release/tag.
 
 **Current remaining findings:** W1B-FIND-010 (provider API version/effect capabilities) and W1B-FIND-011 (custom effect RenderPlan-to-CSS emission/fallback) remain OPEN. Stage 3 extension authority is now ready for an explicit executor decision under the owner's delegated engineering mandate; do not describe it as a new explicit owner sign-off.
+
+
+## 12. Stage 3 provider contract remediation — PR #7 merged and post-merge green
+
+**W1B-FIND-010: CLOSED ON ISOLATED FORK DELIVERY CANDIDATE.**  
+**W1B-FIND-011: CLOSED ON ISOLATED FORK DELIVERY CANDIDATE.**
+
+The D1-pinned Stage 3 Extension provider contract is implemented in the writable fork and merged after exact-head CI/Package success.
+
+- PR [saxaravgl-creator/2esds#7](https://github.com/saxaravgl-creator/2esds/pull/7): CLOSED / MERGED by squash.
+- PR head: `1f9869ae6b614dd193f8548ecbb925e7e1d843b6`.
+- Merge commit: `017b9a3d5759e1dc8dea6d80da7f9fafa33077c9`.
+- Target: `delivery/w1-stage3-budget-base-2026-12-12` in the writable fork.
+- PR-head CI [48935015369](https://github.com/saxaravgl-creator/2esds/actions/runs/48935015369): SUCCESS; 99/99 files, 1,109/1,109 tests.
+- PR-head Package [48935015377](https://github.com/saxaravgl-creator/2esds/actions/runs/48935015377): SUCCESS; manifest/version, exact inventory, source reproducibility, five SHA-256 files and six-entry ZIP integrity.
+- Post-merge CI [48935252047](https://github.com/saxaravgl-creator/2esds/actions/runs/48935252047): SUCCESS; 99/99 files, 1,109/1,109 tests.
+- Post-merge Package [48935252037](https://github.com/saxaravgl-creator/2esds/actions/runs/48935252037): SUCCESS; version 0.1.3, source reproducibility, inventory, five SHA-256 checks and six ZIP entries/integrity verified.
+- Post-merge artifact [16599967178](https://github.com/saxaravgl-creator/2esds/actions/runs/48935252037/artifacts/16599967178), digest `sha256:45f13534760b4e04470acf640c201d5b5bf3bf20c8075b17e534547d7111fcd9`.
+
+### 12.1 Implemented guarantees
+
+- Provider API major is checked against host-supported major 1; optional descriptor `providerApiVersion` must match the registered provider major.
+- Provider `capabilities` must include its declared effect type and all layer-required capabilities.
+- Adapter `effectProviders` allow-list is enforced before expansion; a registered but non-enabled provider cannot bypass the adapter gate.
+- Provider output is a structured render-plan contribution only. The registry converts it exclusively to validated `esds.core` primitives; raw CSS, DOM, script, dynamic import and network execution are not part of the contract.
+- Every accepted contribution is validated by the same CSS serializer used by the final renderer; an unsupported/unsafe/throwing/empty contribution is not marked applied.
+- Layer fallback has precedence over provider fallback, is restricted to the core provider and is itself validated by the core serializer. Degraded/skipped IDs and diagnostics are reflected in RenderPlan.
+- Tests exercise actual final CSS emission for a custom mesh provider, unsupported API major, capability mismatch, unsafe URL-like output, adapter allow-list rejection and fallback behavior.
+
+### 12.2 Updated Stage 3 findings and gate
+
+W1B-FIND-010 and W1B-FIND-011 are closed for the isolated fork candidate after merge and post-merge checks. W1B-FIND-012 (provider validation fault isolation) was already closed by PR #6 at `6ba0df6`. The current fork delivery branch is **3 commits ahead / 0 behind** canonical `11b0c3b` (PR #5, #6, #7), with exact post-merge CI/Package green after each merge.
+
+The eight-item Stage 3 checklist now has items **1, 2, 6 and 7 PASS on the fork candidate**; items **3, 4 and 5 remain PARTIAL** (negative security corpus completeness, exhaustive provider parameter-schema/normalization coverage, and provider-specific lifecycle/dispose evidence); item **8 source status is reconciled** (ADR-002/004 accepted; no new markup grammar change). Performance is NOT MEASURED. Physical host/device runtime is NOT VERIFIED. This does not certify Stages 1–7.
+
+Official `MyFajr/2esds` remains unchanged and read-only; these integrations exist only in the writable fork. No release/tag.
