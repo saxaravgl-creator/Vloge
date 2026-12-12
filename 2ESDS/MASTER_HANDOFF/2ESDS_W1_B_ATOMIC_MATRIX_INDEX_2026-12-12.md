@@ -87,3 +87,17 @@ Taxonomy clarifications:
 ## 7. Boundaries
 
 W1-B remains a requirements/source/evidence matrix, not an implementation completion certificate. No product code, product branch, product PR, workflow, tag, release, owner vault, notes, settings or real `data.json` changed. Stage8 remains out of scope.
+
+
+---
+
+## 8. Active execution mandate crosswalk (separate control layer)
+
+[W1-B active Stage1–7 execution task and autonomous continuation crosswalk](../EXECUTION_REPORTS/2ESDS_W1_B_ATOMIC_MATRIX_ACTIVE_TASK_AND_CONTINUATION_2026-12-12.md)
+
+- Active full owner-authorized task atoms: 597.
+- Autonomous continuation supplement atoms: 189.
+- **Control/procedure rows: 786.**
+- These rows are NOT included in the normative product requirement total of 5,231. They capture execution authority, audit scope, evidence gates, checkpoint/reporting procedure, recursive READY queue and hard constraints.
+- Each row carries the related S1–S7 namespace; cross-link these to exact normative requirement IDs rather than duplicating product semantics.
+- The active task is dated 2026-12-10, supersedes the older operational resume plan and the continuation supplement adds to it, but neither replaces the primary product specifications or accepted ADRs.
