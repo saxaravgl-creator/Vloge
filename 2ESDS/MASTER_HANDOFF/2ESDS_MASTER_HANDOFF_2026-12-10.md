@@ -1629,3 +1629,41 @@ W1B-FIND-012 is CLOSED on this fork candidate. The Stage 3 provider validation l
 The isolated fork delivery branch is two commits ahead / zero behind official baseline `11b0c3b`. PR #5 and #6 remain fork-only integrations. Canonical upstream `MyFajr/2esds` remains unchanged; no release or tag was created.
 
 W1B-FIND-010 (provider API-version/capability enforcement) and W1B-FIND-011 (custom effect rendered-output/fallback honesty) remain OPEN. W1-B remains IN PROGRESS; Stage 1–7 are not certified complete.
+
+
+---
+
+## 40. W1-B — Stage 3 provider extension contract implemented and post-merge verified (2026-12-12)
+
+**D1 decision:** [executor selection of pinned Stage 3 Extension contract](../EXECUTION_REPORTS/2ESDS_W1_B_D1_STAGE3_EXTENSION_CONTRACT_EXECUTOR_DECISION_2026-12-12.md)  
+**Detailed Stage 3 findings:** [source recovery and implementation findings](../EXECUTION_REPORTS/2ESDS_W1_B_STAGE3_SOURCE_RECOVERY_AND_IMPLEMENTATION_FINDINGS_2026-12-12.md)  
+**Implementation-to-test trace:** [Stage 3 implementation-to-test trace](../EXECUTION_REPORTS/2ESDS_W1_B_STAGE3_IMPLEMENTATION_TO_TEST_TRACE_2026-12-12.md)  
+**Updated W1-B index:** [atomic matrix index](2ESDS_W1_B_ATOMIC_MATRIX_INDEX_2026-12-12.md)
+
+### 40.1 Contract source and decision
+
+Under the owner's previously delegated engineering discretion, D1 was resolved as option A: use the Stage 3 Extension source package pinned to `MyFajr/TZ:docs/phase-3-effects-builder-spec@3f26ecb5358dcda1c16b8386def90830ef7dd0a4`. This is an executor-selected working contract, not a separate new explicit owner sign-off. The historical documentation branch was not merged into TZ main or product upstream.
+
+### 40.2 Implementation and integration
+
+The provider contract now enforces API major compatibility, descriptor API version, supported effect types, required capabilities and adapter provider allow-list. Trusted provider code returns structured contributions only; those are converted to validated `esds.core` primitives and accepted only if the existing safe CSS serializer can emit them. Unsupported/unsafe/empty/throwing output is skipped or degraded with an explicit diagnostic and validated core fallback. Raw CSS and executable provider data are not accepted.
+
+Merged fork-only PRs:
+- [PR #5](https://github.com/saxaravgl-creator/2esds/pull/5), squash `08e01f61c7b3fcdcc41d6470f270d178ff0824bb`: final single layer over budget is dropped; fallback preserved.
+- [PR #6](https://github.com/saxaravgl-creator/2esds/pull/6), squash `6ba0df66ef4193845039bb16a127be49e0082f85`: provider validator exceptions are isolated and do not abort subsequent providers.
+- [PR #7](https://github.com/saxaravgl-creator/2esds/pull/7), squash `017b9a3d5759e1dc8dea6d80da7f9fafa33077c9`: provider API/capability checks, structured safe render contributions, final CSS emission and fallback diagnostics.
+
+### 40.3 Exact-SHA post-merge evidence for PR #7
+
+- CI [48935252047](https://github.com/saxaravgl-creator/2esds/actions/runs/48935252047): SUCCESS, 99/99 test files and 1,109/1,109 tests.
+- Package [48935252037](https://github.com/saxaravgl-creator/2esds/actions/runs/48935252037): SUCCESS; package 0.1.3, manifest/version consistency, inventory, source reproducibility, five SHA-256 checks and six-entry ZIP integrity.
+- Artifact [16599967178](https://github.com/saxaravgl-creator/2esds/actions/runs/48935252037/artifacts/16599967178), archive digest `sha256:45f13534760b4e04470acf640c201d5b5bf3bf20c8075b17e534547d7111fcd9`.
+
+### 40.4 Stage 3 verdict and remaining project boundary
+
+- W1B-FIND-010, -011 and -012 are CLOSED on the isolated fork delivery candidate.
+- Stage 3 checklist items 1, 2, 6 and 7 are PASS on the fork candidate; items 3, 4 and 5 remain PARTIAL; item 8 source status reconciled.
+- Fork delivery branch `delivery/w1-stage3-budget-base-2026-12-12` is three commits ahead / zero behind canonical upstream baseline `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
+- Official upstream `MyFajr/2esds` was not modified; no release or tag occurred.
+- W1-B overall remains IN PROGRESS. The 1,997 recovered Stage 3 candidate atoms remain separate from 6,410 normative rows until duplicate/overlap reconciliation and exact requirement cross-linking are completed.
+- Performance is NOT MEASURED; real host/device runtime and accessibility evidence are NOT VERIFIED. Stage 1–7 remain NOT CERTIFIED COMPLETE; Stage 8 remains out of scope.
