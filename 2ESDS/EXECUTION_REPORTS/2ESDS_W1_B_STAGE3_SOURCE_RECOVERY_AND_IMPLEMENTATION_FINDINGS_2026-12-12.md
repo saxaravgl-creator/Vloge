@@ -135,3 +135,18 @@ This is inconsistent with the active Stage 4 implementation specification §11, 
 
 **Disposition:** keep OPEN; do not make a speculative provider API migration while D1 is unresolved. Next READY engineering step is a focused integration contract/test proving that any layer marked applied either contributes a CSS fragment or is explicitly degraded/skipped with a diagnostic and safe fallback. Use only a trusted built-in render plan; never execute provider code or imported scripts from JSON.
 
+
+
+## 10. Post-merge fork delivery checkpoint — 2026-12-12
+
+The focused budget fix was squash-merged after the green exact-PR checks, using the previously delegated engineering discretion. The merge was limited to the clean isolated branch in the writable fork; canonical upstream was not modified.
+
+- PR [saxaravgl-creator/2esds#5](https://github.com/saxaravgl-creator/2esds/pull/5): CLOSED / MERGED.
+- Target branch: `delivery/w1-stage3-budget-base-2026-12-12`.
+- Squash commit: `08e01f61c7b3fcdcc41d6470f270d178ff0824bb`.
+- Compare from canonical baseline `11b0c3b683bafc0e26bb9038f0539a0cc0334743`: one commit ahead / zero behind; seven changed paths (runtime source, regression test, Package allowlist, regenerated bundle, checksums and install ZIP).
+- Post-merge CI [48932692294](https://github.com/saxaravgl-creator/2esds/actions/runs/48932692294): **SUCCESS**, 98/98 test files and 1,104/1,104 tests; typecheck, lint (0 errors), format, test, build and package validation passed.
+- Post-merge Package [48932692291](https://github.com/saxaravgl-creator/2esds/actions/runs/48932692291): **SUCCESS**; package 0.1.3, source reproducibility, exactly four dist files, five SHA-256 entries, six ZIP entries and entry integrity verified.
+- Uploaded artifact [16599175447](https://github.com/saxaravgl-creator/2esds/actions/runs/48932692291/artifacts/16599175447), archive SHA-256 `f87bbb399640394a79adc7a1e1882ea676223b2c937b92de5d84a2f99aca4813`.
+
+This is a fork-only integration checkpoint, not an upstream merge or release. The product fix is post-merge green in the fork branch, but still requires a separately authorized/available upstream integration path. Findings W1B-FIND-010 and W1B-FIND-011 remain OPEN pending the Stage 3 authority/API compatibility resolution and full rendered-output contract.
