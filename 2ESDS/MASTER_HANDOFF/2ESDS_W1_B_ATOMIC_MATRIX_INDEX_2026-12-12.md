@@ -156,3 +156,13 @@ Detailed source/authority and implementation checkpoint: [W1-B Stage 3 source re
 PR [#5](https://github.com/saxaravgl-creator/2esds/pull/5) is now CLOSED / MERGED by squash into the isolated fork branch `delivery/w1-stage3-budget-base-2026-12-12` at `08e01f61c7b3fcdcc41d6470f270d178ff0824bb`. The branch is one commit ahead / zero behind canonical `11b0c3b`. Post-merge CI [48932692294](https://github.com/saxaravgl-creator/2esds/actions/runs/48932692294) and Package [48932692291](https://github.com/saxaravgl-creator/2esds/actions/runs/48932692291) both SUCCESS; 98 files / 1,104 tests. This remains a fork-only integration, not an upstream merge/release.
 
 The detailed Stage 3 recovery report includes new W1B-FIND-011: custom provider layers may be marked applied in RenderPlan and then silently omitted by the built-in CSS emitter, without consuming the fixture's layer fallback or issuing a diagnostic. W1B-FIND-010 and W1B-FIND-011 remain OPEN.
+
+
+### 10.5 Stage 3 implementation-to-test trace and current PR #6
+
+[Stage 3 implementation-to-test trace](../EXECUTION_REPORTS/2ESDS_W1_B_STAGE3_IMPLEMENTATION_TO_TEST_TRACE_2026-12-12.md), blob `5756c7f06ab443666e635a42daaa2bcb0b38f3e2`, maps all eight active Stage 3 acceptance checks to current code, tests and exact evidence. No matrix row totals changed.
+
+- Check 2 (budget) is PASS on fork candidate after PR #5 merge `08e01f6`, post-merge CI/Package PASS, 98 files / 1,104 tests.
+- Checks 1, 3, 4 and 5 are PARTIAL; checks 6 and 7 remain OPEN; check 8 ADR-002 owner status is reconciled as accepted.
+- **W1B-FIND-012 P2 OPEN:** provider.validate exceptions previously escaped and aborted validation of independent layers. Fix + regression test in [PR #6](https://github.com/saxaravgl-creator/2esds/pull/6), head `64685007eb9d91935c94e06eb0f7bc36e91e5d5d`; exact-head CI `48933035174` and Package `48933035183` pending at this checkpoint.
+- Findings W1B-FIND-010, -011 and -012 remain tracked separately; candidate Stage 3 extension authority is still D1-gated.
