@@ -1506,3 +1506,32 @@ These rows are kept separate from the normative product requirement total of 5,2
 Next: cross-link historic audit matrices, findings and execution reports to normative requirement IDs; reconcile contradictions and identify missing source documents; then perform exact-SHA implementation/test trace and stage verdicts.
 
 No product source, product branch, product PR, workflow, tag, release or user data was changed by this crosswalk. Stage8 remains out of scope.
+
+
+---
+
+## 35. W1-B — historical findings/evidence crosswalk
+
+**Updated:** 2026-12-12  
+**Evidence crosswalk:** [W1-B historical audit, findings and evidence crosswalk](../EXECUTION_REPORTS/2ESDS_W1_B_EVIDENCE_AND_HISTORICAL_AUDIT_CROSSWALK_2026-12-12.md)  
+**Crosswalk blob SHA (GitHub readback):** `c7bcc63707140315494e4ffe7561115cb023dc1f`  
+**Updated matrix index:** [W1-B Atomic Matrix Index](./2ESDS_W1_B_ATOMIC_MATRIX_INDEX_2026-12-12.md)  
+**Updated index blob SHA:** `ef6aec43aeb879ca841a7fb02b1ce249ba14ac11`
+
+### 35.1 Sources linked
+
+Crosswalk covers Cycle04 atomic traceability matrix, Stage1–7 findings register, historical evidence index, Task27 legacy Stage7 closure, F07 121-Action-ID trace, F09 wireframe re-audit and all seven detailed stage audits.
+
+- Historical/evidence crosswalk rows: **1563**.
+- Active execution task/supplement control rows: **786** (tracked separately).
+- Neither count is included in normative product requirement totals.
+
+### 35.2 Evidence rule
+
+All old PASS/CLOSED/READY/NOT VERIFIED assertions remain bound to the exact SHA/date/test run named by their source. They are not promoted to current W0 product baseline status. The F07 record of 121 canonical Action IDs is dispatcher/registry evidence only and does not prove each visible user journey, capability gate, persistence readback, feedback, confirmation/cancel/undo/retry or accessibility path.
+
+### 35.3 Current W1-B state
+
+The normative shards cover available-source requirements for Stages1–7; separate control and historical evidence crosswalks now connect the active execution mandate and previous audit record to the S1–S7 namespaces. **W1-B source atomization/crosslinking remains IN PROGRESS until contradictions, missing source docs and exact current implementation/test evidence are reconciled.**
+
+No product code, product branch, product PR, workflow, tag, release, owner vault, notes, settings or real `data.json` changed. Stage8 remains out of scope.
