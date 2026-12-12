@@ -173,3 +173,14 @@ The detailed Stage 3 recovery report includes new W1B-FIND-011: custom provider 
 **W1B-FIND-012 is CLOSED on the isolated fork delivery candidate.** Draft PR [#6](https://github.com/saxaravgl-creator/2esds/pull/6) was squash-merged at `6ba0df66ef4193845039bb16a127be49e0082f85`. Pre-merge exact-head CI/Package runs `48933174863` / `48933174834` passed (99 files / 1,105 tests). Post-merge CI [48933375714](https://github.com/saxaravgl-creator/2esds/actions/runs/48933375714) and Package [48933375748](https://github.com/saxaravgl-creator/2esds/actions/runs/48933375748) also passed on the merge SHA; 0.1.3 package, checksums and six-entry ZIP integrity verified. Artifact [16598902123](https://github.com/saxaravgl-creator/2esds/actions/runs/48933375748/artifacts/16598902123), SHA-256 `9f231ae83d758d507aedae7b831da658ec80b467bef50a92de370d5ceae5469e`.
 
 Stage 3 trace checklist: budget item 2 and provider fault-isolation item 6 are PASS on the fork candidate; 1, 3, 4, 5 remain PARTIAL; 7 remains OPEN / FIND-011; 8 source status reconciled. FIND-010 remains OPEN. Both PR #5 and #6 are fork-only integrations; the fork delivery branch is now 2 ahead / 0 behind the canonical baseline. Official upstream is unchanged.
+
+
+### 10.7 PR #7 — provider contract and custom rendering closure
+
+**W1B-FIND-010 and W1B-FIND-011 are CLOSED on the isolated fork delivery candidate.** PR [#7](https://github.com/saxaravgl-creator/2esds/pull/7) merged by squash at `017b9a3d5759e1dc8dea6d80da7f9fafa33077c9` into `delivery/w1-stage3-budget-base-2026-12-12`.
+
+- PR-head CI [48935015369](https://github.com/saxaravgl-creator/2esds/actions/runs/48935015369) / Package [48935015377](https://github.com/saxaravgl-creator/2esds/actions/runs/48935015377): SUCCESS, 99 files / 1,109 tests.
+- Post-merge CI [48935252047](https://github.com/saxaravgl-creator/2esds/actions/runs/48935252047) / Package [48935252037](https://github.com/saxaravgl-creator/2esds/actions/runs/48935252037): SUCCESS on exact merge SHA, 99 files / 1,109 tests; 0.1.3 package, checksums and ZIP integrity.
+- Artifact [16599967178](https://github.com/saxaravgl-creator/2esds/actions/runs/48935252037/artifacts/16599967178), digest `sha256:45f13534760b4e04470acf640c201d5b5bf3bf20c8075b17e534547d7111fcd9`.
+
+Updated Stage 3 checklist: items 1, 2, 6 and 7 PASS on fork candidate; 3, 4, 5 PARTIAL; 8 source reconciled. Findings 010/011/012 CLOSED on this candidate. This is not upstream integration; official MyFajr/2esds remains unchanged. Fork branch is three commits ahead / zero behind canonical `11b0c3b`.
