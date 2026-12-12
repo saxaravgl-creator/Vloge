@@ -184,3 +184,19 @@ Stage 3 trace checklist: budget item 2 and provider fault-isolation item 6 are P
 - Artifact [16599967178](https://github.com/saxaravgl-creator/2esds/actions/runs/48935252037/artifacts/16599967178), digest `sha256:45f13534760b4e04470acf640c201d5b5bf3bf20c8075b17e534547d7111fcd9`.
 
 Updated Stage 3 checklist: items 1, 2, 6 and 7 PASS on fork candidate; 3, 4, 5 PARTIAL; 8 source reconciled. Findings 010/011/012 CLOSED on this candidate. This is not upstream integration; official MyFajr/2esds remains unchanged. Fork branch is three commits ahead / zero behind canonical `11b0c3b`.
+
+---
+
+## 12. Stage 1 implementation-to-test trace — PR #8, 2026-12-12
+
+[Stage 1 implementation-to-test trace](../EXECUTION_REPORTS/2ESDS_W1_B_STAGE1_IMPLEMENTATION_TO_TEST_TRACE_2026-12-12.md)
+
+- Exact PR source HEAD: `92bef59fa517c56c72189efab57fbcd998876492`; PR [#8](https://github.com/saxaravgl-creator/2esds/pull/8) remains OPEN / DRAFT on fork base `017b9a3d5759e1dc8dea6d80da7f9fafa33077c9`.
+- Exact-head CI [48950667967](https://github.com/saxaravgl-creator/2esds/actions/runs/48950667967) and Package [48950667974](https://github.com/saxaravgl-creator/2esds/actions/runs/48950667974) both SUCCESS; both checkout logs explicitly show the same source HEAD; 100 test files / 1,110 tests passed.
+- Package 0.1.3 / minApp 1.5.0; installable inventory, rebuild reproducibility, SHA-256 checks and Android ZIP structure verified. Artifact [16606542767](https://github.com/saxaravgl-creator/2esds/actions/runs/48950667974/artifacts/16606542767), archive digest `sha256:0cf69a479839c243d7894e24c36c90d67934bb317575ab357729e031142a9aa6`.
+- PR #8 adds the fail-on-zero-tests policy, AST core-boundary guard, accurate synthetic/host test boundaries, exact-head CI checkout, artifact source-SHA label and local `npm run check` package-validation parity.
+- Stage 1 remains **PARTIAL**, not complete. Existing Stage 1 inventory remains 166 atoms. **W1B-FIND-004 stays BLOCKED** because the standalone approved Stage 1 normative specification/DoD remains unavailable. Current host/device runtime is NOT VERIFIED. No matrix totals or atom statuses were silently changed by this trace.
+- Official upstream `MyFajr/2esds` remains unchanged at `delivery/android-installable@11b0c3b683bafc0e26bb9038f0539a0cc0334743`; PR #8 is fork-only and not merged.
+
+**Next:** continue Stage 1 row-level reconciliation / source recovery, then audit Stage 2 against its required primary documents and current exact product SHA. Existing matrix shards and findings remain canonical; do not generate duplicate matrices.
+
