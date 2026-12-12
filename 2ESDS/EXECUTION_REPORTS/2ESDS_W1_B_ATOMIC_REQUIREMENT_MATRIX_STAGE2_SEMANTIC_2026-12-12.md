@@ -154,6 +154,32 @@ ADR-002 normative rule 5 requires an unknown ID to remain literal and emit a dia
 
 **Decision needed in implementation design:** provide a non-spamming diagnostics surface that is deduplicated and scoped to the current note/line, with a clear lifecycle and no source mutation; or obtain an explicit owner decision that parser diagnostics are internal-only. Do not emit a Notice on every parse/re-render. `S2-SEM-SPEC-08` remains PARTIAL until this is resolved and tested across Reading View and Live Preview.
 
+
+### 10.10 ADR-002 requirement-level implementation audit — 2026-12-12
+
+**Exact candidate:** `saxaravgl-creator/2esds@908484795cd56613c09c914689258f7a28c47e92`; PR #9 OPEN / DRAFT / NOT MERGED.
+
+**Exact-head automated evidence:** CI run `48962214012` SUCCESS (99 files / 1,111 tests). Relevant suites: parser 22; parser-scope 8; Reading View DOM 24; Live Preview CM6 decorations 15; all-ID visual contract 7; semantic catalog 9; combination rules 6; validation 14. These are unit/DOM/editor-state contracts and do not constitute physical Obsidian Desktop/Android host acceptance.
+
+**ADR-002 normative rows:**
+- `S2-ADR2-NORM-01..04`, `06..09` PASS: semantic/presentation separation; non-overlapping emitted ranges with adjacent spans; code/fences excluded; rendered DOM/CM6 decorations do not write note Markdown; malformed markup remains literal; parsing is deterministic/canonical; links, tables, lists and their boundaries are preserved; native Callouts remain structural.
+- `S2-ADR2-NORM-05` PARTIAL: unknown ID remains literal and emits `st-markup-unknown-id` warning in core parser, but Reading View and Live Preview adapters do not consume `result.diagnostics`; see W1B-FIND-006.
+- `S2-ADR2-NORM-10` NOT VERIFIED: literal rendering in external non-2ESDS Markdown applications is documented as an expected consequence, but no external-renderer compatibility test was found.
+
+**ADR-002 acceptance/decision rows:**
+- `S2-ADR2-ACC-01` PASS for owner disposition only: accepted ADR-002 addendum records owner-authorized closure/deferment of device QA as an ADR-acceptance blocker. This does NOT mean tests ran on Desktop or Android.
+- `S2-ADR2-ACC-02..05`, `09`, `12`, `13`, `15` PASS: owner block-structure decision; documented alternative selection; accepted inline grammar; official Obsidian integration points; contract tests; change-governance; registry/matrix independence; rollback governance.
+- `S2-ADR2-ACC-06` PARTIAL: source preservation/code safety and literal fallback are tested, but diagnostic delivery is not wired end-to-end (W1B-FIND-006).
+- `S2-ADR2-ACC-07`, `08`, `14` N/A — HISTORICAL/SUPERSEDED: Task-32 non-implementation boundary and pre-ADR-004 undecided scopes were later superseded by authorized Stage 2 implementation and accepted ADR-004; the pre-parser migration note is historical.
+- `S2-ADR2-ACC-10` NOT VERIFIED: the device checklist remains a required implementation gate; owner WP-D explicitly defers physical Desktop/Android QA until final acceptance.
+- `S2-ADR2-ACC-11` NOT VERIFIED: external-app literal rendering is a documented compatibility expectation, not independently tested.
+
+**Host/runtime boundary:** `CURRENT_CONTEXT.md` WP-D says Desktop/Android, accessibility, visual display and performance remain OWNER-DEFERRED / NOT VERIFIED / NOT MEASURED. The ADR-002 addendum closes this as an owner-side QA activity for the ADR's ACCEPTED status; it does not prove a runtime test. No physical device or external-app test is claimed.
+
+**Totals after requirement-level review:** 843 = 501 PASS, 262 NOT VERIFIED, 2 BLOCKED, 41 N/A — OUTSIDE PLUGIN SCOPE, 30 N/A — SECONDARY SUMMARY, 3 N/A — HISTORICAL/SUPERSEDED, 4 PARTIAL. The 4 PARTIAL rows group the same diagnostics delivery defect: `S2-SEM-SPEC-08`, `S2-ADR2-NORM-05`, `S2-ADR2-ACC-06`, `S2-ADR4-08`; they are not four separate defects.
+
+**Package boundary:** exact-head Package run `48962214066` still fails only because committed `dist/2esds/main.js` differs from the fresh production build. The package workflow is not an accepted delivery until generated outputs are refreshed through an authorized integration path.
+
 ### W1B-CLARIFICATION-001 — ADR-002 vs ADR-004 supersession
 
 ADR-002 ACCEPTED on 6 Dec fixed the bounded bracketed-span format and native Obsidian Callouts but left per-class scope undecided. ADR-004 ACCEPTED on 7 Dec subsequently fixed all 30 semantic IDs to inline scope and prohibited block st-* semantics / :::. This is a later scope decision, not an unresolved conflict. Host/device evidence remains separate from the decision status.
