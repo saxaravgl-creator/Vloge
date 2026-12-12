@@ -1535,3 +1535,36 @@ All old PASS/CLOSED/READY/NOT VERIFIED assertions remain bound to the exact SHA/
 The normative shards cover available-source requirements for Stages1–7; separate control and historical evidence crosswalks now connect the active execution mandate and previous audit record to the S1–S7 namespaces. **W1-B source atomization/crosslinking remains IN PROGRESS until contradictions, missing source docs and exact current implementation/test evidence are reconciled.**
 
 No product code, product branch, product PR, workflow, tag, release, owner vault, notes, settings or real `data.json` changed. Stage8 remains out of scope.
+
+
+---
+
+## 36. W1-B — Stage 3 source recovery and first exact-SHA remediation (2026-12-12)
+
+**Detailed checkpoint:** [W1-B Stage 3 source recovery and implementation findings](../EXECUTION_REPORTS/2ESDS_W1_B_STAGE3_SOURCE_RECOVERY_AND_IMPLEMENTATION_FINDINGS_2026-12-12.md)  
+**Report blob SHA:** `9eafa9b970e574724b04dc102339256529b33ac4`  
+**Updated Stage 3 matrix blob:** `df51e1d54efdb69cbbfcba1c57b2f46165c40364`  
+**Updated W1-B matrix index blob:** `bfca5cd2988d0aef66d89b6e80dd586b82945645`
+
+### 36.1 Stage 3 source search correction
+
+A complete recursive scan of all 19 `MyFajr/TZ` branches found Stage 3 primary/extension specifications and ADR-007/008/009 on `docs/phase-3-effects-builder-spec` @ `3f26ecb5358dcda1c16b8386def90830ef7dd0a4`, tree `56f57e2e1800a3dfe8f75af399e865fcba85a279` (66 entries; `truncated=false`). The branch is 15 ahead / 631 behind TZ main; merge base `60c47ae3fa90854995b0a16458a8b13bd99a35ef`. No PR exists for it.
+
+This corrects W1B-FIND-005: the sources are recovered from a historical/divergent branch, but the owner D1 authority question remains unresolved. The candidate branch README says owner review and explicit acceptance are still required. No merge or owner-acceptance claim is made.
+
+### 36.2 Candidate atomization, kept separate
+
+Four candidate-source shards were published and read back: Stage 3 master spec 899 atoms; Extension spec 624; ADR/acceptance 125; schema/visual contracts 349. Candidate subtotal **1,997 atoms**. These remain outside the existing normative 6,410 rows until D1 is resolved; all candidate implementation statuses are NOT VERIFIED.
+
+### 36.3 Current product code finding and fix
+
+- Found an over-budget edge case in `applyEffectBudget`: the final remaining layer was retained even when its own cost exceeded `maxCostUnits`.
+- Proposed the fix and regression test in fork Draft PR [#5](https://github.com/saxaravgl-creator/2esds/pull/5).
+- Exact head: `690a5347558de8774c3969a9f2f9e87073c40708`; base `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
+- Exact-head CI `48932090193` and Package `48932090182`: **SUCCESS**.
+- PR remains OPEN / DRAFT / NOT MERGED in the fork. Official upstream product branch is unchanged.
+- New finding W1B-FIND-010 (P2 OPEN): current EffectRegistry declares provider API versions/capabilities but does not appear to enforce unsupported major versions or effectType/capability mismatch. No code change made pending source authority/compatibility policy.
+
+### 36.4 Current W1-B state and next work
+
+W0, W1-A and previous atomization tranches remain complete. W1-B overall remains IN PROGRESS. Continue exact-SHA implementation/test mapping, starting with the accepted product ADR-017 slice and its focused regression. Keep candidate Stage 3 extension requirements separate pending D1; preserve NOT MEASURED status for effect-composition performance and NOT VERIFIED for host/device/accessibility evidence. Stage 1–7 certification is not claimed. Stage 8, release and tag remain out of scope.
