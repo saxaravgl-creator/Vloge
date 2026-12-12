@@ -1587,3 +1587,25 @@ The earlier Section 36 correctly recorded PR #5 as open at its checkpoint. The s
 - Artifact [16599175447](https://github.com/saxaravgl-creator/2esds/actions/runs/48932692291/artifacts/16599175447), archive SHA-256 `f87bbb399640394a79adc7a1e1882ea676223b2c937b92de5d84a2f99aca4813`.
 
 This consolidation is **fork-only**. The official upstream repository and its canonical branch remain unchanged; no release or tag was created. W1B-FIND-010 and W1B-FIND-011 remain OPEN, and W1-B overall remains IN PROGRESS.
+
+
+---
+
+## 38. W1-B — Stage 3 implementation-to-test trace and provider fault isolation (2026-12-12)
+
+**Trace report:** [W1-B Stage 3 implementation-to-test trace](../EXECUTION_REPORTS/2ESDS_W1_B_STAGE3_IMPLEMENTATION_TO_TEST_TRACE_2026-12-12.md)  
+**Trace report blob:** `5756c7f06ab443666e635a42daaa2bcb0b38f3e2`  
+**Updated W1-B matrix shard blob:** `baf838100d99b54031785fb9d89ec406c1674a10`  
+**Updated W1-B index blob:** `892b37b23d5b976b0b7fa1f650a8dfea6c48ecff`
+
+The active Stage 3 checklist is now traced across all eight checks. The budget/fallback portion is PASS on the isolated fork delivery candidate after PR #5 merge at `08e01f6` (post-merge CI and Package PASS; 98 files / 1,104 tests). Unknown-provider behavior and base security guards exist but remain PARTIAL. The registry-to-final-CSS extension path is still OPEN (W1B-FIND-011).
+
+A third concrete issue was found for Stage 3 checklist item 6: a thrown `provider.validate()` previously escaped `EffectRegistry.validateLayers` and stopped the validation loop, so one bad provider could prevent later independent providers from being evaluated. A focused fix adds a layer-scoped `EFFECT_PROVIDER_VALIDATION_FAILED` diagnostic, skips the broken layer and continues the loop; a regression test proves a following core layer is still accepted.
+
+- Draft PR [#6](https://github.com/saxaravgl-creator/2esds/pull/6), fork only.
+- Base: isolated fork delivery commit `08e01f61c7b3fcdcc41d6470f270d178ff0824bb`.
+- Current head: `64685007eb9d91935c94e06eb0f7bc36e91e5d5d`.
+- CI [48933035174](https://github.com/saxaravgl-creator/2esds/actions/runs/48933035174) and Package [48933035183](https://github.com/saxaravgl-creator/2esds/actions/runs/48933035183) were running at checkpoint creation. No PASS or merge is claimed until exact-head completion.
+- New finding **W1B-FIND-012 (P2 OPEN / fix in PR #6)**.
+
+Findings W1B-FIND-010 (provider API version/capabilities) and W1B-FIND-011 (custom effect silently omitted at CSS emission) remain open pending the Stage 3 extension authority/API decision and a complete integration contract. D1 remains unresolved as a formal owner acceptance gate; no owner-approval claim is made. W1-B remains IN PROGRESS; Stage 1–7 not certified complete.
