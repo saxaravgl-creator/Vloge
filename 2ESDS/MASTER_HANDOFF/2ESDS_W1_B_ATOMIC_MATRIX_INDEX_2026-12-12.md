@@ -149,3 +149,10 @@ Detailed source/authority and implementation checkpoint: [W1-B Stage 3 source re
 ### 10.3 Additional code-trace finding
 
 - **W1B-FIND-011 (P2 OPEN):** custom provider descriptors can be marked `applied` in RenderPlan, but the CSS emitter only converts built-in effect types and silently drops unrecognized types (`layerToBackgroundImage → null → continue`). The current `esds.mesh` test asserts RenderPlan inclusion but not final CSS emission; its fixture contains a per-layer core radial fallback that is not consumed by the emitter. Detailed anchors and disposition are in the Stage 3 recovery/findings report. Do not redesign the provider API until D1 authority is resolved; next READY step is an integration contract/test for applied-vs-emitted state and diagnostic fallback.
+
+
+### 10.4 Post-merge status correction
+
+PR [#5](https://github.com/saxaravgl-creator/2esds/pull/5) is now CLOSED / MERGED by squash into the isolated fork branch `delivery/w1-stage3-budget-base-2026-12-12` at `08e01f61c7b3fcdcc41d6470f270d178ff0824bb`. The branch is one commit ahead / zero behind canonical `11b0c3b`. Post-merge CI [48932692294](https://github.com/saxaravgl-creator/2esds/actions/runs/48932692294) and Package [48932692291](https://github.com/saxaravgl-creator/2esds/actions/runs/48932692291) both SUCCESS; 98 files / 1,104 tests. This remains a fork-only integration, not an upstream merge/release.
+
+The detailed Stage 3 recovery report includes new W1B-FIND-011: custom provider layers may be marked applied in RenderPlan and then silently omitted by the built-in CSS emitter, without consuming the fixture's layer fallback or issuing a diagnostic. W1B-FIND-010 and W1B-FIND-011 remain OPEN.
