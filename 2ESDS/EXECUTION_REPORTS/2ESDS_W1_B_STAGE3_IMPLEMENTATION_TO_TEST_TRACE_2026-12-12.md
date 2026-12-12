@@ -49,3 +49,15 @@ This trace uses the active Stage 3 checklist and accepted product ADR-017 as the
 - **W1B-FIND-012 (P2 OPEN / fix in PR #6):** an exception thrown by one provider's `validate` function previously escaped the registry loop and aborted validation of independent layers. PR #6 catches the exception, emits a layer-local error diagnostic and continues with subsequent providers. Exact-head CI/Package pending.
 
 No Stage 3 extension owner acceptance is inferred from this trace. Performance remains NOT MEASURED; physical host/device QA remains NOT VERIFIED; Stage 1–7 certification is not claimed.
+
+
+## 4. Post-merge update — checklist item 6 closed on fork candidate
+
+The provider fault-isolation fix is now merged and post-merge green:
+- PR [#6](https://github.com/saxaravgl-creator/2esds/pull/6), squash commit `6ba0df66ef4193845039bb16a127be49e0082f85`.
+- Pre-merge CI [48933174863](https://github.com/saxaravgl-creator/2esds/actions/runs/48933174863) and Package [48933174834](https://github.com/saxaravgl-creator/2esds/actions/runs/48933174834): SUCCESS on exact PR HEAD `d32f8aef...`, 99 files / 1,105 tests.
+- Post-merge CI [48933375714](https://github.com/saxaravgl-creator/2esds/actions/runs/48933375714) and Package [48933375748](https://github.com/saxaravgl-creator/2esds/actions/runs/48933375748): SUCCESS on merge SHA `6ba0df...`, 99 files / 1,105 tests; package 0.1.3 and all checksum/ZIP checks passed.
+
+**Checklist item 6: PASS ON ISOLATED FORK CANDIDATE. W1B-FIND-012 CLOSED for this candidate.** A thrown provider validator now generates a layer-scoped diagnostic and skip action, while validation proceeds to the healthy core provider. This is not an upstream merge or Stage 1–7 certification.
+
+Updated item verdicts: 2 PASS on fork candidate; 6 PASS on fork candidate; 1, 3, 4, 5 PARTIAL; 7 OPEN (FIND-011); 8 owner ADR-002 status reconciled. FIND-010 remains OPEN pending API compatibility decision.
