@@ -1348,3 +1348,33 @@ All Stage 3 requirement rows remain NOT VERIFIED at the implementation level; fo
 | S3-ADR-MISSING-008 | Stage 3 / Effects | MyFajr/TZ@b010edf recursive tree; MyFajr/2esds@11b0c3b recursive tree | ADR-008 is referenced by the effect Registry contract and ADR-017 but no ADR-008 file was found in the inspected product decision directory or TZ tree. | SOURCE COMPLETENESS BLOCKER | N/A — referenced normative source not found | N/A — domain contract; no direct UI surface | N/A — no direct Action ID | EffectProvider / LayerDescriptor / EffectBudget / RenderPlan | N/A until authoritative source is located | Full tree scans found no Stage 3 specification path or ADR-007/008/009 documents; available ADR-017 references them. | BLOCKED | W1B-FIND-005 | Locate authoritative copies before claiming complete source reconciliation; do not reconstruct missing ADRs from references in ADR-017. | The basis/acceptance of the referenced Stage 3 contract cannot be fully audited without the original source documents. |
 | S3-ADR-MISSING-009 | Stage 3 / Effects | MyFajr/TZ@b010edf recursive tree; MyFajr/2esds@11b0c3b recursive tree | ADR-009 is the cited baseline for measurable effect budgets and fallback policy, but no ADR-009 file was found in the inspected product decision directory or TZ tree. | SOURCE COMPLETENESS BLOCKER | N/A — referenced normative source not found | N/A — domain contract; no direct UI surface | N/A — no direct Action ID | EffectProvider / LayerDescriptor / EffectBudget / RenderPlan | N/A until authoritative source is located | Full tree scans found no Stage 3 specification path or ADR-007/008/009 documents; available ADR-017 references them. | BLOCKED | W1B-FIND-005 | Locate authoritative copies before claiming complete source reconciliation; do not reconstruct missing ADRs from references in ADR-017. | The basis/acceptance of the referenced Stage 3 contract cannot be fully audited without the original source documents. |
 | S3-PERF-UNMEASURED-01 | Stage 3 / Effects | MyFajr/TZ/2ESDS/INTEGRATION_AUDIT/DETAILED_STAGE_AUDITS/STAGE_3_AUDIT_2026-12-06.md#L75-L81; MyFajr/2esds/docs/architecture/decisions/017-effect-budget-adr009-alignment.md#L17-L50 | The historical Stage 3 audit explicitly records effect-composition performance as NOT MEASURED; accepted static device budgets (Desktop 8 layers/24 cost units; Android 5/16) are policy defaults, not measured CPU/paint/render performance. | ACCEPTED ADR-017 + HISTORICAL RESIDUAL | src/core/effects/runtime.ts DEVICE_EFFECT_BUDGETS | N/A — domain contract; no direct UI surface | N/A — no direct Action ID | EffectProvider / LayerDescriptor / EffectBudget / RenderPlan | No device/host benchmark artifact was identified in the inspected Stage 3 source set | Canonical product baseline MyFajr/2esds@11b0c3b683bafc0e26bb9038f0539a0cc0334743; CI 48545220330 is baseline-only evidence. | NOT MEASURED | W1B-FIND-006 | Preserve ADR-017 static defaults as accepted policy; do not claim performance benchmark or runtime cost measurements. | Add repeatable Desktop/Android effect-composition performance measurements when those devices/hosts are available and within owner scope. |
+
+
+---
+
+## 10.5 Stage 3 source recovery and authority correction — 2026-12-12
+
+The earlier W1B-FIND-005 search covered `MyFajr/TZ:main` and the canonical product tree, but not every documentation branch. A subsequent complete recursive scan of all 19 TZ branches (all `truncated=false`) recovered the Stage 3 primary/extension specifications and ADR-007/008/009 on:
+
+- Branch: `docs/phase-3-effects-builder-spec`
+- HEAD: `3f26ecb5358dcda1c16b8386def90830ef7dd0a4`
+- Root tree: `56f57e2e1800a3dfe8f75af399e865fcba85a279` (66 entries)
+- Compare with TZ `main@b010edfcd117493e09badc695345295bafbff60e`: 15 ahead / 631 behind; merge base `60c47ae3fa90854995b0a16458a8b13bd99a35ef`.
+- No PR was found for this branch. Product `docs/phase-4/owner-decisions.md` D1 still asks whether this branch is the approved normative Stage 3 extension contract. The candidate branch README says owner review and explicit acceptance are the next gate.
+
+**Corrected interpretation of W1B-FIND-005:** the documents are not absent from GitHub; they are absent from the current TZ `main` and canonical product trees and live on a divergent historical documentation branch. Source discovery is therefore recovered, but normative authority remains **BLOCKED / OWNER D1 OPEN**. Do not copy candidate-branch accepted labels into current product acceptance without reconciling D1.
+
+Candidate-source atomization was published separately and is excluded from the current normative total of 6,410 rows:
+- Stage 3 primary specification: 899 atoms; readback blob `7cd2f8830e1b0304c65879ee34598f978be69445`.
+- Stage 3 Extension specification: 624 atoms; readback blob `1d5c72b00a0109179343ce70f6879d21fe7c4aa6`.
+- ADR/acceptance contracts: 125 atoms; readback blob `3c02045803ce6ddb1aa768768590c8e46c81277c`.
+- Schema/visual contracts: 349 atoms; readback blob `dfdf72cb2418807e8a76ce89a63baf463c56f99e`.
+- Candidate subtotal: **1,997 atoms**, all NOT VERIFIED at implementation level; not counted in 6,410.
+
+Detailed source and authority record: [W1-B Stage 3 source recovery and implementation findings](2ESDS_W1_B_STAGE3_SOURCE_RECOVERY_AND_IMPLEMENTATION_FINDINGS_2026-12-12.md).
+
+**Product-code correction separately proposed:** the final-over-budget-layer defect in `applyEffectBudget` was fixed and regression-tested in fork Draft PR [#5](https://github.com/saxaravgl-creator/2esds/pull/5), base exact `11b0c3b`, head `690a5347558de8774c3969a9f2f9e87073c40708`. Exact-head CI run `48932090193` and Package run `48932090182` both SUCCESS. PR is OPEN / DRAFT / NOT MERGED; no official upstream change is claimed.
+
+**W1B-FIND-010 (P2 OPEN / authority-dependent):** candidate ADR-008 requires unsupported major provider API versions and unsupported effect-type capabilities to be rejected or handled by fallback. At baseline `11b0c3b`, `EffectProvider` declares `apiVersion` and `capabilities`, but `EffectRegistry.validateLayers` appears to check provider presence and invoke `validate(params)` without enforcing major-version compatibility or `layer.effectType` membership. The render-plan adapter capability check is by provider ID. Exact code blobs: `registry.ts@73f66ddd402417ef28827a85bf433ec15023fbbc`; `build-render-plan.ts@748789a03a85dc61dd5c3080aed35c1b7b6a60f3`. Current tests lack explicit unsupported-major/capability-mismatch cases. No implementation change made pending D1/source authority.
+
+Performance remains NOT MEASURED; host/device and accessibility evidence remain separate from CI. Stage 1–7 certification is not claimed.
