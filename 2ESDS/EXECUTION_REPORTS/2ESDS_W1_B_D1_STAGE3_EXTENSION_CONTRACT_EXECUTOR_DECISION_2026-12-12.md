@@ -53,3 +53,15 @@ The next focused work is to close:
 ## 5. Status
 
 D1 is **resolved for execution by the selected pinned contract**. No branch merge or owner approval claim is made. W1-B remains IN PROGRESS; implementation conformance and Stage 1–7 certification remain open.
+
+
+## 6. Implementation outcome for the pinned D1 contract
+
+The selected pinned contract has now been implemented on the isolated writable-fork delivery candidate and integrated after exact-SHA checks:
+- PR #7 merged as `017b9a3d5759e1dc8dea6d80da7f9fafa33077c9`.
+- CI [48935252047](https://github.com/saxaravgl-creator/2esds/actions/runs/48935252047): SUCCESS, 99 files / 1,109 tests.
+- Package [48935252037](https://github.com/saxaravgl-creator/2esds/actions/runs/48935252037): SUCCESS; package 0.1.3, inventory, reproducibility, five SHA-256 checks, six ZIP entries/integrity.
+- Structured render-plan provider API enforces API major, effect/capability membership, adapter allow-list, safe core primitive conversion, validation by the canonical CSS serializer and explicit fallback diagnostics.
+- Findings W1B-FIND-010 and W1B-FIND-011 are closed on the fork candidate. No merge of the historical TZ source branch into TZ main occurred; the original source SHA remains pinned.
+
+This confirms the executor's selected working contract and implementation. It does not constitute a new explicit owner sign-off, full performance benchmark, real host/device acceptance or Stage 1–7 certification. Official upstream remains unchanged.
