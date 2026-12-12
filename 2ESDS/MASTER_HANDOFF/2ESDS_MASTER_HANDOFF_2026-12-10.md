@@ -1281,3 +1281,53 @@ The Stage 3 tranche includes the active Stage 3 checklist, Effect Registry/Runti
 - The historical Stage 3 audit is dated 2026-12-06 and tied to old product SHA `4a1ce1b…`. Its PASS is not current exact-HEAD proof. Its ADR-002 PROPOSED wording is superseded by later acceptance of ADR-002/004.
 
 All implementation rows remain NOT VERIFIED in this source-only atomization tranche; missing source documents are BLOCKED; performance remains NOT MEASURED. No product test/build was run by this tranche. Stage 8 remains out of scope.
+
+
+---
+
+## 30. W1-B — Stage 4 rendering matrix tranche + unified matrix index
+
+**Updated:** 2026-12-12  
+**Stage 4 matrix:** [W1-B Stage 4 Rendering Engine atomic matrix](../EXECUTION_REPORTS/2ESDS_W1_B_ATOMIC_REQUIREMENT_MATRIX_STAGE4_RENDERING_2026-12-12.md)  
+**Stage 4 report commit:** `c1d2c1eef6755552a2e7c7dc081f9bd4421d2d34`  
+**Stage 4 report blob SHA (GitHub readback):** `cc27f4fa34f67282bcd9ef4983c2051163aed5a9`  
+**Matrix index:** [W1-B Atomic Matrix Index](./2ESDS_W1_B_ATOMIC_MATRIX_INDEX_2026-12-12.md)  
+**Index commit:** `c66f71551aed58f736676a4e5e4b371b04378011`  
+**Index blob SHA (GitHub readback):** `941b90292247280d4bf1b4c0f160beb4ed2784ef`
+
+### 30.1 Coverage and row count
+
+The Stage 4 shard contains **390 atomic rows**:
+- 346 list/bullet/numbered atoms from the Stage 4 rendering specification, excluding Effect Registry/Runtime and effect-budget clauses already atomized in the Stage 3 shard.
+- 28 structured table data rows for independent styling state, platform QA, fallback behavior and execution dependencies.
+- 10 historical Stage 4 R-01…R-10 audit crosswalk rows.
+- 6 governance/decision/source-reconciliation rows.
+
+W1-B now has **1,479 rows across Stages 1–4**:
+- Stage 1: 166.
+- Stage 2: 843.
+- Stage 3: 80.
+- Stage 4: 390.
+
+Because the Stage 1–3 shard is very large, the logical matrix is stored as linked shards with a dedicated index. Stable prefixes S1–S4 preserve traceability.
+
+### 30.2 Stage 4 owner acceptance and source reconciliation
+
+- Stage 4 owner acceptance is explicitly recorded in CURRENT_CONTEXT.md. It is not proof of actual Desktop/Android runtime behavior or measured performance.
+- **W1B-FIND-007 (P2 OPEN):** `docs/phase-4/architecture.md` and `docs/phase-4/owner-decisions.md` still contain ADR-002 PROPOSED / parser-CM6 deferred wording. This is superseded by accepted ADR-002 (2026-12-06) and ADR-004 (2026-12-07); stale docs should be refreshed in a later docs-only reconciliation.
+- **W1B-FIND-008:** host/device runtime and performance evidence remain NOT VERIFIED / NOT MEASURED. No real Obsidian host/device session or benchmark was performed by this source-atomization tranche.
+- **W1B-CLARIFICATION-002:** historic G-01 claiming independent Palette/Background apply was impossible is superseded by current exact-baseline optional branches and direct RenderPlan/StylingController tests. It is not being re-opened.
+- Stage 4 depends on unavailable Stage 3 extension/ADR sources referenced by the Stage 4 owner-decision documents; preserve W1B-FIND-005 rather than reconstructing them.
+
+### 30.3 Verification boundary
+
+- Stage 4 specification blob: `308e1490fe189ba60fb3cb720e0f505146dda841`.
+- Canonical product baseline remains `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
+- Product source/test blobs are listed in the Stage 4 matrix shard.
+- No implementation tests were run by this W1-B atomization tranche. Old Stage 4 audit PASS claims at `4a1ce1b…` were not promoted to the current baseline.
+- No product code, product branch, product PR, workflow, tag, release, Obsidian vault, notes, settings or real `data.json` changed. Stage 8 remains out of scope.
+
+### 30.4 W1-B current state
+
+**Stage 1–4 available-source atomization: COMPLETE FOR CURRENT SHARDS.**  
+**W1-B overall Stage 1–7 matrix: IN PROGRESS.** Next: Stage 5 product design/wireframes, Stage 6 normative UI specification, Stage 7 persistence/exchange requirements, then active-task and historical-evidence cross-linking.
