@@ -117,3 +117,21 @@ Candidate ADR-008 states that a provider declares a stable ID, API version, capa
 2. Trace the accepted product ADR-017 slice end-to-end to exact test assertions and current PR evidence.
 3. Build focused registry tests for unsupported major API version and provider capability mismatches once the normative compatibility rule is confirmed.
 4. Continue current exact-SHA code/test mapping for the already-authorized Stage 1–7 requirements; retain honest NOT VERIFIED / NOT MEASURED states.
+
+
+## 9. Additional exact-source rendering gap — custom provider marked applied but silently omitted
+
+**W1B-FIND-011 (P2 OPEN / implementation trace gap; Stage 3 extension details remain authority-pending).**
+
+At canonical product baseline `11b0c3b683bafc0e26bb9038f0539a0cc0334743`:
+
+- `EffectProvider` exposes only `providerId`, `apiVersion`, `capabilities` and `validate(params)`; it has no provider render-plan contribution method. Blob `73f66ddd402417ef28827a85bf433ec15023fbbc`.
+- `build-render-plan.ts` accepts registered providers by provider ID, and places accepted descriptors into `backgroundLayers` with `status: "applied"`. It does not invoke a provider-specific renderer. Blob `748789a03a85dc61dd5c3080aed35c1b7b6a60f3`, lines 195–205 and 244–303.
+- `layerToBackgroundImage` in the CSS engine has hard-coded handling for solid/linear/radial/conic built-in effect types and returns `null` for other types (lines 125–163). The caller silently `continue`s when an image is `null` (lines 169–201), without changing the plan's applied/skipped/degraded/diagnostic state. Blob `7da5905b69bfe855c1dd13ea2390198e82c555b1`.
+- A current render-plan test registers `esds.mesh` and only asserts that the mesh descriptor appears in `plan.backgroundLayers`; it does not assert final CSS emission. `tests/render-plan.test.ts` blob `9ca393d236b159cfe2ac56346586cf72cbd57331`, lines 164–182.
+- The current product fixture for the valid third-party mesh contains an explicit layer-level core radial fallback (blob `b86e99cde5cf27910296929d2790338b8dfa2eab`), but the CSS emission path does not consume that fallback. With another valid base layer present, the base image is emitted and the unsupported mesh layer disappears silently; the top-level fallback branch is not selected because the image list is non-empty.
+
+This is inconsistent with the active Stage 4 implementation specification §11, which requires unknown/unsupported descriptors to be skipped with diagnostics and requires progressive degradation/fallback rather than silent loss. Candidate Stage 3 Extension §11.3 provides a stronger intended model (`createRenderPlan` returning a safe structured plan), but that candidate source is still under D1 authority review.
+
+**Disposition:** keep OPEN; do not make a speculative provider API migration while D1 is unresolved. Next READY engineering step is a focused integration contract/test proving that any layer marked applied either contributes a CSS fragment or is explicitly degraded/skipped with a diagnostic and safe fallback. Use only a trusted built-in render plan; never execute provider code or imported scripts from JSON.
+
