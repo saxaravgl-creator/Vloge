@@ -1424,3 +1424,48 @@ W1-B now contains **5,231 rows across Stages 1–6**:
 **W1-B overall Stage1–7 matrix: IN PROGRESS.** Next: Stage7 persistence, library, import/export, backup/restore, migration, rollback, corruption/fault recovery and security requirements, followed by active execution-task and historical evidence cross-linking.
 
 No product source, product branch, product PR, workflow, tag, release, Obsidian vault, notes, settings or real `data.json` changed. No product tests/builds were run as part of this source-atomization tranche. Stage8 remains out of scope.
+
+
+---
+
+## 33. W1-B — Stage 7 data/library/exchange + legacy persistence crosswalk
+
+**Updated:** 2026-12-12  
+**Stage 7 atomic matrix:** [Stage7 data/library/exchange and legacy persistence crosswalk](../EXECUTION_REPORTS/2ESDS_W1_B_ATOMIC_REQUIREMENT_MATRIX_STAGE7_DATA_LIBRARY_EXCHANGE_2026-12-12.md)  
+**Stage 7 report blob SHA (GitHub readback):** `f0389682edfe07f470916e60685afe5954c8138e`  
+**Unified matrix index:** [W1-B Atomic Matrix Index](./2ESDS_W1_B_ATOMIC_MATRIX_INDEX_2026-12-12.md)  
+**Index blob SHA (GitHub readback):** `050228d3d4d490750302c76f8759158696aa5189`
+
+### 33.1 Taxonomy boundary
+
+The project uses two stage taxonomies:
+- New product UX/UI taxonomy: Stage5 design; Stage6 user-facing UI/use cases; Stage7 data, library and exchange UX.
+- Legacy technical taxonomy: Stage7 persistence engine (schema, repository, archive, backup/restore, migration, rollback, import/export).
+
+The two are related but not identical. Every Stage7 matrix row explicitly marks the taxonomy. The owner-accepted legacy persistence scope (2026-12-06) is not implementation acceptance for the new product UX/data/library Stage7.
+
+### 33.2 Coverage and row count
+
+The Stage7 shard contains **1179 rows**:
+- New product Stage7 product-spec §§18–23: **339** atomic list/table rows.
+- Historical legacy Stage7 task/audit/reports: **822** crosswalk rows.
+- Current canonical product data/storage/library paths: **17** source pointers only; their presence is not proof of a complete user workflow.
+- Two taxonomy/owner-acceptance clarification rows.
+
+The W1-B index now records Stage1–7 as **5,231 + 1179 = 6,410** matrix rows across linked files.
+
+### 33.3 Source precedence and evidence rules
+
+- The primary new-taxonomy Stage7 product source is the owner-accepted `STAGE_5_7_UX_UI_PRODUCT_SPEC.md` §§18–23, blob `a91a413ca96214d7b0fe2650c5b72d4b5df4d42f`.
+- Legacy Stage7 files 01, 24 and the dated external Grok audit/reports are historical technical execution/evidence sources. Their PASS/CLOSED claims must be revalidated against current exact product SHA; they do not certify new-taxonomy Stage7 UX.
+- Legacy owner acceptance for 7.1–7.7 is scoped to the persistence engine taxonomy only. New product Stage7 implementation remains NOT VERIFIED.
+- Stage7 implementation pointers discovered in the canonical W0 product tree are pointers, not requirement acceptance or test results.
+- Required future evidence includes end-to-end UI → Action ID → capability → use case → repository/persistence → reload/readback → truthful feedback, plus import/export, backup/restore, migration, rollback, corruption/fault, cancellation and security corpus evidence.
+- No product tests/builds were run as part of this source-atomization tranche.
+
+### 33.4 W1-B state and boundaries
+
+**Stage7 available-source atomization: COMPLETE FOR CURRENT SHARD.**  
+**W1-B overall source/evidence reconciliation: IN PROGRESS.** Next: atomize/link the active 2026-12-10 execution task and its autonomous continuation supplement, then cross-link historical reports/findings to normative IDs and populate exact implementation/test evidence.
+
+No product source, product branch, product PR, workflow, tag, release, Obsidian vault, notes, settings or real `data.json` changed. Stage8 remains out of scope.
