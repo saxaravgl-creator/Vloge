@@ -144,3 +144,8 @@ Detailed source/authority and implementation checkpoint: [W1-B Stage 3 source re
 3. Keep the recovered Stage 3 Extension candidate rows separate until D1 authority is reconciled; meanwhile test only the portion already anchored by accepted product ADR-017.
 4. Verify registry major-version and capability behavior once the authoritative compatibility contract is settled.
 5. Keep host/device, accessibility and performance evidence separate from CI/synthetic evidence.
+
+
+### 10.3 Additional code-trace finding
+
+- **W1B-FIND-011 (P2 OPEN):** custom provider descriptors can be marked `applied` in RenderPlan, but the CSS emitter only converts built-in effect types and silently drops unrecognized types (`layerToBackgroundImage → null → continue`). The current `esds.mesh` test asserts RenderPlan inclusion but not final CSS emission; its fixture contains a per-layer core radial fallback that is not consumed by the emitter. Detailed anchors and disposition are in the Stage 3 recovery/findings report. Do not redesign the provider API until D1 authority is resolved; next READY step is an integration contract/test for applied-vs-emitted state and diagnostic fallback.
