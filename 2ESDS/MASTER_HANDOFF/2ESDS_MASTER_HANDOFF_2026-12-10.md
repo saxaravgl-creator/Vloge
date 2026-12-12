@@ -1219,3 +1219,38 @@ The product baseline contains 83 explicit rules (32 + 12 + 39) and defaults abse
 **W1-B overall Stage 1–7 matrix: IN PROGRESS.** Remaining: Stage 1, Stage 3, Stage 4, Stage 5 product requirements and all wireframes, full Stage 6 specification, Stage 7 persistence requirements, active Stage 1–7 execution-task atomization, and cross-linking historical findings/evidence.
 
 No product source, product branch, product PR, workflow, tag, release, owner vault, notes, settings or real `data.json` was changed. No implementation tests were run by this W1-B source-atomization operation. Stage 8 remains out of scope.
+
+
+---
+
+## 28. W1-B — Stage 1 foundation atomization tranche
+
+**Updated:** 2026-12-12  
+**Atomic matrix:** [W1-B Stage 1–2 atomic requirements matrix](../EXECUTION_REPORTS/2ESDS_W1_B_ATOMIC_REQUIREMENT_MATRIX_STAGE2_SEMANTIC_2026-12-12.md)  
+**Matrix extension commit:** `ac94b4edc217cb40b85843fa2bcd77211493d1f9`  
+**Matrix blob SHA (GitHub readback):** `7e3813d0d142dad52c5b5a0a10e78cfc14ea7268`
+
+### 28.1 Stage 1 sources and row count
+
+The same W1-B atomic matrix now contains:
+- Stage 2 semantic subsystem: **843 rows** (section 6).
+- Stage 1 foundation/toolchain tranche: **166 rows** (section 9).
+- Combined total: **1,009 atomic rows** across these two source slices.
+
+Stage 1 sources were fetched at exact product baseline `MyFajr/2esds@11b0c3b683bafc0e26bb9038f0539a0cc0334743`: ADR-001; ADR-022; architecture overview; AGENTS.md; testing strategy; package.json; .nvmrc; manifest.json; tsconfig; ESLint, Prettier and Vitest configs; CI/Package workflows; src/main.ts and app lifecycle entry.
+
+### 28.2 Stage 1 source-completeness finding
+
+**W1B-FIND-004 — BLOCKED:** no standalone Stage 1 foundation specification file or dedicated Stage 1 source directory was found in the complete `MyFajr/TZ@b010edf` 2ESDS tree or the inspected product tree. Available current foundation sources include accepted ADR-001, ADR-022, architecture overview, AGENTS and toolchain/configuration. The historical Stage 1 audit is evidence only and does not replace the normative source. The 166 rows atomize the available accepted sources, not an unavailable original Stage 1 specification.
+
+The Stage 1 rows are all `NOT VERIFIED` for implementation conformance; the missing source row is `BLOCKED`. W0 baseline CI PASS is not promoted into individual requirement PASS results. No test/build command was run in this atomization tranche.
+
+### 28.3 Current W1-B scope
+
+**Stage 1 available-source tranche: COMPLETE.**  
+**Stage 2 semantic-source tranche: COMPLETE.**  
+**W1-B overall Stage 1–7 matrix: IN PROGRESS.**
+
+Remaining source families: Stage 3 providers/effects/budgets; Stage 4 rendering; Stage 5 product spec and all wireframes; full Stage 6 specification pack; Stage 7 persistence/import/export/backup requirements; active Stage 1–7 execution-task atomization; and audit/findings/evidence cross-linking.
+
+No product source, product branch, product PR, workflow, tag, release, owner vault, notes, settings or real `data.json` was changed. Stage 8 remains out of scope.
