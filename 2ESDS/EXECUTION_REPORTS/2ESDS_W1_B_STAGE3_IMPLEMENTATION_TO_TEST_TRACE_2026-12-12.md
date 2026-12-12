@@ -61,3 +61,24 @@ The provider fault-isolation fix is now merged and post-merge green:
 **Checklist item 6: PASS ON ISOLATED FORK CANDIDATE. W1B-FIND-012 CLOSED for this candidate.** A thrown provider validator now generates a layer-scoped diagnostic and skip action, while validation proceeds to the healthy core provider. This is not an upstream merge or Stage 1–7 certification.
 
 Updated item verdicts: 2 PASS on fork candidate; 6 PASS on fork candidate; 1, 3, 4, 5 PARTIAL; 7 OPEN (FIND-011); 8 owner ADR-002 status reconciled. FIND-010 remains OPEN pending API compatibility decision.
+
+
+## 5. Post-merge update — provider API and custom rendering contract closed on fork candidate
+
+PR [#7](https://github.com/saxaravgl-creator/2esds/pull/7) was squash-merged at `017b9a3d5759e1dc8dea6d80da7f9fafa33077c9` into the isolated writable-fork delivery branch. It closes the two remaining Stage 3 provider findings on this candidate.
+
+- PR-head CI [48935015369](https://github.com/saxaravgl-creator/2esds/actions/runs/48935015369) and Package [48935015377](https://github.com/saxaravgl-creator/2esds/actions/runs/48935015377): SUCCESS, 99 files / 1,109 tests.
+- Post-merge CI [48935252047](https://github.com/saxaravgl-creator/2esds/actions/runs/48935252047) and Package [48935252037](https://github.com/saxaravgl-creator/2esds/actions/runs/48935252037): SUCCESS on merge SHA `017b9a3`, 99 files / 1,109 tests; package 0.1.3, five SHA-256 checks and six-entry ZIP integrity verified.
+- Artifact [16599967178](https://github.com/saxaravgl-creator/2esds/actions/runs/48935252037/artifacts/16599967178), digest `sha256:45f13534760b4e04470acf640c201d5b5bf3bf20c8075b17e534547d7111fcd9`.
+
+Updated checklist verdicts on the isolated fork candidate:
+- **1 PASS:** known/unknown providers, safe fallback and diagnostic degradation are traced through final CSS.
+- **2 PASS:** deterministic budget and final-layer over-budget correction (PR #5).
+- **3 PARTIAL:** safe serializer, unsafe-output rejection and URL-like payload regression exist; exhaustive adversarial corpus still required.
+- **4 PARTIAL:** API version/capabilities and structured parameters are enforced; exhaustive schema-boundary and normalization corpus still open.
+- **5 PARTIAL:** pure deterministic computation; explicit provider resource/dispose lifecycle contract remains unimplemented/unverified.
+- **6 PASS:** provider validator exceptions are isolated; layer-local diagnostic and independent-provider continuation (PR #6).
+- **7 PASS:** custom provider contributes structured primitives that the final CSS serializer emits; unsupported/unsafe output uses validated fallback and diagnostics (PR #7).
+- **8 SOURCE RECONCILED:** ADR-002 and ADR-004 accepted; no markup grammar change.
+
+**Finding status:** W1B-FIND-010 CLOSED on fork candidate; W1B-FIND-011 CLOSED on fork candidate; W1B-FIND-012 CLOSED on fork candidate. Official upstream remains unchanged. Performance stays NOT MEASURED; physical host/device QA stays NOT VERIFIED. This is not Stage 1–7 certification.
