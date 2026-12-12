@@ -1568,3 +1568,22 @@ Four candidate-source shards were published and read back: Stage 3 master spec 8
 ### 36.4 Current W1-B state and next work
 
 W0, W1-A and previous atomization tranches remain complete. W1-B overall remains IN PROGRESS. Continue exact-SHA implementation/test mapping, starting with the accepted product ADR-017 slice and its focused regression. Keep candidate Stage 3 extension requirements separate pending D1; preserve NOT MEASURED status for effect-composition performance and NOT VERIFIED for host/device/accessibility evidence. Stage 1–7 certification is not claimed. Stage 8, release and tag remain out of scope.
+
+
+---
+
+## 37. W1-B — post-merge confirmation for budget remediation (2026-12-12)
+
+**Detailed Stage 3 report:** [W1-B Stage 3 source recovery and implementation findings](../EXECUTION_REPORTS/2ESDS_W1_B_STAGE3_SOURCE_RECOVERY_AND_IMPLEMENTATION_FINDINGS_2026-12-12.md)  
+**Latest report blob:** `6b4602ae0c163754452ea575959fb695dc83fe23`  
+**Updated W1-B index blob:** `8ecbcac903915f88f4bbba84ef9e103a183212d9`
+
+The earlier Section 36 correctly recorded PR #5 as open at its checkpoint. The status has since advanced:
+- PR [saxaravgl-creator/2esds#5](https://github.com/saxaravgl-creator/2esds/pull/5) is now CLOSED / MERGED (squash).
+- Merge commit: `08e01f61c7b3fcdcc41d6470f270d178ff0824bb`.
+- Target: isolated fork branch `delivery/w1-stage3-budget-base-2026-12-12`, one commit ahead / zero behind the official baseline `11b0c3b`.
+- Post-merge CI [48932692294](https://github.com/saxaravgl-creator/2esds/actions/runs/48932692294): SUCCESS, 98 files / 1,104 tests.
+- Post-merge Package [48932692291](https://github.com/saxaravgl-creator/2esds/actions/runs/48932692291): SUCCESS; 0.1.3 artifact rebuild, checksums and six-entry ZIP integrity verified.
+- Artifact [16599175447](https://github.com/saxaravgl-creator/2esds/actions/runs/48932692291/artifacts/16599175447), archive SHA-256 `f87bbb399640394a79adc7a1e1882ea676223b2c937b92de5d84a2f99aca4813`.
+
+This consolidation is **fork-only**. The official upstream repository and its canonical branch remain unchanged; no release or tag was created. W1B-FIND-010 and W1B-FIND-011 remain OPEN, and W1-B overall remains IN PROGRESS.
