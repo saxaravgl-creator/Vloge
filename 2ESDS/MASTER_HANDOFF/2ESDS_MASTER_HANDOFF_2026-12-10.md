@@ -1469,3 +1469,40 @@ The W1-B index now records Stage1–7 as **5,231 + 1179 = 6,410** matrix rows ac
 **W1-B overall source/evidence reconciliation: IN PROGRESS.** Next: atomize/link the active 2026-12-10 execution task and its autonomous continuation supplement, then cross-link historical reports/findings to normative IDs and populate exact implementation/test evidence.
 
 No product source, product branch, product PR, workflow, tag, release, Obsidian vault, notes, settings or real `data.json` changed. Stage8 remains out of scope.
+
+
+---
+
+## 34. W1-B — active execution task and autonomous continuation crosswalk
+
+**Updated:** 2026-12-12  
+**Control matrix:** [Active Stage1–7 execution task and autonomous continuation](../EXECUTION_REPORTS/2ESDS_W1_B_ATOMIC_MATRIX_ACTIVE_TASK_AND_CONTINUATION_2026-12-12.md)  
+**Control matrix blob SHA (GitHub readback):** `ca4da4bf80dd99bdc847f88b99f1687824a04876`  
+**Updated matrix index:** [W1-B Atomic Matrix Index](./2ESDS_W1_B_ATOMIC_MATRIX_INDEX_2026-12-12.md)  
+**Updated index blob SHA:** `3fad532609d6b93c0469d416eaaccca0e4fe1a15`
+
+### 34.1 Control row accounting
+
+- Active owner-authorized full task 2026-12-10: **597 atoms**.
+- Autonomous recursive execution supplement 2026-12-10: **189 atoms**.
+- Total control/procedure rows: **786**.
+
+These rows are kept separate from the normative product requirement total of 5,231 so operational instructions, owner authority and evidence procedures are not counted as duplicate product requirements.
+
+### 34.2 Execution rules preserved
+
+- The active full task supersedes the older 2026-12-09 operational resume plan. Its autonomous supplement complements it and does not replace primary specifications.
+- Each atom links to S1–S7 requirement namespaces. Product behavior atoms must later resolve to exact stable requirement IDs.
+- The 121 Action IDs require end-to-end user journey trace, not handler-presence-only evidence.
+- Every test/CI/package/artifact claim must bind to an exact product SHA and a real run/log.
+- Owner-only product decisions are not to be changed silently; independent READY work continues.
+- Host/device/runtime/accessibility/performance evidence must retain honest NOT VERIFIED / NOT MEASURED / owner-deferred statuses until actually executed.
+- Every published checkpoint must be re-read from GitHub before reporting success.
+
+### 34.3 Current W1-B state
+
+**Normative source atomization Stage1–7: available-source tranches published; source/evidence reconciliation still IN PROGRESS.**  
+**Active execution mandate crosswalk: PUBLISHED.**  
+Next: cross-link historic audit matrices, findings and execution reports to normative requirement IDs; reconcile contradictions and identify missing source documents; then perform exact-SHA implementation/test trace and stage verdicts.
+
+No product source, product branch, product PR, workflow, tag, release or user data was changed by this crosswalk. Stage8 remains out of scope.
