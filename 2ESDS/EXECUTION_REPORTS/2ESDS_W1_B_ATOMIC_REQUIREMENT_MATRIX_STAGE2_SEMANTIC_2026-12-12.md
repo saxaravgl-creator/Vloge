@@ -1389,3 +1389,19 @@ Performance remains NOT MEASURED; host/device and accessibility evidence remain 
 Summary: check 1 PARTIAL (unknown providers handled, extension support gaps remain); check 2 PASS on isolated fork candidate after PR #5 merge at `08e01f6` (98 files / 1,104 tests and Package PASS); check 3 PARTIAL (security guardrails exist, negative corpus not exhaustive); check 4 PARTIAL (structural validation precedes planning, full provider schemas/normalization not proven); check 5 PARTIAL (pure deterministic core, provider lifecycle/dispose absent); check 6 OPEN / PR #6; check 7 OPEN / FIND-011 custom effect silently absent from final CSS; check 8 current ADR-002 owner status reconciled as accepted, no grammar change.
 
 **W1B-FIND-012 (P2 OPEN / fix in PR #6):** at baseline/fork base `08e01f6`, `EffectRegistry.validateLayers` invokes provider `validate(params)` without an exception boundary. A thrown exception aborts the iteration and prevents later independent providers from being checked. The active Stage 3 checklist explicitly requires that one provider's failure not break other independent providers. Fix + regression test are in [fork PR #6](https://github.com/saxaravgl-creator/2esds/pull/6), head `64685007eb9d91935c94e06eb0f7bc36e91e5d5d`; exact-head CI `48933035174` and Package `48933035183` are running. No PASS is claimed until completion.
+
+
+---
+
+## 10.7 Stage 3 provider contract implementation findings — PR #7 post-merge evidence
+
+The Stage 3 implementation-to-test trace is updated in [W1-B Stage 3 implementation-to-test trace](2ESDS_W1_B_STAGE3_IMPLEMENTATION_TO_TEST_TRACE_2026-12-12.md). The Stage 3 Extension contract is pinned to TZ commit `3f26ecb5358dcda1c16b8386def90830ef7dd0a4` by the D1 executor decision; this is not a new explicit owner sign-off.
+
+- [PR #7](https://github.com/saxaravgl-creator/2esds/pull/7) merged to isolated fork delivery branch at `017b9a3d5759e1dc8dea6d80da7f9fafa33077c9`.
+- PR-head CI/Package: `48935015369` / `48935015377`, SUCCESS, 99 files / 1,109 tests.
+- Post-merge CI [48935252047](https://github.com/saxaravgl-creator/2esds/actions/runs/48935252047) / Package [48935252037](https://github.com/saxaravgl-creator/2esds/actions/runs/48935252037): SUCCESS on exact merge SHA; 99 files / 1,109 tests, package 0.1.3, five checksums and six-entry ZIP integrity.
+- Artifact [16599967178](https://github.com/saxaravgl-creator/2esds/actions/runs/48935252037/artifacts/16599967178), digest `sha256:45f13534760b4e04470acf640c201d5b5bf3bf20c8075b17e534547d7111fcd9`.
+
+**W1B-FIND-010 and W1B-FIND-011 are CLOSED on the isolated fork candidate.** Version/capability/adapter allow-lists are enforced; structured provider contributions are normalized only to safe core primitives; final CSS emission, unsupported/unsafe-output rejection, fallback and diagnostics are regression-tested. W1B-FIND-012 was already closed by PR #6. PR #5–#7 are fork-only; official upstream remains unchanged.
+
+Stage 3 checklist summary: items 1, 2, 6 and 7 PASS on the fork candidate; items 3, 4 and 5 PARTIAL; item 8 source status reconciled. W1-B overall and Stage 1–7 certification remain IN PROGRESS / NOT CERTIFIED. Host/device runtime remains NOT VERIFIED; performance remains NOT MEASURED.
