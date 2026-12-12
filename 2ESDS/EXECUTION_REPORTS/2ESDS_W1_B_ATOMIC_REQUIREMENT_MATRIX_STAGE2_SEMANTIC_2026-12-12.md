@@ -135,6 +135,15 @@ Neither exact path was found in `MyFajr/TZ:main`, in the product baseline tree, 
 
 ADR-002 normative rule 5 requires an unknown ID to remain literal and emit a diagnostic warning. The parser already left it unstyled/literal and emitted `st-markup-unknown-id`, but assigned severity `error`; the existing test checked only the diagnostic code. PR #9 changes this severity to `warning` and asserts it in `parser.test.ts`. No grammar, source text or styling behavior changes. Exact-head CI run `48961292426` PASS: parser.test.ts 22 tests and parser-scope.test.ts 7 tests passed within 99 files / 1,110 tests. Package run `48961292415` remains blocked only by stale `dist/2esds/main.js`; keep package/release acceptance open until an authorized generated-output refresh passes.
 
+### W1B-FIND-006 — parser diagnostics are dropped by Obsidian adapters
+
+**Severity:** P2 / user-facing contract gap.  
+**Status:** PARTIAL — core parser emits diagnostics, but Reading View and Live Preview do not surface them.
+
+`parseSemanticMarkupLine` returns `diagnostics` for unknown IDs and malformed constructs. `src/platform/obsidian/reading-view/semantic-dom.ts` calls the parser but only processes `result.spans`; `src/platform/obsidian/live-preview/semantic-decoration.ts` also iterates only `result.spans`. Neither adapter consumes or routes `result.diagnostics` to the user. Therefore the source remains literal and styling safely degrades, but ADR-002 / general spec v1.2's diagnostic-warning requirement is not fulfilled end-to-end.
+
+**Decision needed in implementation design:** provide a non-spamming diagnostics surface that is deduplicated and scoped to the current note/line, with a clear lifecycle and no source mutation; or obtain an explicit owner decision that parser diagnostics are internal-only. Do not emit a Notice on every parse/re-render. `S2-SEM-SPEC-08` remains PARTIAL until this is resolved and tested across Reading View and Live Preview.
+
 ### W1B-CLARIFICATION-001 — ADR-002 vs ADR-004 supersession
 
 ADR-002 ACCEPTED on 6 Dec fixed the bounded bracketed-span format and native Obsidian Callouts but left per-class scope undecided. ADR-004 ACCEPTED on 7 Dec subsequently fixed all 30 semantic IDs to inline scope and prohibited block st-* semantics / :::. This is a later scope decision, not an unresolved conflict. Host/device evidence remains separate from the decision status.
@@ -1438,7 +1447,7 @@ Stage 3 checklist summary: items 1, 2, 6 and 7 PASS on the fork candidate; items
 - 30/30 registry definitions match catalogue v1.1 for `label`, `whenToUse`, and `whenNotToUse`; no field differences found. `catalog.test.ts` checks local registry structure/groups and non-empty fields, but does not independently compare the external catalogue text. Automated golden-source comparison remains a test-coverage gap.
 - All 30 IDs are represented once in five groups with counts 6/8/4/5/7. Group E order discrepancy is retained in W1B-FIND-001; no code reorder was made.
 - All 435 unique unordered pair statuses in `docs/phase-2/combination-matrix.md` were exhaustively compared with the 83 explicit `rules.ts` entries: **435/435 match; 0 mismatches**. Distribution: 32 ALLOWED, 12 DISALLOWED, 39 CONTEXTUAL, 352 UNDECIDED. The parser-scope test also checks 30×29 directed pair lookups against the rule API. UNDECIDED remains non-automatic; it is not the same as a disallowed error.
-- The 435 `S2-COMB-*` rows are promoted to PASS for matrix-to-code pair-status conformance only. This does not certify every other Stage 2 atom, host runtime or release package.
+- The 435 `S2-COMB-*` rows are PASS for matrix-to-code pair-status conformance only. The 30 `S2-CAT-01..30` rows are PASS after static field-by-field catalogue comparison; the 7 `S2-SEM-SPEC-01..07` rows are PASS for ID immutability, palette separation, fixed ID/group inventory and Markdown boundary contracts. The 41 authoring-only rules/examples are N/A for plugin runtime (the spec explicitly assigns text analysis/class selection to the external AI/user); 30 general-spec table rows are N/A as secondary summaries superseded for exact semantics by catalogue v1.1. `S2-SEM-SPEC-08` is PARTIAL because adapters discard parser diagnostics. Current total: 843 atoms = 472 PASS, 297 NOT VERIFIED, 2 BLOCKED, 41 N/A — OUTSIDE PLUGIN SCOPE, 30 N/A — SECONDARY SUMMARY, 1 PARTIAL. This does not certify host runtime or release packaging.
 
 ### Parser and visual-contract trace
 
@@ -1456,6 +1465,7 @@ Stage 3 checklist summary: items 1, 2, 6 and 7 PASS on the fork candidate; items
 ### Remaining gates
 
 - Recover or replace the two required standalone Stage 2 source documents through an explicit owner decision.
+- Resolve W1B-FIND-006: choose and implement a deduplicated, non-spamming diagnostics presentation path for Reading View and Live Preview, or obtain an explicit internal-only diagnostics decision.
 - Obtain current-head CI and authorized Package PASS after generated `main.js`, dist mirror, checksums and ZIP are reproducible.
 - Add automated golden comparison for the 30 normative catalogue definitions; the present 30/30 match is a static audit, not a drift-proof test.
 - Resolve/document the Group E source ordering precedence without changing frozen code order implicitly.
