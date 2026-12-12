@@ -1378,3 +1378,14 @@ Detailed source and authority record: [W1-B Stage 3 source recovery and implemen
 **W1B-FIND-010 (P2 OPEN / authority-dependent):** candidate ADR-008 requires unsupported major provider API versions and unsupported effect-type capabilities to be rejected or handled by fallback. At baseline `11b0c3b`, `EffectProvider` declares `apiVersion` and `capabilities`, but `EffectRegistry.validateLayers` appears to check provider presence and invoke `validate(params)` without enforcing major-version compatibility or `layer.effectType` membership. The render-plan adapter capability check is by provider ID. Exact code blobs: `registry.ts@73f66ddd402417ef28827a85bf433ec15023fbbc`; `build-render-plan.ts@748789a03a85dc61dd5c3080aed35c1b7b6a60f3`. Current tests lack explicit unsupported-major/capability-mismatch cases. No implementation change made pending D1/source authority.
 
 Performance remains NOT MEASURED; host/device and accessibility evidence remain separate from CI. Stage 1–7 certification is not claimed.
+
+
+---
+
+## 10.6 Stage 3 checklist implementation-to-test trace — 2026-12-12
+
+[Stage 3 implementation-to-test trace report](2ESDS_W1_B_STAGE3_IMPLEMENTATION_TO_TEST_TRACE_2026-12-12.md), readback blob `5756c7f06ab443666e635a42daaa2bcb0b38f3e2`, records all eight active Stage 3 checklist items with code/test anchors and exact status. It does not change the existing Stage 3 row count or promote candidate Stage 3 Extension atoms into the normative total.
+
+Summary: check 1 PARTIAL (unknown providers handled, extension support gaps remain); check 2 PASS on isolated fork candidate after PR #5 merge at `08e01f6` (98 files / 1,104 tests and Package PASS); check 3 PARTIAL (security guardrails exist, negative corpus not exhaustive); check 4 PARTIAL (structural validation precedes planning, full provider schemas/normalization not proven); check 5 PARTIAL (pure deterministic core, provider lifecycle/dispose absent); check 6 OPEN / PR #6; check 7 OPEN / FIND-011 custom effect silently absent from final CSS; check 8 current ADR-002 owner status reconciled as accepted, no grammar change.
+
+**W1B-FIND-012 (P2 OPEN / fix in PR #6):** at baseline/fork base `08e01f6`, `EffectRegistry.validateLayers` invokes provider `validate(params)` without an exception boundary. A thrown exception aborts the iteration and prevents later independent providers from being checked. The active Stage 3 checklist explicitly requires that one provider's failure not break other independent providers. Fix + regression test are in [fork PR #6](https://github.com/saxaravgl-creator/2esds/pull/6), head `64685007eb9d91935c94e06eb0f7bc36e91e5d5d`; exact-head CI `48933035174` and Package `48933035183` are running. No PASS is claimed until completion.
