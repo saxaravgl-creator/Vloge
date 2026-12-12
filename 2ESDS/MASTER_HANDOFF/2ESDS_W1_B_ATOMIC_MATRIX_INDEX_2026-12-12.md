@@ -166,3 +166,10 @@ The detailed Stage 3 recovery report includes new W1B-FIND-011: custom provider 
 - Checks 1, 3, 4 and 5 are PARTIAL; checks 6 and 7 remain OPEN; check 8 ADR-002 owner status is reconciled as accepted.
 - **W1B-FIND-012 P2 OPEN:** provider.validate exceptions previously escaped and aborted validation of independent layers. Fix + regression test in [PR #6](https://github.com/saxaravgl-creator/2esds/pull/6), head `64685007eb9d91935c94e06eb0f7bc36e91e5d5d`; exact-head CI `48933035174` and Package `48933035183` pending at this checkpoint.
 - Findings W1B-FIND-010, -011 and -012 remain tracked separately; candidate Stage 3 extension authority is still D1-gated.
+
+
+### 10.6 PR #6 post-merge update
+
+**W1B-FIND-012 is CLOSED on the isolated fork delivery candidate.** Draft PR [#6](https://github.com/saxaravgl-creator/2esds/pull/6) was squash-merged at `6ba0df66ef4193845039bb16a127be49e0082f85`. Pre-merge exact-head CI/Package runs `48933174863` / `48933174834` passed (99 files / 1,105 tests). Post-merge CI [48933375714](https://github.com/saxaravgl-creator/2esds/actions/runs/48933375714) and Package [48933375748](https://github.com/saxaravgl-creator/2esds/actions/runs/48933375748) also passed on the merge SHA; 0.1.3 package, checksums and six-entry ZIP integrity verified. Artifact [16598902123](https://github.com/saxaravgl-creator/2esds/actions/runs/48933375748/artifacts/16598902123), SHA-256 `9f231ae83d758d507aedae7b831da658ec80b467bef50a92de370d5ceae5469e`.
+
+Stage 3 trace checklist: budget item 2 and provider fault-isolation item 6 are PASS on the fork candidate; 1, 3, 4, 5 remain PARTIAL; 7 remains OPEN / FIND-011; 8 source status reconciled. FIND-010 remains OPEN. Both PR #5 and #6 are fork-only integrations; the fork delivery branch is now 2 ahead / 0 behind the canonical baseline. Official upstream is unchanged.
