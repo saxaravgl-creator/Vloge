@@ -1609,3 +1609,23 @@ A third concrete issue was found for Stage 3 checklist item 6: a thrown `provide
 - New finding **W1B-FIND-012 (P2 OPEN / fix in PR #6)**.
 
 Findings W1B-FIND-010 (provider API version/capabilities) and W1B-FIND-011 (custom effect silently omitted at CSS emission) remain open pending the Stage 3 extension authority/API decision and a complete integration contract. D1 remains unresolved as a formal owner acceptance gate; no owner-approval claim is made. W1-B remains IN PROGRESS; Stage 1–7 not certified complete.
+
+
+---
+
+## 39. W1-B — PR #6 provider fault isolation closed on fork candidate (2026-12-12)
+
+**Stage 3 implementation trace:** [W1-B Stage 3 implementation-to-test trace](../EXECUTION_REPORTS/2ESDS_W1_B_STAGE3_IMPLEMENTATION_TO_TEST_TRACE_2026-12-12.md)  
+**Stage 3 source/findings report:** [W1-B Stage 3 source recovery and implementation findings](../EXECUTION_REPORTS/2ESDS_W1_B_STAGE3_SOURCE_RECOVERY_AND_IMPLEMENTATION_FINDINGS_2026-12-12.md)
+
+PR [saxaravgl-creator/2esds#6](https://github.com/saxaravgl-creator/2esds/pull/6) is now CLOSED / MERGED by squash into the isolated fork branch `delivery/w1-stage3-budget-base-2026-12-12` at `6ba0df66ef4193845039bb16a127be49e0082f85`.
+
+- Pre-merge CI [48933174863](https://github.com/saxaravgl-creator/2esds/actions/runs/48933174863) / Package [48933174834](https://github.com/saxaravgl-creator/2esds/actions/runs/48933174834): SUCCESS on exact PR head `d32f8aef...`, 99 test files / 1,105 tests.
+- Post-merge CI [48933375714](https://github.com/saxaravgl-creator/2esds/actions/runs/48933375714) / Package [48933375748](https://github.com/saxaravgl-creator/2esds/actions/runs/48933375748): SUCCESS on merge SHA `6ba0df...`, 99 test files / 1,105 tests; 0.1.3 package, SHA-256 checks and six-entry ZIP verified.
+- Artifact [16598902123](https://github.com/saxaravgl-creator/2esds/actions/runs/48933375748/artifacts/16598902123), archive digest `sha256:9f231ae83d758d507aedae7b831da658ec80b467bef50a92de370d5ceae5469e`.
+
+W1B-FIND-012 is CLOSED on this fork candidate. The Stage 3 provider validation loop now isolates an unexpected provider validator exception, emits a local diagnostic, skips that layer and continues with subsequent independent providers. Checklist item 6 is PASS on this fork candidate.
+
+The isolated fork delivery branch is two commits ahead / zero behind official baseline `11b0c3b`. PR #5 and #6 remain fork-only integrations. Canonical upstream `MyFajr/2esds` remains unchanged; no release or tag was created.
+
+W1B-FIND-010 (provider API-version/capability enforcement) and W1B-FIND-011 (custom effect rendered-output/fallback honesty) remain OPEN. W1-B remains IN PROGRESS; Stage 1–7 are not certified complete.
