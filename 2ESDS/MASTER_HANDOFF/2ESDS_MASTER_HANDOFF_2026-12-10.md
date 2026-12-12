@@ -1198,513 +1198,68 @@ Every available atom is assigned a stable requirement ID, a source path/line, ow
 
 ### 27.2 Pair matrix and current baseline references
 
-The accepted Stage 2 pair matrix was structurally read and parsed as 435 distinct unordered pairs, with no duplicate pair rows or self-pairs:
-- 32 ALLOWED;
-- 12 DISALLOWED;
-- 39 CONTEXTUAL;
-- 352 UNDECIDED.
-
-The product baseline contains 83 explicit rules (32 + 12 + 39) and defaults absent pairs to UNDECIDED. Existing tests pin 83 unique rules and iterate over all 435 unordered pairs. These are source/test mappings, not claims that this W1-B operation reran the tests or independently verified every behavior.
-
-### 27.3 Open findings discovered during source reconciliation
-
-- **W1B-FIND-001 (P2, OPEN):** approved TZ catalog v1.1 / Stage 2 Master Task list Group E order as `st-ex, st-wa, st-qu, st-td, st-rs, st-ev, st-su`; product `ids.ts`, registry and local golden test instead use `st-ex, st-wa, st-qu, st-su, st-rs, st-ev, st-td`. No silent reorder was made. Authority/order must be reconciled before a focused code/docs/test change.
-- **W1B-FIND-002 (P2, OPEN):** product-local `docs/phase-2/semantic-catalog.md` still contains stale ADR-002 PROPOSED / scope-undecided text and old open-question wording. The 2026-12-09 WORKLOG reconciliation and accepted ADR-002/004 supersede those claims; the stale catalog page itself remains to be refreshed.
-- **W1B-FIND-003 (BLOCKED):** the Stage 2 Master Task explicitly requires the original detailed Stage 2 specification and the independent Stage 2 Gate 0–13 audit specification, but neither file exists in the inspected full TZ/main recursive tree or product `docs/phase-2/`. Do not reconstruct missing normative content from memory; keep source-completeness blocked until authoritative copies are found.
-- **W1B-CLARIFICATION-001:** ADR-002 ACCEPTED (2026-12-06) fixed the bounded bracketed-span format; ADR-004 ACCEPTED (2026-12-07) later fixed inline scope for all 30 IDs. This is a chronological supersession, not an unresolved conflict. Host/device QA remains separate and NOT VERIFIED / owner-gated.
-
-### 27.4 W1-B status and boundaries
-
-**W1-B Stage 2 source atomization: COMPLETE FOR THIS TRANCHE.**  
-**W1-B overall Stage 1–7 matrix: IN PROGRESS.** Remaining: Stage 1, Stage 3, Stage 4, Stage 5 product requirements and all wireframes, full Stage 6 specification, Stage 7 persistence requirements, active Stage 1–7 execution-task atomization, and cross-linking historical findings/evidence.
-
-No product source, product branch, product PR, workflow, tag, release, owner vault, notes, settings or real `data.json` was changed. No implementation tests were run by this W1-B source-atomization operation. Stage 8 remains out of scope.
-
-
 ---
 
-## 28. W1-B — Stage 1 foundation atomization tranche
+## 15. W1-B2 checkpoint — Stage 2 source recovery and implementation trace (2026-12-12)
 
-**Updated:** 2026-12-12  
-**Atomic matrix:** [W1-B Stage 1–2 atomic requirements matrix](../EXECUTION_REPORTS/2ESDS_W1_B_ATOMIC_REQUIREMENT_MATRIX_STAGE2_SEMANTIC_2026-12-12.md)  
-**Matrix extension commit:** `ac94b4edc217cb40b85843fa2bcd77211493d1f9`  
-**Matrix blob SHA (GitHub readback):** `7e3813d0d142dad52c5b5a0a10e78cfc14ea7268`
+**Overall status: IN PROGRESS. W1-B2 is not complete; Stage 2 is not accepted.** This addendum records the exact resume point and corrects the earlier source-discovery statement. It supplements the W1-B matrix index and does not replace the atomic matrix or source documents.
 
-### 28.1 Stage 1 sources and row count
+### 15.1 Stage 2 source discovery — correction
 
-The same W1-B atomic matrix now contains:
-- Stage 2 semantic subsystem: **843 rows** (section 6).
-- Stage 1 foundation/toolchain tranche: **166 rows** (section 9).
-- Combined total: **1,009 atomic rows** across these two source slices.
+A recursive inspection of the discoverable branches in `MyFajr/TZ` found:
 
-Stage 1 sources were fetched at exact product baseline `MyFajr/2esds@11b0c3b683bafc0e26bb9038f0539a0cc0334743`: ADR-001; ADR-022; architecture overview; AGENTS.md; testing strategy; package.json; .nvmrc; manifest.json; tsconfig; ESLint, Prettier and Vitest configs; CI/Package workflows; src/main.ts and app lifecycle entry.
+- `2ESDS_Каталог_семантических_классов_v1.1_утверждённые_определения.md` — the v1.1 semantic catalogue exists on `main` and several historical branches.
+- `2ESDS_ТЗ_семантические_классы_и_визуальная_система.md` — a broader semantic-classes and visual-system specification exists on `main`.
+- A separate detailed Stage 2 specification and a standalone independent-audit specification have not yet been located under the exact expected names.
 
-### 28.2 Stage 1 source-completeness finding
+This corrects the earlier statement that the v1.1 catalogue itself was missing. **File existence/name alone does not establish current owner approval or normative precedence.** The catalogue's commit history, PR/merge provenance, owner decision references, status on `main`, and relationship to the broader specification and accepted ADRs still require verification. Therefore the source-authority gap is not declared closed.
 
-**W1B-FIND-004 — BLOCKED:** no standalone Stage 1 foundation specification file or dedicated Stage 1 source directory was found in the complete `MyFajr/TZ@b010edf` 2ESDS tree or the inspected product tree. Available current foundation sources include accepted ADR-001, ADR-022, architecture overview, AGENTS and toolchain/configuration. The historical Stage 1 audit is evidence only and does not replace the normative source. The 166 rows atomize the available accepted sources, not an unavailable original Stage 1 specification.
+### 15.2 Current code candidate and files inspected
 
-The Stage 1 rows are all `NOT VERIFIED` for implementation conformance; the missing source row is `BLOCKED`. W0 baseline CI PASS is not promoted into individual requirement PASS results. No test/build command was run in this atomization tranche.
+The current fork candidate used for the initial Stage 2 trace is:
 
-### 28.3 Current W1-B scope
+- Repository: `saxaravgl-creator/2esds`
+- Branch: `fix/vitest-no-empty-suite-2026-12-12`
+- Exact HEAD observed: `92bef59fa517c56c72189efab57fbcd998876492`
+- Related product PR #8 remains OPEN / DRAFT; no Stage 2 merge or release was performed.
 
-**Stage 1 available-source tranche: COMPLETE.**  
-**Stage 2 semantic-source tranche: COMPLETE.**  
-**W1-B overall Stage 1–7 matrix: IN PROGRESS.**
+Files inspected at that candidate:
 
-Remaining source families: Stage 3 providers/effects/budgets; Stage 4 rendering; Stage 5 product spec and all wireframes; full Stage 6 specification pack; Stage 7 persistence/import/export/backup requirements; active Stage 1–7 execution-task atomization; and audit/findings/evidence cross-linking.
+- Core: `src/core/semantic-classes/ids.ts`, `groups.ts`, `registry.ts`, `rules.ts`, `validation.ts`, `types.ts`, `index.ts`.
+- Tests: `tests/unit/semantic-classes/catalog.test.ts`, `api.test.ts`, `combination-rules.test.ts`, `validation.test.ts`, `all-ids-visual-contract.test.ts`.
+- Docs: `docs/phase-2/semantic-catalog.md`, `combination-matrix.md`, `baseline.md`, `WORKLOG.md`.
+- ADR: `docs/architecture/decisions/002-semantic-markup-format.md`.
 
-No product source, product branch, product PR, workflow, tag, release, owner vault, notes, settings or real `data.json` was changed. Stage 8 remains out of scope.
+This is a file-inspection checkpoint only. The complete line-by-line comparison of all 30 IDs/definitions, five groups and their order, registry/API, combination policy, validation and visual contracts has **not** been completed. No Stage 2-specific test run is claimed here. The green CI/Package evidence for PR #8 is not a per-requirement Stage 2 PASS.
 
+### 15.3 Unresolved verification items
 
----
+1. Establish catalogue v1.1 provenance and current owner-accepted authority.
+2. Reconcile catalogue definitions and all 30 IDs with the current code.
+3. Verify five group memberships and exact ordering against the authoritative source.
+4. Verify registry integrity, public API, rules and validation behavior.
+5. Compare the full combination matrix, including ALLOWED, DISALLOWED, CONTEXTUAL and UNDECIDED handling.
+6. Verify visual contracts and the completeness/meaning of their tests.
+7. Determine whether the separate Stage 2 specification and independent-audit specification are mandatory missing inputs or have been superseded by explicitly accepted sources.
+8. Update the existing Stage 2 findings/matrix only when the evidence supports a status change. Do not create duplicate matrices or silently change atom totals/statuses.
 
-## 29. W1-B — Stage 3 effects/providers/budget atomization tranche
+No Stage 2 atom is promoted to PASS/CLOSED by this checkpoint. The prior finding about missing Stage 2 sources remains open pending provenance/authority reconciliation; its wording must distinguish the now-found catalogue/general specification from the still-unlocated standalone documents.
 
-**Updated:** 2026-12-12  
-**Atomic matrix (Stage 1–3 current shard):** [W1-B atomic requirements matrix](../EXECUTION_REPORTS/2ESDS_W1_B_ATOMIC_REQUIREMENT_MATRIX_STAGE2_SEMANTIC_2026-12-12.md)  
-**Matrix extension commit:** `879fc2968be8bd2423b055ade53c3927b25f092e`  
-**Matrix blob SHA (GitHub readback):** `9688c6ab01adbf76e3fac7902385d06176cb0f0b`
+### 15.4 Next execution sequence
 
-### 29.1 Coverage and row count
+1. Inspect commit history, branches, PR/merge records and owner-decision/ADR references for the v1.1 catalogue and the general semantic/visual specification.
+2. Establish the authoritative Stage 2 source baseline, or explicitly retain an authority gate if approval cannot be proven.
+3. Complete the 30-ID, five-group and combination/visual contract comparison against the exact code candidate.
+4. Map every applicable Stage 2 atomic requirement to implementation symbols, user-visible behavior where applicable, exact tests and evidence.
+5. Record confirmed mismatches in the existing findings register; implement only confirmed in-scope defects on an isolated fork branch.
+6. Run targeted Stage 2 tests, then CI and Package on one identical exact HEAD; inspect the actual jobs and logs before assigning PASS.
 
-The Stage 1–3 matrix shard now contains **1,089 atomic rows**:
-- Stage 1 foundation/toolchain: 166.
-- Stage 2 semantic subsystem: 843.
-- Stage 3 effects/providers/budget: 80.
+### 15.5 Project boundaries at this checkpoint
 
-The Stage 3 tranche includes the active Stage 3 checklist, Effect Registry/Runtime and security clauses in the Stage 4 implementation specification, effect-specific validator criteria, accepted ADR-017 budget decisions, direct effect-budget test names, current positive/negative fixture references and historical Stage 3 audit crosswalk rows.
+- W1-B2 remains IN PROGRESS; no block closure is claimed.
+- Official `MyFajr/2esds` was not modified.
+- No Stage 2 PR merge, upstream merge, release or tag was performed.
+- No real Obsidian Desktop/Android runtime or physical-device result is claimed.
+- The canonical W1-B matrix, findings and existing reports remain the record; this addendum provides the resume point in the MASTER HANDOFF.
 
-### 29.2 Source and evidence gaps
-
-- **W1B-FIND-005 (BLOCKED):** a standalone Stage 3 primary specification and ADR-007/ADR-008/ADR-009 files were not found in the complete inspected TZ/main or product baseline trees. ADR-017 exists and is ACCEPTED, but it references the missing ADRs. Use available Stage 4 §11 and ADR-017 as partial sources only; do not reconstruct missing normative text.
-- **W1B-FIND-006 (NOT MEASURED):** historical Stage 3 audit evidence explicitly leaves real effect-composition performance unmeasured. ADR-017's default budgets (Desktop 8 layers/24 cost units; Android 5 layers/16 cost units) are accepted policy defaults and measurable cost heuristics, not physical CPU/paint/render benchmarks.
-- The historical Stage 3 audit is dated 2026-12-06 and tied to old product SHA `4a1ce1b…`. Its PASS is not current exact-HEAD proof. Its ADR-002 PROPOSED wording is superseded by later acceptance of ADR-002/004.
-
-All implementation rows remain NOT VERIFIED in this source-only atomization tranche; missing source documents are BLOCKED; performance remains NOT MEASURED. No product test/build was run by this tranche. Stage 8 remains out of scope.
-
-
----
-
-## 30. W1-B — Stage 4 rendering matrix tranche + unified matrix index
-
-**Updated:** 2026-12-12  
-**Stage 4 matrix:** [W1-B Stage 4 Rendering Engine atomic matrix](../EXECUTION_REPORTS/2ESDS_W1_B_ATOMIC_REQUIREMENT_MATRIX_STAGE4_RENDERING_2026-12-12.md)  
-**Stage 4 report commit:** `c1d2c1eef6755552a2e7c7dc081f9bd4421d2d34`  
-**Stage 4 report blob SHA (GitHub readback):** `cc27f4fa34f67282bcd9ef4983c2051163aed5a9`  
-**Matrix index:** [W1-B Atomic Matrix Index](./2ESDS_W1_B_ATOMIC_MATRIX_INDEX_2026-12-12.md)  
-**Index commit:** `c66f71551aed58f736676a4e5e4b371b04378011`  
-**Index blob SHA (GitHub readback):** `941b90292247280d4bf1b4c0f160beb4ed2784ef`
-
-### 30.1 Coverage and row count
-
-The Stage 4 shard contains **390 atomic rows**:
-- 346 list/bullet/numbered atoms from the Stage 4 rendering specification, excluding Effect Registry/Runtime and effect-budget clauses already atomized in the Stage 3 shard.
-- 28 structured table data rows for independent styling state, platform QA, fallback behavior and execution dependencies.
-- 10 historical Stage 4 R-01…R-10 audit crosswalk rows.
-- 6 governance/decision/source-reconciliation rows.
-
-W1-B now has **1,479 rows across Stages 1–4**:
-- Stage 1: 166.
-- Stage 2: 843.
-- Stage 3: 80.
-- Stage 4: 390.
-
-Because the Stage 1–3 shard is very large, the logical matrix is stored as linked shards with a dedicated index. Stable prefixes S1–S4 preserve traceability.
-
-### 30.2 Stage 4 owner acceptance and source reconciliation
-
-- Stage 4 owner acceptance is explicitly recorded in CURRENT_CONTEXT.md. It is not proof of actual Desktop/Android runtime behavior or measured performance.
-- **W1B-FIND-007 (P2 OPEN):** `docs/phase-4/architecture.md` and `docs/phase-4/owner-decisions.md` still contain ADR-002 PROPOSED / parser-CM6 deferred wording. This is superseded by accepted ADR-002 (2026-12-06) and ADR-004 (2026-12-07); stale docs should be refreshed in a later docs-only reconciliation.
-- **W1B-FIND-008:** host/device runtime and performance evidence remain NOT VERIFIED / NOT MEASURED. No real Obsidian host/device session or benchmark was performed by this source-atomization tranche.
-- **W1B-CLARIFICATION-002:** historic G-01 claiming independent Palette/Background apply was impossible is superseded by current exact-baseline optional branches and direct RenderPlan/StylingController tests. It is not being re-opened.
-- Stage 4 depends on unavailable Stage 3 extension/ADR sources referenced by the Stage 4 owner-decision documents; preserve W1B-FIND-005 rather than reconstructing them.
-
-### 30.3 Verification boundary
-
-- Stage 4 specification blob: `308e1490fe189ba60fb3cb720e0f505146dda841`.
-- Canonical product baseline remains `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
-- Product source/test blobs are listed in the Stage 4 matrix shard.
-- No implementation tests were run by this W1-B atomization tranche. Old Stage 4 audit PASS claims at `4a1ce1b…` were not promoted to the current baseline.
-- No product code, product branch, product PR, workflow, tag, release, Obsidian vault, notes, settings or real `data.json` changed. Stage 8 remains out of scope.
-
-### 30.4 W1-B current state
-
-**Stage 1–4 available-source atomization: COMPLETE FOR CURRENT SHARDS.**  
-**W1-B overall Stage 1–7 matrix: IN PROGRESS.** Next: Stage 5 product design/wireframes, Stage 6 normative UI specification, Stage 7 persistence/exchange requirements, then active-task and historical-evidence cross-linking.
-
-
----
-
-## 31. W1-B — Stage 5 product design, wireframes, Action IDs and interaction contracts
-
-**Updated:** 2026-12-12  
-**Unified matrix index:** [W1-B Atomic Matrix Index](./2ESDS_W1_B_ATOMIC_MATRIX_INDEX_2026-12-12.md)  
-**Index update commit:** `d76e5f6a7cbd7dbc5ed6f73538444810d146303b`  
-**Index blob SHA (GitHub readback):** `e96a171c3eb805a3738db73c69ba4d6628594b27`
-
-### 31.1 Published Stage 5 shards
-
-1. **Owner-accepted Stage 5–7 UX/UI product spec and Appendices A–D:** [Stage5 product-spec atomic shard](../EXECUTION_REPORTS/2ESDS_W1_B_ATOMIC_REQUIREMENT_MATRIX_STAGE5_PRODUCT_SPEC_2026-12-12.md) — **1,463 rows**; blob `53c30aeb2c400d3f75c24b5b766ea445e7cc640d`.
-2. **Stage 5.1–5.5 and all five SVG wireframes:** [Stage5 design artefacts/wireframes shard](../EXECUTION_REPORTS/2ESDS_W1_B_ATOMIC_REQUIREMENT_MATRIX_STAGE5_DESIGN_ARTIFACTS_2026-12-12.md) — **832 rows**, including 334 individual SVG text labels plus five wireframe geometry summaries; blob `e9a8aed8f0294f932d58728582e3341f40cb1f60`.
-3. **Stage 5.6–5.8:** [Action IDs, components, interaction contracts and completeness-audit shard](../EXECUTION_REPORTS/2ESDS_W1_B_ATOMIC_REQUIREMENT_MATRIX_STAGE5_ACTIONS_CONTRACTS_2026-12-12.md) — **601 rows**, including all 121 individual Action ID records, component/action catalog rows, typed interaction/data contracts and completeness-audit/gap rows; blob `56520871eecbd4cfe9b2520a04442b2c9792d30e`.
-
-All three files have been read back from GitHub and row counts rechecked.
-
-### 31.2 Matrix totals
-
-W1-B now contains **4,375 atomic rows across Stages 1–5**:
-
-| Stage | Rows |
-|---|---:|
-| Stage 1 foundation/toolchain | 166 |
-| Stage 2 semantic subsystem | 843 |
-| Stage 3 effects/providers/budget | 80 |
-| Stage 4 rendering engine | 390 |
-| Stage 5 product spec, design artefacts, wireframes, actions/contracts/audit | 2,896 |
-| **Total** | **4,375** |
-
-### 31.3 Stage 5 source/decision boundaries
-
-- `STAGE_5_7_UX_UI_PRODUCT_SPEC.md` is OWNER-ACCEPTED / DESIGN BASELINE. It is not proof that Stage 5, Stage 6 or Stage 7 implementation has been accepted or completed.
-- The Stage 5.1 inventory is a historical snapshot; claims about current code, missing functions or implementation gaps must be checked against the live exact product SHA.
-- Five SVG wireframes are static design sources, not runtime screenshots or proof of responsive/touch/accessibility behavior. All 334 visible text nodes were retained as separate design atoms.
-- Stable Action ID presence does not prove a visible user path, capability gating, correct handler, persisted outcome, honest feedback, confirmation/cancel/undo/retry or end-to-end behavior.
-- Per-action visual/icon records remain proposed pending owner review; no blanket icon/presentation acceptance was inferred.
-- G-09 canonical Trash ID + deprecated alias, G-10 typed repository ports and production write gate, and G-11-C per-surface adapter capabilities are preserved as accepted design/owner decisions; Stage6/7 implementation conformance still needs proof.
-- UI token namespace, medium-width layout, UI framework, ZIP library and detailed physical storage design preserve their OPEN/PROPOSED status from the 5.7 decision table.
-- Historical Stage5.8 statements that Stage6/7 were not authorized are dated 2026-12-03 snapshots; the later 2026-12-10 owner-authorized full Stage1–7 task supersedes their operational stop language, but it does not convert Stage5 design acceptance into implementation acceptance.
-
-### 31.4 Current W1-B state and boundaries
-
-**Stage 1–5 available-source atomization: COMPLETE FOR CURRENT SHARDS.**  
-**W1-B overall Stage 1–7 matrix: IN PROGRESS.** Next: Stage6 specification/owner-QA requirements, then Stage7 persistence/exchange requirements, active-task atomization and evidence cross-linking.
-
-No product source, product branch, product PR, workflow, tag, release, Obsidian vault, notes, settings or real `data.json` changed. No product tests/builds were run as part of source atomization. Stage 8 remains out of scope.
-
-
----
-
-## 32. W1-B — Stage 6 normative specification and owner-QA atomization
-
-**Updated:** 2026-12-12  
-**Stage 6 normative matrix:** [Stage6 specification atomic shard](../EXECUTION_REPORTS/2ESDS_W1_B_ATOMIC_REQUIREMENT_MATRIX_STAGE6_SPEC_2026-12-12.md)  
-**Stage 6 owner QA matrix:** [Stage6 owner-QA atomic shard](../EXECUTION_REPORTS/2ESDS_W1_B_ATOMIC_MATRIX_STAGE6_OWNER_QA_2026-12-12.md)  
-**Unified matrix index:** [W1-B Atomic Matrix Index](./2ESDS_W1_B_ATOMIC_MATRIX_INDEX_2026-12-12.md)  
-**Index blob SHA (GitHub readback):** `0ce9327eff4a1de209a784146bf7fd332dbb4595`  
-**Stage 6 normative shard blob SHA:** `2f30522f5f09119185dcd74d123cbeb56d96c20a`  
-**Stage 6 owner-QA shard blob SHA:** `412a66575ee27df137444e9aaa20e4428083cd5c`
-
-### 32.1 Coverage and totals
-
-Stage 6 is represented by **856 atomic rows**:
-- Normative specification pack (README, scope, architecture, contracts, 6.1–6.7, AI execution protocol and research/decisions): **728 rows**.
-- OWNER_QA pack (README, accessibility, Android, Desktop and performance protocol plus Stage6 root README crosswalk): **128 rows**.
-
-W1-B now contains **5,231 rows across Stages 1–6**:
-- Stage 1: 166.
-- Stage 2: 843.
-- Stage 3: 80.
-- Stage 4: 390.
-- Stage 5: 2,896.
-- Stage 6: 856.
-
-### 32.2 Findings and source reconciliation
-
-- **W1B-FIND-009 (P2 OPEN):** Stage6 `00_SCOPE_AND_GOVERNANCE.md` and Stage6 README retain 2026-12-03 procedural wording that implementation/code/branches/PRs were not authorized or that only documentation was permitted. The owner-authorized full Stage1–7 task dated 2026-12-10 supersedes those earlier operational stop statements. It does not remove product-semantic hard constraints, the no-user-data boundary, exact evidence rules or Stage8 exclusion.
-- **W1B-CLARIFICATION-003:** historical Stage6 references to ADR-002 PROPOSED / parser-CM6 blocked are superseded by accepted ADR-002 (2026-12-06) and ADR-004 (2026-12-07).
-- G-04 is OWNER ACCEPTED WITH CONDITIONS for Vanilla TypeScript + native Obsidian API; it is a technology decision, not a blanket implementation QA PASS.
-- G-10 typed repository ports/composition-root and G-11-C per-surface adapter capability decisions remain accepted source decisions, with implementation trace and acceptance evidence still required.
-- The 2026-12-03 research/decision notes are dated inputs; current official documentation must be rechecked for any new/changed standard or technical choice.
-- OWNER_QA README embeds a historical product SHA `48550143d09699f2059ad5811e64d21862952cc6` and CI run `47338805490` with 145 tests. These are historical only and must not be reported as current W0/current product evidence.
-- Owner QA criteria are not completed tests. Actual host/device/accessibility/performance items remain NOT VERIFIED / NOT MEASURED until real runs record exact installed SHA, platform/version and observations.
-
-### 32.3 W1-B status and boundaries
-
-**Stage 6 specification + owner-QA source atomization: COMPLETE FOR CURRENT SHARDS.**  
-**W1-B overall Stage1–7 matrix: IN PROGRESS.** Next: Stage7 persistence, library, import/export, backup/restore, migration, rollback, corruption/fault recovery and security requirements, followed by active execution-task and historical evidence cross-linking.
-
-No product source, product branch, product PR, workflow, tag, release, Obsidian vault, notes, settings or real `data.json` changed. No product tests/builds were run as part of this source-atomization tranche. Stage8 remains out of scope.
-
-
----
-
-## 33. W1-B — Stage 7 data/library/exchange + legacy persistence crosswalk
-
-**Updated:** 2026-12-12  
-**Stage 7 atomic matrix:** [Stage7 data/library/exchange and legacy persistence crosswalk](../EXECUTION_REPORTS/2ESDS_W1_B_ATOMIC_REQUIREMENT_MATRIX_STAGE7_DATA_LIBRARY_EXCHANGE_2026-12-12.md)  
-**Stage 7 report blob SHA (GitHub readback):** `f0389682edfe07f470916e60685afe5954c8138e`  
-**Unified matrix index:** [W1-B Atomic Matrix Index](./2ESDS_W1_B_ATOMIC_MATRIX_INDEX_2026-12-12.md)  
-**Index blob SHA (GitHub readback):** `050228d3d4d490750302c76f8759158696aa5189`
-
-### 33.1 Taxonomy boundary
-
-The project uses two stage taxonomies:
-- New product UX/UI taxonomy: Stage5 design; Stage6 user-facing UI/use cases; Stage7 data, library and exchange UX.
-- Legacy technical taxonomy: Stage7 persistence engine (schema, repository, archive, backup/restore, migration, rollback, import/export).
-
-The two are related but not identical. Every Stage7 matrix row explicitly marks the taxonomy. The owner-accepted legacy persistence scope (2026-12-06) is not implementation acceptance for the new product UX/data/library Stage7.
-
-### 33.2 Coverage and row count
-
-The Stage7 shard contains **1179 rows**:
-- New product Stage7 product-spec §§18–23: **339** atomic list/table rows.
-- Historical legacy Stage7 task/audit/reports: **822** crosswalk rows.
-- Current canonical product data/storage/library paths: **17** source pointers only; their presence is not proof of a complete user workflow.
-- Two taxonomy/owner-acceptance clarification rows.
-
-The W1-B index now records Stage1–7 as **5,231 + 1179 = 6,410** matrix rows across linked files.
-
-### 33.3 Source precedence and evidence rules
-
-- The primary new-taxonomy Stage7 product source is the owner-accepted `STAGE_5_7_UX_UI_PRODUCT_SPEC.md` §§18–23, blob `a91a413ca96214d7b0fe2650c5b72d4b5df4d42f`.
-- Legacy Stage7 files 01, 24 and the dated external Grok audit/reports are historical technical execution/evidence sources. Their PASS/CLOSED claims must be revalidated against current exact product SHA; they do not certify new-taxonomy Stage7 UX.
-- Legacy owner acceptance for 7.1–7.7 is scoped to the persistence engine taxonomy only. New product Stage7 implementation remains NOT VERIFIED.
-- Stage7 implementation pointers discovered in the canonical W0 product tree are pointers, not requirement acceptance or test results.
-- Required future evidence includes end-to-end UI → Action ID → capability → use case → repository/persistence → reload/readback → truthful feedback, plus import/export, backup/restore, migration, rollback, corruption/fault, cancellation and security corpus evidence.
-- No product tests/builds were run as part of this source-atomization tranche.
-
-### 33.4 W1-B state and boundaries
-
-**Stage7 available-source atomization: COMPLETE FOR CURRENT SHARD.**  
-**W1-B overall source/evidence reconciliation: IN PROGRESS.** Next: atomize/link the active 2026-12-10 execution task and its autonomous continuation supplement, then cross-link historical reports/findings to normative IDs and populate exact implementation/test evidence.
-
-No product source, product branch, product PR, workflow, tag, release, Obsidian vault, notes, settings or real `data.json` changed. Stage8 remains out of scope.
-
-
----
-
-## 34. W1-B — active execution task and autonomous continuation crosswalk
-
-**Updated:** 2026-12-12  
-**Control matrix:** [Active Stage1–7 execution task and autonomous continuation](../EXECUTION_REPORTS/2ESDS_W1_B_ATOMIC_MATRIX_ACTIVE_TASK_AND_CONTINUATION_2026-12-12.md)  
-**Control matrix blob SHA (GitHub readback):** `ca4da4bf80dd99bdc847f88b99f1687824a04876`  
-**Updated matrix index:** [W1-B Atomic Matrix Index](./2ESDS_W1_B_ATOMIC_MATRIX_INDEX_2026-12-12.md)  
-**Updated index blob SHA:** `3fad532609d6b93c0469d416eaaccca0e4fe1a15`
-
-### 34.1 Control row accounting
-
-- Active owner-authorized full task 2026-12-10: **597 atoms**.
-- Autonomous recursive execution supplement 2026-12-10: **189 atoms**.
-- Total control/procedure rows: **786**.
-
-These rows are kept separate from the normative product requirement total of 5,231 so operational instructions, owner authority and evidence procedures are not counted as duplicate product requirements.
-
-### 34.2 Execution rules preserved
-
-- The active full task supersedes the older 2026-12-09 operational resume plan. Its autonomous supplement complements it and does not replace primary specifications.
-- Each atom links to S1–S7 requirement namespaces. Product behavior atoms must later resolve to exact stable requirement IDs.
-- The 121 Action IDs require end-to-end user journey trace, not handler-presence-only evidence.
-- Every test/CI/package/artifact claim must bind to an exact product SHA and a real run/log.
-- Owner-only product decisions are not to be changed silently; independent READY work continues.
-- Host/device/runtime/accessibility/performance evidence must retain honest NOT VERIFIED / NOT MEASURED / owner-deferred statuses until actually executed.
-- Every published checkpoint must be re-read from GitHub before reporting success.
-
-### 34.3 Current W1-B state
-
-**Normative source atomization Stage1–7: available-source tranches published; source/evidence reconciliation still IN PROGRESS.**  
-**Active execution mandate crosswalk: PUBLISHED.**  
-Next: cross-link historic audit matrices, findings and execution reports to normative requirement IDs; reconcile contradictions and identify missing source documents; then perform exact-SHA implementation/test trace and stage verdicts.
-
-No product source, product branch, product PR, workflow, tag, release or user data was changed by this crosswalk. Stage8 remains out of scope.
-
-
----
-
-## 35. W1-B — historical findings/evidence crosswalk
-
-**Updated:** 2026-12-12  
-**Evidence crosswalk:** [W1-B historical audit, findings and evidence crosswalk](../EXECUTION_REPORTS/2ESDS_W1_B_EVIDENCE_AND_HISTORICAL_AUDIT_CROSSWALK_2026-12-12.md)  
-**Crosswalk blob SHA (GitHub readback):** `c7bcc63707140315494e4ffe7561115cb023dc1f`  
-**Updated matrix index:** [W1-B Atomic Matrix Index](./2ESDS_W1_B_ATOMIC_MATRIX_INDEX_2026-12-12.md)  
-**Updated index blob SHA:** `ef6aec43aeb879ca841a7fb02b1ce249ba14ac11`
-
-### 35.1 Sources linked
-
-Crosswalk covers Cycle04 atomic traceability matrix, Stage1–7 findings register, historical evidence index, Task27 legacy Stage7 closure, F07 121-Action-ID trace, F09 wireframe re-audit and all seven detailed stage audits.
-
-- Historical/evidence crosswalk rows: **1563**.
-- Active execution task/supplement control rows: **786** (tracked separately).
-- Neither count is included in normative product requirement totals.
-
-### 35.2 Evidence rule
-
-All old PASS/CLOSED/READY/NOT VERIFIED assertions remain bound to the exact SHA/date/test run named by their source. They are not promoted to current W0 product baseline status. The F07 record of 121 canonical Action IDs is dispatcher/registry evidence only and does not prove each visible user journey, capability gate, persistence readback, feedback, confirmation/cancel/undo/retry or accessibility path.
-
-### 35.3 Current W1-B state
-
-The normative shards cover available-source requirements for Stages1–7; separate control and historical evidence crosswalks now connect the active execution mandate and previous audit record to the S1–S7 namespaces. **W1-B source atomization/crosslinking remains IN PROGRESS until contradictions, missing source docs and exact current implementation/test evidence are reconciled.**
-
-No product code, product branch, product PR, workflow, tag, release, owner vault, notes, settings or real `data.json` changed. Stage8 remains out of scope.
-
-
----
-
-## 36. W1-B — Stage 3 source recovery and first exact-SHA remediation (2026-12-12)
-
-**Detailed checkpoint:** [W1-B Stage 3 source recovery and implementation findings](../EXECUTION_REPORTS/2ESDS_W1_B_STAGE3_SOURCE_RECOVERY_AND_IMPLEMENTATION_FINDINGS_2026-12-12.md)  
-**Report blob SHA:** `9eafa9b970e574724b04dc102339256529b33ac4`  
-**Updated Stage 3 matrix blob:** `df51e1d54efdb69cbbfcba1c57b2f46165c40364`  
-**Updated W1-B matrix index blob:** `bfca5cd2988d0aef66d89b6e80dd586b82945645`
-
-### 36.1 Stage 3 source search correction
-
-A complete recursive scan of all 19 `MyFajr/TZ` branches found Stage 3 primary/extension specifications and ADR-007/008/009 on `docs/phase-3-effects-builder-spec` @ `3f26ecb5358dcda1c16b8386def90830ef7dd0a4`, tree `56f57e2e1800a3dfe8f75af399e865fcba85a279` (66 entries; `truncated=false`). The branch is 15 ahead / 631 behind TZ main; merge base `60c47ae3fa90854995b0a16458a8b13bd99a35ef`. No PR exists for it.
-
-This corrects W1B-FIND-005: the sources are recovered from a historical/divergent branch, but the owner D1 authority question remains unresolved. The candidate branch README says owner review and explicit acceptance are still required. No merge or owner-acceptance claim is made.
-
-### 36.2 Candidate atomization, kept separate
-
-Four candidate-source shards were published and read back: Stage 3 master spec 899 atoms; Extension spec 624; ADR/acceptance 125; schema/visual contracts 349. Candidate subtotal **1,997 atoms**. These remain outside the existing normative 6,410 rows until D1 is resolved; all candidate implementation statuses are NOT VERIFIED.
-
-### 36.3 Current product code finding and fix
-
-- Found an over-budget edge case in `applyEffectBudget`: the final remaining layer was retained even when its own cost exceeded `maxCostUnits`.
-- Proposed the fix and regression test in fork Draft PR [#5](https://github.com/saxaravgl-creator/2esds/pull/5).
-- Exact head: `690a5347558de8774c3969a9f2f9e87073c40708`; base `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
-- Exact-head CI `48932090193` and Package `48932090182`: **SUCCESS**.
-- PR remains OPEN / DRAFT / NOT MERGED in the fork. Official upstream product branch is unchanged.
-- New finding W1B-FIND-010 (P2 OPEN): current EffectRegistry declares provider API versions/capabilities but does not appear to enforce unsupported major versions or effectType/capability mismatch. No code change made pending source authority/compatibility policy.
-
-### 36.4 Current W1-B state and next work
-
-W0, W1-A and previous atomization tranches remain complete. W1-B overall remains IN PROGRESS. Continue exact-SHA implementation/test mapping, starting with the accepted product ADR-017 slice and its focused regression. Keep candidate Stage 3 extension requirements separate pending D1; preserve NOT MEASURED status for effect-composition performance and NOT VERIFIED for host/device/accessibility evidence. Stage 1–7 certification is not claimed. Stage 8, release and tag remain out of scope.
-
-
----
-
-## 37. W1-B — post-merge confirmation for budget remediation (2026-12-12)
-
-**Detailed Stage 3 report:** [W1-B Stage 3 source recovery and implementation findings](../EXECUTION_REPORTS/2ESDS_W1_B_STAGE3_SOURCE_RECOVERY_AND_IMPLEMENTATION_FINDINGS_2026-12-12.md)  
-**Latest report blob:** `6b4602ae0c163754452ea575959fb695dc83fe23`  
-**Updated W1-B index blob:** `8ecbcac903915f88f4bbba84ef9e103a183212d9`
-
-The earlier Section 36 correctly recorded PR #5 as open at its checkpoint. The status has since advanced:
-- PR [saxaravgl-creator/2esds#5](https://github.com/saxaravgl-creator/2esds/pull/5) is now CLOSED / MERGED (squash).
-- Merge commit: `08e01f61c7b3fcdcc41d6470f270d178ff0824bb`.
-- Target: isolated fork branch `delivery/w1-stage3-budget-base-2026-12-12`, one commit ahead / zero behind the official baseline `11b0c3b`.
-- Post-merge CI [48932692294](https://github.com/saxaravgl-creator/2esds/actions/runs/48932692294): SUCCESS, 98 files / 1,104 tests.
-- Post-merge Package [48932692291](https://github.com/saxaravgl-creator/2esds/actions/runs/48932692291): SUCCESS; 0.1.3 artifact rebuild, checksums and six-entry ZIP integrity verified.
-- Artifact [16599175447](https://github.com/saxaravgl-creator/2esds/actions/runs/48932692291/artifacts/16599175447), archive SHA-256 `f87bbb399640394a79adc7a1e1882ea676223b2c937b92de5d84a2f99aca4813`.
-
-This consolidation is **fork-only**. The official upstream repository and its canonical branch remain unchanged; no release or tag was created. W1B-FIND-010 and W1B-FIND-011 remain OPEN, and W1-B overall remains IN PROGRESS.
-
-
----
-
-## 38. W1-B — Stage 3 implementation-to-test trace and provider fault isolation (2026-12-12)
-
-**Trace report:** [W1-B Stage 3 implementation-to-test trace](../EXECUTION_REPORTS/2ESDS_W1_B_STAGE3_IMPLEMENTATION_TO_TEST_TRACE_2026-12-12.md)  
-**Trace report blob:** `5756c7f06ab443666e635a42daaa2bcb0b38f3e2`  
-**Updated W1-B matrix shard blob:** `baf838100d99b54031785fb9d89ec406c1674a10`  
-**Updated W1-B index blob:** `892b37b23d5b976b0b7fa1f650a8dfea6c48ecff`
-
-The active Stage 3 checklist is now traced across all eight checks. The budget/fallback portion is PASS on the isolated fork delivery candidate after PR #5 merge at `08e01f6` (post-merge CI and Package PASS; 98 files / 1,104 tests). Unknown-provider behavior and base security guards exist but remain PARTIAL. The registry-to-final-CSS extension path is still OPEN (W1B-FIND-011).
-
-A third concrete issue was found for Stage 3 checklist item 6: a thrown `provider.validate()` previously escaped `EffectRegistry.validateLayers` and stopped the validation loop, so one bad provider could prevent later independent providers from being evaluated. A focused fix adds a layer-scoped `EFFECT_PROVIDER_VALIDATION_FAILED` diagnostic, skips the broken layer and continues the loop; a regression test proves a following core layer is still accepted.
-
-- Draft PR [#6](https://github.com/saxaravgl-creator/2esds/pull/6), fork only.
-- Base: isolated fork delivery commit `08e01f61c7b3fcdcc41d6470f270d178ff0824bb`.
-- Current head: `64685007eb9d91935c94e06eb0f7bc36e91e5d5d`.
-- CI [48933035174](https://github.com/saxaravgl-creator/2esds/actions/runs/48933035174) and Package [48933035183](https://github.com/saxaravgl-creator/2esds/actions/runs/48933035183) were running at checkpoint creation. No PASS or merge is claimed until exact-head completion.
-- New finding **W1B-FIND-012 (P2 OPEN / fix in PR #6)**.
-
-Findings W1B-FIND-010 (provider API version/capabilities) and W1B-FIND-011 (custom effect silently omitted at CSS emission) remain open pending the Stage 3 extension authority/API decision and a complete integration contract. D1 remains unresolved as a formal owner acceptance gate; no owner-approval claim is made. W1-B remains IN PROGRESS; Stage 1–7 not certified complete.
-
-
----
-
-## 39. W1-B — PR #6 provider fault isolation closed on fork candidate (2026-12-12)
-
-**Stage 3 implementation trace:** [W1-B Stage 3 implementation-to-test trace](../EXECUTION_REPORTS/2ESDS_W1_B_STAGE3_IMPLEMENTATION_TO_TEST_TRACE_2026-12-12.md)  
-**Stage 3 source/findings report:** [W1-B Stage 3 source recovery and implementation findings](../EXECUTION_REPORTS/2ESDS_W1_B_STAGE3_SOURCE_RECOVERY_AND_IMPLEMENTATION_FINDINGS_2026-12-12.md)
-
-PR [saxaravgl-creator/2esds#6](https://github.com/saxaravgl-creator/2esds/pull/6) is now CLOSED / MERGED by squash into the isolated fork branch `delivery/w1-stage3-budget-base-2026-12-12` at `6ba0df66ef4193845039bb16a127be49e0082f85`.
-
-- Pre-merge CI [48933174863](https://github.com/saxaravgl-creator/2esds/actions/runs/48933174863) / Package [48933174834](https://github.com/saxaravgl-creator/2esds/actions/runs/48933174834): SUCCESS on exact PR head `d32f8aef...`, 99 test files / 1,105 tests.
-- Post-merge CI [48933375714](https://github.com/saxaravgl-creator/2esds/actions/runs/48933375714) / Package [48933375748](https://github.com/saxaravgl-creator/2esds/actions/runs/48933375748): SUCCESS on merge SHA `6ba0df...`, 99 test files / 1,105 tests; 0.1.3 package, SHA-256 checks and six-entry ZIP verified.
-- Artifact [16598902123](https://github.com/saxaravgl-creator/2esds/actions/runs/48933375748/artifacts/16598902123), archive digest `sha256:9f231ae83d758d507aedae7b831da658ec80b467bef50a92de370d5ceae5469e`.
-
-W1B-FIND-012 is CLOSED on this fork candidate. The Stage 3 provider validation loop now isolates an unexpected provider validator exception, emits a local diagnostic, skips that layer and continues with subsequent independent providers. Checklist item 6 is PASS on this fork candidate.
-
-The isolated fork delivery branch is two commits ahead / zero behind official baseline `11b0c3b`. PR #5 and #6 remain fork-only integrations. Canonical upstream `MyFajr/2esds` remains unchanged; no release or tag was created.
-
-W1B-FIND-010 (provider API-version/capability enforcement) and W1B-FIND-011 (custom effect rendered-output/fallback honesty) remain OPEN. W1-B remains IN PROGRESS; Stage 1–7 are not certified complete.
-
-
----
-
-## 40. W1-B — Stage 3 provider extension contract implemented and post-merge verified (2026-12-12)
-
-**D1 decision:** [executor selection of pinned Stage 3 Extension contract](../EXECUTION_REPORTS/2ESDS_W1_B_D1_STAGE3_EXTENSION_CONTRACT_EXECUTOR_DECISION_2026-12-12.md)  
-**Detailed Stage 3 findings:** [source recovery and implementation findings](../EXECUTION_REPORTS/2ESDS_W1_B_STAGE3_SOURCE_RECOVERY_AND_IMPLEMENTATION_FINDINGS_2026-12-12.md)  
-**Implementation-to-test trace:** [Stage 3 implementation-to-test trace](../EXECUTION_REPORTS/2ESDS_W1_B_STAGE3_IMPLEMENTATION_TO_TEST_TRACE_2026-12-12.md)  
-**Updated W1-B index:** [atomic matrix index](2ESDS_W1_B_ATOMIC_MATRIX_INDEX_2026-12-12.md)
-
-### 40.1 Contract source and decision
-
-Under the owner's previously delegated engineering discretion, D1 was resolved as option A: use the Stage 3 Extension source package pinned to `MyFajr/TZ:docs/phase-3-effects-builder-spec@3f26ecb5358dcda1c16b8386def90830ef7dd0a4`. This is an executor-selected working contract, not a separate new explicit owner sign-off. The historical documentation branch was not merged into TZ main or product upstream.
-
-### 40.2 Implementation and integration
-
-The provider contract now enforces API major compatibility, descriptor API version, supported effect types, required capabilities and adapter provider allow-list. Trusted provider code returns structured contributions only; those are converted to validated `esds.core` primitives and accepted only if the existing safe CSS serializer can emit them. Unsupported/unsafe/empty/throwing output is skipped or degraded with an explicit diagnostic and validated core fallback. Raw CSS and executable provider data are not accepted.
-
-Merged fork-only PRs:
-- [PR #5](https://github.com/saxaravgl-creator/2esds/pull/5), squash `08e01f61c7b3fcdcc41d6470f270d178ff0824bb`: final single layer over budget is dropped; fallback preserved.
-- [PR #6](https://github.com/saxaravgl-creator/2esds/pull/6), squash `6ba0df66ef4193845039bb16a127be49e0082f85`: provider validator exceptions are isolated and do not abort subsequent providers.
-- [PR #7](https://github.com/saxaravgl-creator/2esds/pull/7), squash `017b9a3d5759e1dc8dea6d80da7f9fafa33077c9`: provider API/capability checks, structured safe render contributions, final CSS emission and fallback diagnostics.
-
-### 40.3 Exact-SHA post-merge evidence for PR #7
-
-- CI [48935252047](https://github.com/saxaravgl-creator/2esds/actions/runs/48935252047): SUCCESS, 99/99 test files and 1,109/1,109 tests.
-- Package [48935252037](https://github.com/saxaravgl-creator/2esds/actions/runs/48935252037): SUCCESS; package 0.1.3, manifest/version consistency, inventory, source reproducibility, five SHA-256 checks and six-entry ZIP integrity.
-- Artifact [16599967178](https://github.com/saxaravgl-creator/2esds/actions/runs/48935252037/artifacts/16599967178), archive digest `sha256:45f13534760b4e04470acf640c201d5b5bf3bf20c8075b17e534547d7111fcd9`.
-
-### 40.4 Stage 3 verdict and remaining project boundary
-
-- W1B-FIND-010, -011 and -012 are CLOSED on the isolated fork delivery candidate.
-- Stage 3 checklist items 1, 2, 6 and 7 are PASS on the fork candidate; items 3, 4 and 5 remain PARTIAL; item 8 source status reconciled.
-- Fork delivery branch `delivery/w1-stage3-budget-base-2026-12-12` is three commits ahead / zero behind canonical upstream baseline `11b0c3b683bafc0e26bb9038f0539a0cc0334743`.
-- Official upstream `MyFajr/2esds` was not modified; no release or tag occurred.
-- W1-B overall remains IN PROGRESS. The 1,997 recovered Stage 3 candidate atoms remain separate from 6,410 normative rows until duplicate/overlap reconciliation and exact requirement cross-linking are completed.
-- Performance is NOT MEASURED; real host/device runtime and accessibility evidence are NOT VERIFIED. Stage 1–7 remain NOT CERTIFIED COMPLETE; Stage 8 remains out of scope.
-
-## 41. W1-B — Stage 1 automated foundation/toolchain trace on exact PR HEAD (2026-12-12)
-
-**Implementation-to-test report:** [Stage 1 trace](../EXECUTION_REPORTS/2ESDS_W1_B_STAGE1_IMPLEMENTATION_TO_TEST_TRACE_2026-12-12.md)  
-**Updated W1-B index:** [atomic matrix index](2ESDS_W1_B_ATOMIC_MATRIX_INDEX_2026-12-12.md)  
-**Fork-only PR:** [#8 — test discovery and core boundaries](https://github.com/saxaravgl-creator/2esds/pull/8)
-
-### 41.1 Exact-source-SHA gate
-
-PR #8 head is `92bef59fa517c56c72189efab57fbcd998876492`, base is the fork-only delivery candidate `017b9a3d5759e1dc8dea6d80da7f9fafa33077c9`. CI and Package both checked out the exact PR head (checkout logs were read, not inferred from run metadata).
-
-- CI [48950667967](https://github.com/saxaravgl-creator/2esds/actions/runs/48950667967): SUCCESS, 100/100 test files and 1,110/1,110 tests; TypeScript, lint, formatting, build and package validation completed.
-- Package [48950667974](https://github.com/saxaravgl-creator/2esds/actions/runs/48950667974): SUCCESS on the same SHA, 100/100 files and 1,110/1,110 tests; package 0.1.3, minApp 1.5.0; inventory, source rebuild reproducibility, SHA-256 and Android ZIP structure verified.
-- Artifact [16606542767](https://github.com/saxaravgl-creator/2esds/actions/runs/48950667974/artifacts/16606542767), 458,333 bytes, source-SHA-labelled; uploaded workflow archive digest `sha256:0cf69a479839c243d7894e24c36c90d67934bb317575ab357729e031142a9aa6`.
-
-### 41.2 PR #8 changes
-
-- Removed obsolete Vitest `passWithNoTests: true`.
-- Added AST-based architecture regression test for all 39 tracked `src/core` TypeScript/TSX modules.
-- Updated testing strategy to separate unit/synthetic evidence from real Obsidian/Android host verification.
-- Changed CI checkout to explicit `github.event.pull_request.head.sha` and artifact naming to use the same source SHA.
-- Added package validation to local `npm run check`; `check:full` now aliases it.
-
-PR remains OPEN / DRAFT; no merge or release was performed.
-
-### 41.3 Stage 1 status and blockers
-
-The existing Stage 1 matrix remains 166 atoms. Current stored row status distribution is 162 NOT VERIFIED, 3 N/A and 1 BLOCKED. The trace maps direct evidence for the automated foundation/toolchain subset; no unproven rows were blanket-marked PASS.
-
-**W1B-FIND-004 remains BLOCKED:** a separate approved Stage 1 normative specification / complete Stage 1 DoD has not been found after recursive inspection of all 19 active branches in `MyFajr/TZ`. The available accepted ADRs, architecture overview, `AGENTS.md`, Task 32/33 tasks and historical Stage 1 audit are not a substitute for that primary source.
-
-Real Obsidian Desktop lifecycle/user-interaction verification, physical Android installation/runtime/touch/safe-area smoke tests and performance measurements remain NOT VERIFIED / NOT MEASURED. Existing teardown tests are synthetic and do not instantiate the real Obsidian plugin lifecycle.
-
-### 41.4 Repository authority and next queue
-
-- Official upstream `MyFajr/2esds` delivery branch remains `11b0c3b683bafc0e26bb9038f0539a0cc0334743`; no upstream writes were made.
-- Fork base remains `017b9a3d5759e1dc8dea6d80da7f9fafa33077c9`; only PR #8 branch and this coordination documentation branch changed.
-- Continue Stage 1 source recovery and row-by-row evidence reconciliation without duplicating the existing matrix.
-- Begin Stage 2 current-SHA code/test verification, but keep W1B-FIND-001/-002 open and W1B-FIND-003 blocked until the approved semantic catalogue and required Stage 2 source TЗ are recovered and reconciled.
-- W1-B remains IN PROGRESS; no Stage 1–7 completion certification and no Stage 8 work.
-
+**Resume instruction:** continue from §15.4 step 1. Do not restart W0/W1-A, do not treat this checkpoint as Stage 2 acceptance, and do not close W1-B2 until all remaining Stage 1–7 evidence gates in the active task are reconciled.
