@@ -1126,3 +1126,40 @@ Created and read back in the writable owner fork `saxaravgl-creator/2esds`:
 
 **W1 — requirements atomization is NOT STARTED.** Stop at this checkpoint until the owner instructs the next block. Stage 1–7 certification is not claimed.
 
+
+
+---
+
+## 26. W1-A — source-document classification and priority checkpoint
+
+**Updated:** 2026-12-12  
+**Detailed report:** [W1-A source-document classification and priority](../EXECUTION_REPORTS/2ESDS_W1_A_SOURCE_DOCUMENT_CLASSIFICATION_AND_PRIORITY_2026-12-12.md)  
+**Report commit:** `f9ea407ce932bccac7b1d8a7e9e65596006ea0db`  
+**Report blob SHA (GitHub readback):** `1791399d8a67531d42fccdb6e8c215554d441294`
+
+### 26.1 Live source scope
+
+Revalidated `MyFajr/TZ:main` at commit `b010edfcd117493e09badc695345295bafbff60e`, root tree `77b148ea526782bd19221f3bdcabe05fb9626f45`. Recursive tree was not truncated and contains exactly **237 files under `2ESDS/`**. File-level classification preserves every path, byte size and blob SHA. Directory totals: ROOT 43; CONTINUATION_TASKS 11; EXECUTION_REPORTS 43; EXECUTION_TASKS 4; HANDOFF 3; INTEGRATION_AUDIT 18; STAGE_5 16; STAGE_6 72; STAGE_7 26; Testing 1.
+
+### 26.2 Classification result
+
+- All 237 files were assigned a family, authority/usage treatment and P0–P3 priority in the published report.
+- P0: 2 files — active full Stage 1–7 execution task and its 2026-12-10 autonomous execution supplement.
+- P1: 32 files — owner-governance/product baseline/specification/design sources.
+- P2: 95 files — audit traceability, QA, research, planning and recent evidence.
+- P3: 108 files — historical prompts/waves/reports, stale context snapshots and archived handoffs.
+- The classification is file/role metadata plus control-document readback, not a claim that every paragraph in 237 files has already been atomized or fully read.
+
+### 26.3 Source precedence and additional files
+
+- The 2026-12-10 full UI-interaction task is the active execution authority; its continuation supplement complements it and does not replace primary specifications.
+- `STAGE_5_7_UX_UI_PRODUCT_SPEC.md` is OWNER-ACCEPTED / DESIGN BASELINE; this is specification acceptance, not implementation acceptance for Stage 5/6/7.
+- `CURRENT_CONTEXT.md` is stale as an operational resume point (visible last checkpoint is older than W0); W0 MASTER HANDOFF and live GitHub state take precedence for current status.
+- Six Stage 2 / semantic source files are outside `2ESDS/` at the TZ repository root. Product baseline `MyFajr/2esds@11b0c3b683bafc0e26bb9038f0539a0cc0334743` also contains `AGENTS.md` and repository ADR/decision docs. All are listed with exact blob SHAs in the report and must be added to W1-B's expanded source register.
+- The active task names ADR-009 and ADR-010…021, while the inspected product tree has ADR-001…004 and ADR-010…022; two files carry ADR-019 numbering. ADR-009 path/status and duplicate numbering are explicit reconciliation items, not silently guessed.
+
+### 26.4 W1 status and boundaries
+
+**W1-A: COMPLETE** — metadata/role/priority classification of all 237 live `2ESDS/` files published and read back.  
+**W1-B: NOT STARTED** — atomic requirement extraction and unified source-to-requirement matrix remain the next block.  
+No product code, product branch, PR, workflow, release/tag or user data was changed. Stage 8 remains out of scope.
