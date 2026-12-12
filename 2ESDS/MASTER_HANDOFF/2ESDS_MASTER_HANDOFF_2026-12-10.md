@@ -1254,3 +1254,30 @@ The Stage 1 rows are all `NOT VERIFIED` for implementation conformance; the miss
 Remaining source families: Stage 3 providers/effects/budgets; Stage 4 rendering; Stage 5 product spec and all wireframes; full Stage 6 specification pack; Stage 7 persistence/import/export/backup requirements; active Stage 1–7 execution-task atomization; and audit/findings/evidence cross-linking.
 
 No product source, product branch, product PR, workflow, tag, release, owner vault, notes, settings or real `data.json` was changed. Stage 8 remains out of scope.
+
+
+---
+
+## 29. W1-B — Stage 3 effects/providers/budget atomization tranche
+
+**Updated:** 2026-12-12  
+**Atomic matrix (Stage 1–3 current shard):** [W1-B atomic requirements matrix](../EXECUTION_REPORTS/2ESDS_W1_B_ATOMIC_REQUIREMENT_MATRIX_STAGE2_SEMANTIC_2026-12-12.md)  
+**Matrix extension commit:** `879fc2968be8bd2423b055ade53c3927b25f092e`  
+**Matrix blob SHA (GitHub readback):** `9688c6ab01adbf76e3fac7902385d06176cb0f0b`
+
+### 29.1 Coverage and row count
+
+The Stage 1–3 matrix shard now contains **1,089 atomic rows**:
+- Stage 1 foundation/toolchain: 166.
+- Stage 2 semantic subsystem: 843.
+- Stage 3 effects/providers/budget: 80.
+
+The Stage 3 tranche includes the active Stage 3 checklist, Effect Registry/Runtime and security clauses in the Stage 4 implementation specification, effect-specific validator criteria, accepted ADR-017 budget decisions, direct effect-budget test names, current positive/negative fixture references and historical Stage 3 audit crosswalk rows.
+
+### 29.2 Source and evidence gaps
+
+- **W1B-FIND-005 (BLOCKED):** a standalone Stage 3 primary specification and ADR-007/ADR-008/ADR-009 files were not found in the complete inspected TZ/main or product baseline trees. ADR-017 exists and is ACCEPTED, but it references the missing ADRs. Use available Stage 4 §11 and ADR-017 as partial sources only; do not reconstruct missing normative text.
+- **W1B-FIND-006 (NOT MEASURED):** historical Stage 3 audit evidence explicitly leaves real effect-composition performance unmeasured. ADR-017's default budgets (Desktop 8 layers/24 cost units; Android 5 layers/16 cost units) are accepted policy defaults and measurable cost heuristics, not physical CPU/paint/render benchmarks.
+- The historical Stage 3 audit is dated 2026-12-06 and tied to old product SHA `4a1ce1b…`. Its PASS is not current exact-HEAD proof. Its ADR-002 PROPOSED wording is superseded by later acceptance of ADR-002/004.
+
+All implementation rows remain NOT VERIFIED in this source-only atomization tranche; missing source documents are BLOCKED; performance remains NOT MEASURED. No product test/build was run by this tranche. Stage 8 remains out of scope.
