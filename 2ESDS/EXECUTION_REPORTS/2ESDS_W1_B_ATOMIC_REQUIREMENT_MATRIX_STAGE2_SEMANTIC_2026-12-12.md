@@ -104,11 +104,11 @@ Subsequent accepted ADR-004 (7 Dec) states that it does not change IDs, definiti
 ### W1B-FIND-002 — stale local Stage 2 catalogue document
 
 **Severity:** P2 / documentation drift.  
-**Status:** OPEN — correction in isolated Draft PR #9; not merged.
+**Status:** OPEN — correction in isolated Draft PR #9; CI PASS, Package blocked by stale generated output; not merged.
 
 `docs/phase-2/semantic-catalog.md` in the clean product base still described ADR-002 as PROPOSED and all scopes as undecided. The isolated audit branch `audit/stage2-source-reconciliation-2026-12-12` updates this file to mark it as a historical derivative and records accepted ADR-002/004, matrix v1.0, 30-field static comparison, Group E discrepancy and missing primary sources. The same branch corrects the stale `SemanticClassScope` comment and validation diagnostic wording.
 
-PR: https://github.com/saxaravgl-creator/2esds/pull/9 — HEAD `bcec8d9adafcf80abef2386947e28d0577245c19`, OPEN / DRAFT / NOT MERGED. CI is being rerun for the newest parser diagnostic change. Package previously failed its exact-build reproducibility check because `dist/2esds/main.js` is stale relative to the build output; the workflow skipped automated dist refresh because this branch is not on the authorized generated-output refresh allowlist. Keep this finding open until an authorized package refresh yields Package PASS.
+PR: https://github.com/saxaravgl-creator/2esds/pull/9 — HEAD `bcec8d9adafcf80abef2386947e28d0577245c19`, OPEN / DRAFT / NOT MERGED. Exact-head CI run `48961292426` PASS on merge ref `d6d7dc0ef8dd8d90b1faf4da7cc6ef6433c9591e` (99 files / 1,110 tests). Exact-head Package run `48961292415` FAILED only at reproducibility: committed `dist/2esds/main.js` differs from the fresh production build. The workflow skipped automated dist refresh because this branch is not on the authorized generated-output refresh allowlist. Keep this finding open until an authorized package refresh yields Package PASS.
 
 ### W1B-FIND-003 — two mandatory Stage 2 source documents unavailable
 
@@ -124,16 +124,16 @@ Neither exact path was found in `MyFajr/TZ:main`, in the product baseline tree, 
 ### W1B-FIND-004 — obsolete UNDECIDED diagnostic wording
 
 **Severity:** P3 / diagnostic accuracy.  
-**Status:** FIX IN ISOLATED DRAFT PR #9; CI PASS on earlier head; Package still blocked by stale generated output.
+**Status:** FIX IN ISOLATED DRAFT PR #9; current-head CI PASS; Package still blocked by stale generated output.
 
 `validateSemanticClassIdSet` reported an UNDECIDED pair as not allowed "until the combination matrix is approved", although matrix v1.0 is already accepted. The diagnostic is corrected to state that the pair is UNDECIDED in the approved matrix and is not permitted for automatic styling. A regression test asserts code, warning severity and message meaning. This does not change the pair status or allow automatic styling.
 
 ### W1B-FIND-005 — unknown semantic markup ID diagnostic severity
 
 **Severity:** P2 / accepted parser contract mismatch.  
-**Status:** FIX IN ISOLATED DRAFT PR #9; newest CI pending.
+**Status:** FIX IN ISOLATED DRAFT PR #9; current-head CI PASS; Package still blocked by stale generated output.
 
-ADR-002 normative rule 5 requires an unknown ID to remain literal and emit a diagnostic warning. The parser already left it unstyled/literal and emitted `st-markup-unknown-id`, but assigned severity `error`; the existing test checked only the diagnostic code. PR #9 changes this severity to `warning` and asserts it in `parser.test.ts`. No grammar, source text or styling behavior changes. Keep the finding open until the latest CI is green and package output is reconciled.
+ADR-002 normative rule 5 requires an unknown ID to remain literal and emit a diagnostic warning. The parser already left it unstyled/literal and emitted `st-markup-unknown-id`, but assigned severity `error`; the existing test checked only the diagnostic code. PR #9 changes this severity to `warning` and asserts it in `parser.test.ts`. No grammar, source text or styling behavior changes. Exact-head CI run `48961292426` PASS: parser.test.ts 22 tests and parser-scope.test.ts 7 tests passed within 99 files / 1,110 tests. Package run `48961292415` remains blocked only by stale `dist/2esds/main.js`; keep package/release acceptance open until an authorized generated-output refresh passes.
 
 ### W1B-CLARIFICATION-001 — ADR-002 vs ADR-004 supersession
 
@@ -1451,7 +1451,7 @@ Stage 3 checklist summary: items 1, 2, 6 and 7 PASS on the fork candidate; items
 
 - Isolated fork branch: `saxaravgl-creator/2esds:audit/stage2-source-reconciliation-2026-12-12`; Draft PR #9, base `delivery/w1-stage3-budget-base-2026-12-12@017b9a3d5759e1dc8dea6d80da7f9fafa33077c9`, latest HEAD at time of writing `bcec8d9adafcf80abef2386947e28d0577245c19`. Six commits; six changed files; not merged. Official `MyFajr/2esds`, releases and tags unchanged.
 - Earlier PR #9 head `2287f8858e4e192ce2d6c9516a5e8fe3e0d4ef15`: CI run `48960877952` PASS (99 files / 1,110 tests; Stage 2 validation 14, visual contract 38, catalog 9, combination rules 6, API 5). Package run `48960877955` failed at reproducibility only: freshly built `main.js` did not match committed `dist/2esds/main.js`; production build, quality gate, manifest/version and exact dist inventory had passed. Package workflow skipped its automated refresh because the audit branch is outside the authorized refresh allowlist. The uploaded artifact is not a verified installable release and is not promoted.
-- Current HEAD after the unknown-ID severity fix is `bcec8d9adafcf80abef2386947e28d0577245c19`; CI run `48961292426` and Package run `48961292415` were observed in progress/completion transition; record final outcomes only after fetching the completed run and logs. A prior Package failure from the same branch demonstrates that generated dist must be refreshed through the authorized integration path, not manually edited.
+- Current HEAD after the unknown-ID severity fix is `bcec8d9adafcf80abef2386947e28d0577245c19`. Exact-head CI run `48961292426` PASS on PR merge ref `d6d7dc0ef8dd8d90b1faf4da7cc6ef6433c9591e`: 99 files / 1,110 tests, including parser 22, parser-scope 7, validation 14, catalog 9, visual-contract 38, combination 6 and API 5. Exact-head Package run `48961292415` FAILED only at `dist/2esds/main.js differs from a fresh production build`; npm build, Package OK, version/manifest and inventory steps passed. The workflow skipped automated generated-output refresh because this audit branch is outside its authorized allowlist. Do not hand-edit generated files; Package/release acceptance remains blocked pending an authorized refresh.
 
 ### Remaining gates
 
@@ -1459,5 +1459,5 @@ Stage 3 checklist summary: items 1, 2, 6 and 7 PASS on the fork candidate; items
 - Obtain current-head CI and authorized Package PASS after generated `main.js`, dist mirror, checksums and ZIP are reproducible.
 - Add automated golden comparison for the 30 normative catalogue definitions; the present 30/30 match is a static audit, not a drift-proof test.
 - Resolve/document the Group E source ordering precedence without changing frozen code order implicitly.
-- Complete the remaining 733+ Stage 2 atoms across Master Task, catalogue selection/crosswalk, general specification and ADR requirements; do not infer them as PASS from this tranche.
+- Complete the remaining 406 NOT VERIFIED Stage 2 atoms across Master Task, catalogue selection/crosswalk, general specification and ADR requirements; preserve 2 BLOCKED source atoms and the 435 PASS combination rows. Do not infer completion from this tranche.
 - Host/device behavior remains unverified here; Stage 2 overall and W1-B2 remain IN PROGRESS.
