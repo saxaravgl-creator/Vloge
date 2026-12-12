@@ -150,3 +150,24 @@ The focused budget fix was squash-merged after the green exact-PR checks, using 
 - Uploaded artifact [16599175447](https://github.com/saxaravgl-creator/2esds/actions/runs/48932692291/artifacts/16599175447), archive SHA-256 `f87bbb399640394a79adc7a1e1882ea676223b2c937b92de5d84a2f99aca4813`.
 
 This is a fork-only integration checkpoint, not an upstream merge or release. The product fix is post-merge green in the fork branch, but still requires a separately authorized/available upstream integration path. Findings W1B-FIND-010 and W1B-FIND-011 remain OPEN pending the Stage 3 authority/API compatibility resolution and full rendered-output contract.
+
+
+## 11. Provider fault-isolation fix — PR #6 merged and verified
+
+**Finding W1B-FIND-012: CLOSED ON THE ISOLATED FORK DELIVERY CANDIDATE.**
+
+- PR [saxaravgl-creator/2esds#6](https://github.com/saxaravgl-creator/2esds/pull/6): CLOSED / MERGED by squash.
+- Pre-merge exact head: `d32f8aef6d368838f5091eca5d10850a5d3aa0d6`.
+- Squash commit: `6ba0df66ef4193845039bb16a127be49e0082f85`.
+- Target: `delivery/w1-stage3-budget-base-2026-12-12` in the writable fork.
+- Exact-head CI [48933174863](https://github.com/saxaravgl-creator/2esds/actions/runs/48933174863): SUCCESS; 99/99 test files and 1,105/1,105 tests.
+- Exact-head Package [48933174834](https://github.com/saxaravgl-creator/2esds/actions/runs/48933174834): SUCCESS; 0.1.3, source reproducibility, dist inventory, five SHA-256 files, six ZIP entries and ZIP integrity.
+- Post-merge CI [48933375714](https://github.com/saxaravgl-creator/2esds/actions/runs/48933375714): SUCCESS; 99/99 files and 1,105/1,105 tests.
+- Post-merge Package [48933375748](https://github.com/saxaravgl-creator/2esds/actions/runs/48933375748): SUCCESS; same 0.1.3 package/checksum/ZIP integrity gates.
+- Artifact [16598902123](https://github.com/saxaravgl-creator/2esds/actions/runs/48933375748/artifacts/16598902123), digest `sha256:9f231ae83d758d507aedae7b831da658ec80b467bef50a92de370d5ceae5469e`.
+
+The provider exception now emits `EFFECT_PROVIDER_VALIDATION_FAILED`, marks only that layer skipped with `safeAction: skip-layer`, and does not stop validation of subsequent providers. Regression test is included. This closes checklist item 6 at the source/test level on the fork candidate.
+
+The fork delivery branch is now two commits ahead / zero behind canonical `11b0c3b`. Both remediation PRs (#5 and #6) are fork-only; official upstream remains unchanged. No release/tag.
+
+**Current remaining findings:** W1B-FIND-010 (provider API version/effect capabilities) and W1B-FIND-011 (custom effect RenderPlan-to-CSS emission/fallback) remain OPEN. Stage 3 extension authority is now ready for an explicit executor decision under the owner's delegated engineering mandate; do not describe it as a new explicit owner sign-off.
