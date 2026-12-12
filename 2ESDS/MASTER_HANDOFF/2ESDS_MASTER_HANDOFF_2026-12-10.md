@@ -1302,3 +1302,69 @@ Continue W1-B2 / Stage 2 only. The 262 NOT VERIFIED atoms remain primarily in th
 - Golden catalogue regression source: v1.1 blob `5a180bbd97ec38e0ee97d1edec55f6d27cefe328`; fixture `tests/fixtures/semantic-catalog-v1.1.ts`, test `tests/unit/semantic-classes/catalog.test.ts` (10/10).
 - Generated package outputs were refreshed by GitHub Actions commit `433dbf0d03d7954c3b0fb2c97a768fdd847fdbd7`. Exact-head Package confirms main/dist equality, SHA256, ZIP inventory and payload. Temporary workflow and allowlist modifications are absent; `.github/workflows/package.yml` equals base.
 - PR #9 contains 13 files, including generator-produced package files; no upstream `MyFajr/2esds`, release or tag changes. Stage 2 is not accepted; Gate 0–13 remains blocked by the two unavailable primary source docs, and user-facing diagnostics plus host QA remain outstanding.
+
+---
+
+## Addendum — новая master-задача RE-AUDIT и сквозной UI E2E, 2026-12-12
+
+### Новая owner-authorized execution task
+
+Опубликовано отдельное единое задание, которое собирает актуальные Stage 1–7 требования, branch/PR audit, незакрытые findings, тестовую стратегию и обязательный автономный цикл исправления/проверки:
+
+**[2ESDS MASTER RE-AUDIT, REMEDIATION И ПОЛНАЯ СКВОЗНАЯ ПРОВЕРКА STAGE 1–7](../EXECUTION_TASKS/2ESDS_MASTER_REAUDIT_RECURSIVE_EXECUTION_UI_E2E_2026-12-12.md)**
+
+Абсолютная ссылка:
+https://github.com/saxaravgl-creator/Vloge/blob/coordination/2esds-master-handoff-2026-12-10/2ESDS/EXECUTION_TASKS/2ESDS_MASTER_REAUDIT_RECURSIVE_EXECUTION_UI_E2E_2026-12-12.md
+
+Путь и содержимое проверены read-back. Документ создан commit:
+89e07f82c2e5127a2b4daf9851fa60d294b4fbf5
+Read-back blob SHA:
+d3dc2a2e632e7f6092e42aa030cd6c5f2c6a9884
+
+Владелец отдельно уточнил scope: личная установка владельцем на Android/телефон и его Desktop Obsidian сейчас исключены. Никаких действий в личном vault/profile/data. Все доступные source/unit/integration/browser UI/accessibility/persistence тесты выполняются на синтетических изолированных данных. Отложенные host/device gates помечать OWNER-HOST-DEFERRED, не выдавать за PASS и не использовать как повод остановить READY-задачи.
+
+### Дополнительно подтверждённые live-статусы PR и Actions
+
+Повторный live-readback и просмотр фактических job steps/logs дали следующие уточнения к историческим snapshot:
+
+- Fork PR #8, head 92bef59fa517c56c72189efab57fbcd998876492: CI 48950667967 SUCCESS, 100 files / 1,110 tests; Package 48950667974 SUCCESS. В Package два шага formatting/refresh generated outputs были SKIPPED, остальные проверки завершились SUCCESS.
+- Fork PR #9, head 69fd983807b161dcac09aeed143f40e3e633ef85: CI 48965356018 SUCCESS, 99 files / 1,112 tests; Package 48965356006 SUCCESS. Два optional allowlist-dependent шага formatting/refresh outputs также SKIPPED; остальные package checks прошли.
+- Upstream PR #42, #43, #44 остаются OPEN / DRAFT / NOT MERGED на последнем чтении. Exact-head CI/Package runs для каждого SUCCESS; проверять отдельно реальные шаги refresh/commit и stacked ancestry. Цепочка #42 → #43 → #44 не означает, что любое из изменений уже находится в canonical delivery.
+- Upstream PR #41 remains OPEN / DRAFT / NOT MERGED; exact head 3f01253b0e7b10dc03ebfed5cb382812c2cc20fd; CI 48791571018 SUCCESS и Package 48791570983 SUCCESS.
+- Upstream PR #39 remains OPEN / DRAFT / NOT MERGED; runs 48718824898 CI и 48718825109 Package завершились action_required; доступные job details не подтверждены. Не объявлять exact-head checks PASS.
+- **Upstream PR #40 — подтверждённый failing test.** Проверенный ранее exact head: 4a0affb34571ffdc6b4a1c2335b4553dda6f2a04; перед дальнейшей работой переполучить актуальный SHA. CI 48795793126 и Package 48795793087 FAILED. В job log: tests/unit/persistence/zip-container.test.ts — сценарий “writes an archive at exactly 50 MiB and rejects one byte more”; ожидание exact.ok === true, фактическое false. Summary: 1,109 passed / 1 failed. Typecheck/Lint/Format проходили, Build/Validate и дальнейшие package verification steps skipped. Требуется сверить точный accepted ZIP contract и граничную семантику header/metadata перед исправлением. Не увеличивать лимит наугад и не менять acceptance test ради зелёного CI.
+- Upstream PR #38 remains OPEN, not Draft, NOT MERGED; mergeable false на последнем чтении; exact-head Actions results в текущей проверке не установлены.
+- Fork PR #4 remains OPEN, not Draft, NOT MERGED, mergeable true на последнем чтении. Сверить diff #4 с upstream #38 и предыдущими Gallery fixes, не интегрировать дубль.
+- Fork PR #1 remains OPEN / DRAFT; исторический Mistral handoff. Fork PR #5–#7 are closed/merged into fork delivery candidate; это не upstream merge.
+- Vloge PR #3 remains OPEN / DRAFT; содержит W1 checkpoint. Сохранять историю и использовать ссылку на него в continuation ledger.
+
+### Выводы по тестовой инфраструктуре
+
+В текущем product package.json на branch delivery/w1-stage3-budget-base-2026-12-12 обнаружены Vitest и happy-dom, но browser automation runner в dependencies на этом baseline не обнаружен. Это означает, что существующие unit tests не равны сквозному браузерному UI audit.
+
+В новом задании зафиксирован рекомендуемый путь: сохранить Vitest для unit/contract/integration tests; провести короткий spike и выбрать один browser UI runner (по умолчанию Playwright Test с реальным Chromium, locator interactions, trace/screenshots и isolated contexts; допустим Vitest Browser Mode с Playwright provider, если он окажется проще и надёжнее в текущем Vitest config); использовать axe-core как автоматический accessibility слой. Browser UI harness должен работать с существующими product modules, action registry/handlers и persistence boundary, а не с отдельной имитацией приложения. Не утверждать, что browser harness проверил Obsidian host.
+
+Исследовательские источники:
+- https://vitest.dev/guide/browser/
+- https://vitest.dev/config/browser/playwright
+- https://playwright.dev/docs/trace-viewer
+- https://playwright.dev/docs/accessibility-testing
+- https://testing-library.com/docs/user-event/intro/
+- https://mnaoumov.dev/obsidian-integration-testing/
+- https://mnaoumov.dev/obsidian-dev-toolkit/guides/e2e-testing/
+- https://docs.github.com/en/actions/reference/security/secure-use
+
+### Текущий статус проекта
+
+- W1-A inventory: 237 live source files classified.
+- W1-B: 6,410 product requirement atoms in current matrix index; separate 786 execution/control atoms; W1-B still IN PROGRESS.
+- Stage 1: 166 atoms (162 NOT VERIFIED / 3 N/A / 1 BLOCKED); approved standalone Stage 1 spec/DoD remains missing, FIND-004 BLOCKED; PR #8 closes only limited automatic foundation/toolchain checks.
+- Stage 2: 843 atoms (501 PASS / 262 NOT VERIFIED / 2 BLOCKED / 4 PARTIAL / 74 N/A across documented categories); diagnostics delivery finding remains; PR #9 not merged.
+- Stage 3: fork candidate has merged PR #5–#7, but checklist items 3, 4, 5 remain PARTIAL; performance NOT MEASURED; host/device runtime not verified.
+- Stage 4: 390 atoms, full implementation/runtime/visual conformance still not certified.
+- Stage 5: 2,896 atoms; accepted design baseline is not implementation acceptance.
+- Stage 6: 856 atoms; complete 121 Action ID / feedback / button journey evidence remains outstanding.
+- Stage 7: 1,179 atoms; full conformance remains open; PR #39–#41 must be re-triaged against live state.
+- Overall Stage 1–7: NOT CERTIFIED.
+
+**Resume rule:** begin from the new MASTER RE-AUDIT task and this addendum; re-fetch all current heads and PR states before acting. Continue recursively through all independent READY tasks; keep blockers and owner-host-deferred tasks explicit.
