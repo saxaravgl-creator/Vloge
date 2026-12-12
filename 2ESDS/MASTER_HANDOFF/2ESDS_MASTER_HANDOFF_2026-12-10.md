@@ -1667,3 +1667,44 @@ Merged fork-only PRs:
 - Official upstream `MyFajr/2esds` was not modified; no release or tag occurred.
 - W1-B overall remains IN PROGRESS. The 1,997 recovered Stage 3 candidate atoms remain separate from 6,410 normative rows until duplicate/overlap reconciliation and exact requirement cross-linking are completed.
 - Performance is NOT MEASURED; real host/device runtime and accessibility evidence are NOT VERIFIED. Stage 1–7 remain NOT CERTIFIED COMPLETE; Stage 8 remains out of scope.
+
+## 41. W1-B — Stage 1 automated foundation/toolchain trace on exact PR HEAD (2026-12-12)
+
+**Implementation-to-test report:** [Stage 1 trace](../EXECUTION_REPORTS/2ESDS_W1_B_STAGE1_IMPLEMENTATION_TO_TEST_TRACE_2026-12-12.md)  
+**Updated W1-B index:** [atomic matrix index](2ESDS_W1_B_ATOMIC_MATRIX_INDEX_2026-12-12.md)  
+**Fork-only PR:** [#8 — test discovery and core boundaries](https://github.com/saxaravgl-creator/2esds/pull/8)
+
+### 41.1 Exact-source-SHA gate
+
+PR #8 head is `92bef59fa517c56c72189efab57fbcd998876492`, base is the fork-only delivery candidate `017b9a3d5759e1dc8dea6d80da7f9fafa33077c9`. CI and Package both checked out the exact PR head (checkout logs were read, not inferred from run metadata).
+
+- CI [48950667967](https://github.com/saxaravgl-creator/2esds/actions/runs/48950667967): SUCCESS, 100/100 test files and 1,110/1,110 tests; TypeScript, lint, formatting, build and package validation completed.
+- Package [48950667974](https://github.com/saxaravgl-creator/2esds/actions/runs/48950667974): SUCCESS on the same SHA, 100/100 files and 1,110/1,110 tests; package 0.1.3, minApp 1.5.0; inventory, source rebuild reproducibility, SHA-256 and Android ZIP structure verified.
+- Artifact [16606542767](https://github.com/saxaravgl-creator/2esds/actions/runs/48950667974/artifacts/16606542767), 458,333 bytes, source-SHA-labelled; uploaded workflow archive digest `sha256:0cf69a479839c243d7894e24c36c90d67934bb317575ab357729e031142a9aa6`.
+
+### 41.2 PR #8 changes
+
+- Removed obsolete Vitest `passWithNoTests: true`.
+- Added AST-based architecture regression test for all 39 tracked `src/core` TypeScript/TSX modules.
+- Updated testing strategy to separate unit/synthetic evidence from real Obsidian/Android host verification.
+- Changed CI checkout to explicit `github.event.pull_request.head.sha` and artifact naming to use the same source SHA.
+- Added package validation to local `npm run check`; `check:full` now aliases it.
+
+PR remains OPEN / DRAFT; no merge or release was performed.
+
+### 41.3 Stage 1 status and blockers
+
+The existing Stage 1 matrix remains 166 atoms. Current stored row status distribution is 162 NOT VERIFIED, 3 N/A and 1 BLOCKED. The trace maps direct evidence for the automated foundation/toolchain subset; no unproven rows were blanket-marked PASS.
+
+**W1B-FIND-004 remains BLOCKED:** a separate approved Stage 1 normative specification / complete Stage 1 DoD has not been found after recursive inspection of all 19 active branches in `MyFajr/TZ`. The available accepted ADRs, architecture overview, `AGENTS.md`, Task 32/33 tasks and historical Stage 1 audit are not a substitute for that primary source.
+
+Real Obsidian Desktop lifecycle/user-interaction verification, physical Android installation/runtime/touch/safe-area smoke tests and performance measurements remain NOT VERIFIED / NOT MEASURED. Existing teardown tests are synthetic and do not instantiate the real Obsidian plugin lifecycle.
+
+### 41.4 Repository authority and next queue
+
+- Official upstream `MyFajr/2esds` delivery branch remains `11b0c3b683bafc0e26bb9038f0539a0cc0334743`; no upstream writes were made.
+- Fork base remains `017b9a3d5759e1dc8dea6d80da7f9fafa33077c9`; only PR #8 branch and this coordination documentation branch changed.
+- Continue Stage 1 source recovery and row-by-row evidence reconciliation without duplicating the existing matrix.
+- Begin Stage 2 current-SHA code/test verification, but keep W1B-FIND-001/-002 open and W1B-FIND-003 blocked until the approved semantic catalogue and required Stage 2 source TЗ are recovered and reconciled.
+- W1-B remains IN PROGRESS; no Stage 1–7 completion certification and no Stage 8 work.
+
