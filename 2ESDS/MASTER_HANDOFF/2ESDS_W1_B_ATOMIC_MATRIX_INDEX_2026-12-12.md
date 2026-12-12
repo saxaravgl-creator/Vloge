@@ -109,3 +109,38 @@ W1-B remains a requirements/source/evidence matrix, not an implementation comple
 
 - [Active Stage1–7 execution task and autonomous continuation crosswalk](../EXECUTION_REPORTS/2ESDS_W1_B_ATOMIC_MATRIX_ACTIVE_TASK_AND_CONTINUATION_2026-12-12.md) — **786 control/procedure rows**. These are separate from product requirement totals.
 - [Historical audit/findings/evidence crosswalk](../EXECUTION_REPORTS/2ESDS_W1_B_EVIDENCE_AND_HISTORICAL_AUDIT_CROSSWALK_2026-12-12.md) — **1563 historical/evidence rows**. These are separate from product requirement totals and must not transfer historical PASS/CLOSED to the current product SHA.
+
+
+---
+
+## 10. Stage 3 recovered candidate-source layer — 2026-12-12
+
+The earlier W1B-FIND-005 “missing Stage 3 specification / ADR-007/008/009” conclusion is corrected: the sources were found on the divergent historical TZ branch `docs/phase-3-effects-builder-spec` @ `3f26ecb5358dcda1c16b8386def90830ef7dd0a4` (tree `56f57e2e1800a3dfe8f75af399e865fcba85a279`, 66 entries, `truncated=false`). The branch is 15 ahead / 631 behind TZ main; it has no PR. The branch README and product D1 owner-decision document retain an explicit owner-acceptance gate. Therefore source availability is recovered, but current normative authority is **BLOCKED / D1 OPEN**.
+
+### 10.1 Candidate shards — not included in 6,410 normative rows
+
+| Candidate shard | Atoms | Readback blob SHA |
+|---|---:|---|
+| [Stage 3 master spec](../EXECUTION_REPORTS/2ESDS_W1_B_ATOMIC_REQUIREMENT_MATRIX_STAGE3_MASTER_SPEC_2026-12-12.md) | 899 | `7cd2f8830e1b0304c65879ee34598f978be69445` |
+| [Stage 3 Extension spec](../EXECUTION_REPORTS/2ESDS_W1_B_ATOMIC_REQUIREMENT_MATRIX_STAGE3_EXTENSION_SPEC_2026-12-12.md) | 624 | `1d5c72b00a0109179343ce70f6879d21fe7c4aa6` |
+| [Stage 3 ADRs and acceptance criteria](../EXECUTION_REPORTS/2ESDS_W1_B_ATOMIC_REQUIREMENT_MATRIX_STAGE3_ADR_ACCEPTANCE_2026-12-12.md) | 125 | `3c02045803ce6ddb1aa768768590c8e46c81277c` |
+| [Stage 3 schemas and visual contracts](../EXECUTION_REPORTS/2ESDS_W1_B_ATOMIC_REQUIREMENT_MATRIX_STAGE3_SCHEMA_VISUAL_CONTRACTS_2026-12-12.md) | 349 | `dfdf72cb2418807e8a76ce89a63baf463c56f99e` |
+| **Candidate subtotal** | **1,997** | |
+
+All candidate rows are NOT VERIFIED. Keep them separate until D1 is resolved; do not add them to the normative 6,410 total.
+
+Detailed source/authority and implementation checkpoint: [W1-B Stage 3 source recovery and implementation findings](../EXECUTION_REPORTS/2ESDS_W1_B_STAGE3_SOURCE_RECOVERY_AND_IMPLEMENTATION_FINDINGS_2026-12-12.md).
+
+### 10.2 Implementation trace addition
+
+- Product budget overrun fix is proposed in fork Draft PR [#5](https://github.com/saxaravgl-creator/2esds/pull/5), exact head `690a5347558de8774c3969a9f2f9e87073c40708`; CI `48932090193` and Package `48932090182` both SUCCESS. Not merged upstream.
+- W1B-FIND-010 P2 OPEN: candidate ADR-008 API-major/capability enforcement does not appear implemented/tested by the current effect registry. Authority gate remains D1; no code change made for this finding.
+- W1B-FIND-006 remains NOT MEASURED; static budget limits are not physical performance benchmarks.
+
+## 11. Updated W1-B queue
+
+1. Continue exact-SHA code/test mapping for the already-authorized Stage 1–7 requirements.
+2. Trace the accepted product ADR-017 budget contract and the PR #5 regression on its final exact head.
+3. Keep the recovered Stage 3 Extension candidate rows separate until D1 authority is reconciled; meanwhile test only the portion already anchored by accepted product ADR-017.
+4. Verify registry major-version and capability behavior once the authoritative compatibility contract is settled.
+5. Keep host/device, accessibility and performance evidence separate from CI/synthetic evidence.
