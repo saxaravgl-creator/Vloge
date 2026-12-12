@@ -1331,3 +1331,52 @@ Because the Stage 1–3 shard is very large, the logical matrix is stored as lin
 
 **Stage 1–4 available-source atomization: COMPLETE FOR CURRENT SHARDS.**  
 **W1-B overall Stage 1–7 matrix: IN PROGRESS.** Next: Stage 5 product design/wireframes, Stage 6 normative UI specification, Stage 7 persistence/exchange requirements, then active-task and historical-evidence cross-linking.
+
+
+---
+
+## 31. W1-B — Stage 5 product design, wireframes, Action IDs and interaction contracts
+
+**Updated:** 2026-12-12  
+**Unified matrix index:** [W1-B Atomic Matrix Index](./2ESDS_W1_B_ATOMIC_MATRIX_INDEX_2026-12-12.md)  
+**Index update commit:** `d76e5f6a7cbd7dbc5ed6f73538444810d146303b`  
+**Index blob SHA (GitHub readback):** `e96a171c3eb805a3738db73c69ba4d6628594b27`
+
+### 31.1 Published Stage 5 shards
+
+1. **Owner-accepted Stage 5–7 UX/UI product spec and Appendices A–D:** [Stage5 product-spec atomic shard](../EXECUTION_REPORTS/2ESDS_W1_B_ATOMIC_REQUIREMENT_MATRIX_STAGE5_PRODUCT_SPEC_2026-12-12.md) — **1,463 rows**; blob `53c30aeb2c400d3f75c24b5b766ea445e7cc640d`.
+2. **Stage 5.1–5.5 and all five SVG wireframes:** [Stage5 design artefacts/wireframes shard](../EXECUTION_REPORTS/2ESDS_W1_B_ATOMIC_REQUIREMENT_MATRIX_STAGE5_DESIGN_ARTIFACTS_2026-12-12.md) — **832 rows**, including 334 individual SVG text labels plus five wireframe geometry summaries; blob `e9a8aed8f0294f932d58728582e3341f40cb1f60`.
+3. **Stage 5.6–5.8:** [Action IDs, components, interaction contracts and completeness-audit shard](../EXECUTION_REPORTS/2ESDS_W1_B_ATOMIC_REQUIREMENT_MATRIX_STAGE5_ACTIONS_CONTRACTS_2026-12-12.md) — **601 rows**, including all 121 individual Action ID records, component/action catalog rows, typed interaction/data contracts and completeness-audit/gap rows; blob `56520871eecbd4cfe9b2520a04442b2c9792d30e`.
+
+All three files have been read back from GitHub and row counts rechecked.
+
+### 31.2 Matrix totals
+
+W1-B now contains **4,375 atomic rows across Stages 1–5**:
+
+| Stage | Rows |
+|---|---:|
+| Stage 1 foundation/toolchain | 166 |
+| Stage 2 semantic subsystem | 843 |
+| Stage 3 effects/providers/budget | 80 |
+| Stage 4 rendering engine | 390 |
+| Stage 5 product spec, design artefacts, wireframes, actions/contracts/audit | 2,896 |
+| **Total** | **4,375** |
+
+### 31.3 Stage 5 source/decision boundaries
+
+- `STAGE_5_7_UX_UI_PRODUCT_SPEC.md` is OWNER-ACCEPTED / DESIGN BASELINE. It is not proof that Stage 5, Stage 6 or Stage 7 implementation has been accepted or completed.
+- The Stage 5.1 inventory is a historical snapshot; claims about current code, missing functions or implementation gaps must be checked against the live exact product SHA.
+- Five SVG wireframes are static design sources, not runtime screenshots or proof of responsive/touch/accessibility behavior. All 334 visible text nodes were retained as separate design atoms.
+- Stable Action ID presence does not prove a visible user path, capability gating, correct handler, persisted outcome, honest feedback, confirmation/cancel/undo/retry or end-to-end behavior.
+- Per-action visual/icon records remain proposed pending owner review; no blanket icon/presentation acceptance was inferred.
+- G-09 canonical Trash ID + deprecated alias, G-10 typed repository ports and production write gate, and G-11-C per-surface adapter capabilities are preserved as accepted design/owner decisions; Stage6/7 implementation conformance still needs proof.
+- UI token namespace, medium-width layout, UI framework, ZIP library and detailed physical storage design preserve their OPEN/PROPOSED status from the 5.7 decision table.
+- Historical Stage5.8 statements that Stage6/7 were not authorized are dated 2026-12-03 snapshots; the later 2026-12-10 owner-authorized full Stage1–7 task supersedes their operational stop language, but it does not convert Stage5 design acceptance into implementation acceptance.
+
+### 31.4 Current W1-B state and boundaries
+
+**Stage 1–5 available-source atomization: COMPLETE FOR CURRENT SHARDS.**  
+**W1-B overall Stage 1–7 matrix: IN PROGRESS.** Next: Stage6 specification/owner-QA requirements, then Stage7 persistence/exchange requirements, active-task atomization and evidence cross-linking.
+
+No product source, product branch, product PR, workflow, tag, release, Obsidian vault, notes, settings or real `data.json` changed. No product tests/builds were run as part of source atomization. Stage 8 remains out of scope.
