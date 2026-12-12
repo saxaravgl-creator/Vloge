@@ -1380,3 +1380,47 @@ W1-B now contains **4,375 atomic rows across Stages 1–5**:
 **W1-B overall Stage 1–7 matrix: IN PROGRESS.** Next: Stage6 specification/owner-QA requirements, then Stage7 persistence/exchange requirements, active-task atomization and evidence cross-linking.
 
 No product source, product branch, product PR, workflow, tag, release, Obsidian vault, notes, settings or real `data.json` changed. No product tests/builds were run as part of source atomization. Stage 8 remains out of scope.
+
+
+---
+
+## 32. W1-B — Stage 6 normative specification and owner-QA atomization
+
+**Updated:** 2026-12-12  
+**Stage 6 normative matrix:** [Stage6 specification atomic shard](../EXECUTION_REPORTS/2ESDS_W1_B_ATOMIC_REQUIREMENT_MATRIX_STAGE6_SPEC_2026-12-12.md)  
+**Stage 6 owner QA matrix:** [Stage6 owner-QA atomic shard](../EXECUTION_REPORTS/2ESDS_W1_B_ATOMIC_MATRIX_STAGE6_OWNER_QA_2026-12-12.md)  
+**Unified matrix index:** [W1-B Atomic Matrix Index](./2ESDS_W1_B_ATOMIC_MATRIX_INDEX_2026-12-12.md)  
+**Index blob SHA (GitHub readback):** `0ce9327eff4a1de209a784146bf7fd332dbb4595`  
+**Stage 6 normative shard blob SHA:** `2f30522f5f09119185dcd74d123cbeb56d96c20a`  
+**Stage 6 owner-QA shard blob SHA:** `412a66575ee27df137444e9aaa20e4428083cd5c`
+
+### 32.1 Coverage and totals
+
+Stage 6 is represented by **856 atomic rows**:
+- Normative specification pack (README, scope, architecture, contracts, 6.1–6.7, AI execution protocol and research/decisions): **728 rows**.
+- OWNER_QA pack (README, accessibility, Android, Desktop and performance protocol plus Stage6 root README crosswalk): **128 rows**.
+
+W1-B now contains **5,231 rows across Stages 1–6**:
+- Stage 1: 166.
+- Stage 2: 843.
+- Stage 3: 80.
+- Stage 4: 390.
+- Stage 5: 2,896.
+- Stage 6: 856.
+
+### 32.2 Findings and source reconciliation
+
+- **W1B-FIND-009 (P2 OPEN):** Stage6 `00_SCOPE_AND_GOVERNANCE.md` and Stage6 README retain 2026-12-03 procedural wording that implementation/code/branches/PRs were not authorized or that only documentation was permitted. The owner-authorized full Stage1–7 task dated 2026-12-10 supersedes those earlier operational stop statements. It does not remove product-semantic hard constraints, the no-user-data boundary, exact evidence rules or Stage8 exclusion.
+- **W1B-CLARIFICATION-003:** historical Stage6 references to ADR-002 PROPOSED / parser-CM6 blocked are superseded by accepted ADR-002 (2026-12-06) and ADR-004 (2026-12-07).
+- G-04 is OWNER ACCEPTED WITH CONDITIONS for Vanilla TypeScript + native Obsidian API; it is a technology decision, not a blanket implementation QA PASS.
+- G-10 typed repository ports/composition-root and G-11-C per-surface adapter capability decisions remain accepted source decisions, with implementation trace and acceptance evidence still required.
+- The 2026-12-03 research/decision notes are dated inputs; current official documentation must be rechecked for any new/changed standard or technical choice.
+- OWNER_QA README embeds a historical product SHA `48550143d09699f2059ad5811e64d21862952cc6` and CI run `47338805490` with 145 tests. These are historical only and must not be reported as current W0/current product evidence.
+- Owner QA criteria are not completed tests. Actual host/device/accessibility/performance items remain NOT VERIFIED / NOT MEASURED until real runs record exact installed SHA, platform/version and observations.
+
+### 32.3 W1-B status and boundaries
+
+**Stage 6 specification + owner-QA source atomization: COMPLETE FOR CURRENT SHARDS.**  
+**W1-B overall Stage1–7 matrix: IN PROGRESS.** Next: Stage7 persistence, library, import/export, backup/restore, migration, rollback, corruption/fault recovery and security requirements, followed by active execution-task and historical evidence cross-linking.
+
+No product source, product branch, product PR, workflow, tag, release, Obsidian vault, notes, settings or real `data.json` changed. No product tests/builds were run as part of this source-atomization tranche. Stage8 remains out of scope.
