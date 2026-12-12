@@ -1163,3 +1163,59 @@ Revalidated `MyFajr/TZ:main` at commit `b010edfcd117493e09badc695345295bafbff60e
 **W1-A: COMPLETE** — metadata/role/priority classification of all 237 live `2ESDS/` files published and read back.  
 **W1-B: NOT STARTED** — atomic requirement extraction and unified source-to-requirement matrix remain the next block.  
 No product code, product branch, PR, workflow, release/tag or user data was changed. Stage 8 remains out of scope.
+
+
+---
+
+## 27. W1-B — first atomic Stage 2 requirements matrix tranche
+
+**Updated:** 2026-12-12  
+**Detailed matrix:** [W1-B atomic Stage 2 semantic requirements matrix](../EXECUTION_REPORTS/2ESDS_W1_B_ATOMIC_REQUIREMENT_MATRIX_STAGE2_SEMANTIC_2026-12-12.md)  
+**Report commit:** `fc9ee823a062a8f49646974ca5e692d6b723b7a1`  
+**Report blob SHA (GitHub readback):** `b87b3fda5b95c42eab91b2c4a6435293eee975a0`
+
+### 27.1 Scope and row count
+
+Published the first W1-B tranche for the Stage 2 semantic subsystem: **843 atomic rows**. This is a source-atomization matrix, not an implementation conformance certificate.
+
+| Source family | Rows |
+|---|---:|
+| Stage 2 Master Task list atoms | 228 |
+| Stage 2 Master Task ID summary table | 30 |
+| Approved catalog v1.1 definitions | 30 |
+| Approved catalog selection rules | 10 |
+| Approved catalog semantic crosswalk examples | 18 |
+| Root semantic/visual spec Part II list atoms | 22 |
+| Root semantic/visual spec class rows | 30 |
+| Accepted 435-pair matrix | 435 |
+| ADR-002 normative rules | 10 |
+| ADR-002 accepted addendum atoms | 15 |
+| ADR-004 inline-scope atoms | 13 |
+| Missing mandatory source placeholders | 2 |
+| **Total** | **843** |
+
+Every available atom is assigned a stable requirement ID, a source path/line, owner status, implementation/test pointers, exact baseline reference, current status, decision and residual. Rows are kept `NOT VERIFIED` until exact implementation/test evidence is traced; the two unavailable source documents are explicitly `BLOCKED`.
+
+### 27.2 Pair matrix and current baseline references
+
+The accepted Stage 2 pair matrix was structurally read and parsed as 435 distinct unordered pairs, with no duplicate pair rows or self-pairs:
+- 32 ALLOWED;
+- 12 DISALLOWED;
+- 39 CONTEXTUAL;
+- 352 UNDECIDED.
+
+The product baseline contains 83 explicit rules (32 + 12 + 39) and defaults absent pairs to UNDECIDED. Existing tests pin 83 unique rules and iterate over all 435 unordered pairs. These are source/test mappings, not claims that this W1-B operation reran the tests or independently verified every behavior.
+
+### 27.3 Open findings discovered during source reconciliation
+
+- **W1B-FIND-001 (P2, OPEN):** approved TZ catalog v1.1 / Stage 2 Master Task list Group E order as `st-ex, st-wa, st-qu, st-td, st-rs, st-ev, st-su`; product `ids.ts`, registry and local golden test instead use `st-ex, st-wa, st-qu, st-su, st-rs, st-ev, st-td`. No silent reorder was made. Authority/order must be reconciled before a focused code/docs/test change.
+- **W1B-FIND-002 (P2, OPEN):** product-local `docs/phase-2/semantic-catalog.md` still contains stale ADR-002 PROPOSED / scope-undecided text and old open-question wording. The 2026-12-09 WORKLOG reconciliation and accepted ADR-002/004 supersede those claims; the stale catalog page itself remains to be refreshed.
+- **W1B-FIND-003 (BLOCKED):** the Stage 2 Master Task explicitly requires the original detailed Stage 2 specification and the independent Stage 2 Gate 0–13 audit specification, but neither file exists in the inspected full TZ/main recursive tree or product `docs/phase-2/`. Do not reconstruct missing normative content from memory; keep source-completeness blocked until authoritative copies are found.
+- **W1B-CLARIFICATION-001:** ADR-002 ACCEPTED (2026-12-06) fixed the bounded bracketed-span format; ADR-004 ACCEPTED (2026-12-07) later fixed inline scope for all 30 IDs. This is a chronological supersession, not an unresolved conflict. Host/device QA remains separate and NOT VERIFIED / owner-gated.
+
+### 27.4 W1-B status and boundaries
+
+**W1-B Stage 2 source atomization: COMPLETE FOR THIS TRANCHE.**  
+**W1-B overall Stage 1–7 matrix: IN PROGRESS.** Remaining: Stage 1, Stage 3, Stage 4, Stage 5 product requirements and all wireframes, full Stage 6 specification, Stage 7 persistence requirements, active Stage 1–7 execution-task atomization, and cross-linking historical findings/evidence.
+
+No product source, product branch, product PR, workflow, tag, release, owner vault, notes, settings or real `data.json` was changed. No implementation tests were run by this W1-B source-atomization operation. Stage 8 remains out of scope.
