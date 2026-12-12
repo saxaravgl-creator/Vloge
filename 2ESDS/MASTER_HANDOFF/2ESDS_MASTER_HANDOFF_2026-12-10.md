@@ -1263,3 +1263,35 @@ No Stage 2 atom is promoted to PASS/CLOSED by this checkpoint. The prior finding
 - The canonical W1-B matrix, findings and existing reports remain the record; this addendum provides the resume point in the MASTER HANDOFF.
 
 **Resume instruction:** continue from §15.4 step 1. Do not restart W0/W1-A, do not treat this checkpoint as Stage 2 acceptance, and do not close W1-B2 until all remaining Stage 1–7 evidence gates in the active task are reconciled.
+
+---
+
+## 15.6 Stage 2 source authority and W1-B2 verification addendum — 2026-12-12
+
+**Status: W1-B2 IN PROGRESS; Stage 2 is not accepted or closed.** This addendum records verified progress after §15.4 step 1 and preserves the existing W0/W1 structure.
+
+### Source authority and recovery
+
+- Step 1 is completed for the available normative sources. `MyFajr/TZ:main` catalog v1.1 blob: `5a180bbd97ec38e0ee97d1edec55f6d27cefe328`; general semantic/visual specification v1.2 blob: `d217168750246bc40b1f2028ce706c6e721646cf`; Stage 2 Master Task blob: `b189f411524c4dde25cd063586d59f0fedffb5a3`.
+- The catalogue's authority is supported by merged `MyFajr/2esds` PR #10 (6 Dec), `MyFajr/TZ` owner decision register §G/B2/B5 (7 Dec), and accepted ADR-002 (6 Dec), ADR-004 (7 Dec), ADR-019 (8 Dec). File presence alone was not used as approval evidence.
+- Two separately required source documents remain absent from TZ `main`, the inspected product documentation tree, and all 19 inspected TZ branches: `2ESDS_ТЗ_Этап_2_Система_30_семантических_классов.md` and `2ESDS_ТЗ_Независимый_аудит_Этапа_2.md`. Transfer/Grok/Mistral reports do not replace these normative sources. Keep Gate 0–13 and overall Stage 2 certification BLOCKED unless restored or replaced by explicit owner decision.
+
+### Verified conformance tranche
+
+- All 30 IDs are represented once in five groups with counts 6/8/4/5/7. Static comparison of all 30 registry definitions against catalog v1.1 found 0 differences in `label`, `whenToUse`, `whenNotToUse`.
+- Group E order differs between catalog/Master Task and product registry. Later accepted ADR-004 preserves existing order and ADR-019 requires canonical order stability. This is retained as a cross-document precedence discrepancy; no code reorder was made.
+- Exhaustive static crosswalk: 435/435 unordered combination rows match 83 explicit `rules.ts` entries with 0 mismatches. Distribution is 32 ALLOWED, 12 DISALLOWED, 39 CONTEXTUAL and 352 UNDECIDED. The 435 `S2-COMB-*` rows alone are PASS for pair-status parity.
+- Existing W1-B matrix `2ESDS/EXECUTION_REPORTS/2ESDS_W1_B_ATOMIC_REQUIREMENT_MATRIX_STAGE2_SEMANTIC_2026-12-12.md` updated to blob `69a218071b5ed775bc0ff3ffb8b00a18a850eb6d`: total 843 Stage 2 atoms = 435 PASS, 406 NOT VERIFIED, 2 BLOCKED. No other atoms were promoted from generic CI.
+- Parser and visual test trace: parser grammar, malformed/unknown/duplicate handling, code/fence exclusion, links/images, escapes, nested/multiline restrictions, all 30 inline IDs, all 870 directed combination checks, and Reading View/Live Preview DOM contracts are mapped. These automated tests do not assert real Obsidian Desktop/Android host behavior.
+
+### Isolated fixes and exact-head verification
+
+- Isolated fork branch `audit/stage2-source-reconciliation-2026-12-12`, PR #9: https://github.com/saxaravgl-creator/2esds/pull/9. Base `delivery/w1-stage3-budget-base-2026-12-12@017b9a3d5759e1dc8dea6d80da7f9fafa33077c9`; HEAD `bcec8d9adafcf80abef2386947e28d0577245c19`. PR remains OPEN / DRAFT / NOT MERGED.
+- PR #9 corrects stale local semantic-catalog status/type documentation, fixes the UNDECIDED diagnostic wording, and changes unknown semantic markup ID severity from error to warning as required by ADR-002; regression tests added. It changes no IDs, group membership, pair matrix, parser grammar or styling behavior.
+- Exact-head CI run `48961292426` PASS on merge ref `d6d7dc0ef8dd8d90b1faf4da7cc6ef6433c9591e`: 99 test files / 1,110 tests, including parser 22, parser-scope 7, validation 14, catalog 9, visual-contract 38, combination 6 and API 5.
+- Exact-head Package run `48961292415` FAILED only at reproducibility: `dist/2esds/main.js` differs from a fresh production build. Production build, typecheck/lint/format/tests, `Package OK`, manifest/version and distribution inventory passed. Automated generated-output refresh was skipped because the audit branch is not on the workflow's authorized refresh allowlist. Do not hand-edit generated files or treat the downloaded artifact as a verified release; Package/release acceptance remains blocked until an authorized regeneration path passes.
+- Official `MyFajr/2esds`, upstream branch, releases and tags were not modified. No PR was merged and no real device/host QA is claimed.
+
+### Next continuation
+
+Continue W1-B2 / Stage 2 only. The 406 NOT VERIFIED atoms remain in Master Task, catalog selection/crosswalk, general semantic/visual specification and ADR-002/004 families; 2 source atoms remain BLOCKED. Next trace them requirement-by-requirement to exact symbols, user path/Action ID where applicable, positive/negative tests and current-head evidence. Keep the 435 PASS combination rows bounded to their exact scope. Also resolve an authorized package regeneration route and consider adding an automated golden-source comparison for the 30 normative catalogue definitions. Do not close W1-B2 or begin the next large block on this checkpoint.
