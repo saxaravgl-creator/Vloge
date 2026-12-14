@@ -1368,3 +1368,40 @@ d3dc2a2e632e7f6092e42aa030cd6c5f2c6a9884
 - Overall Stage 1–7: NOT CERTIFIED.
 
 **Resume rule:** begin from the new MASTER RE-AUDIT task and this addendum; re-fetch all current heads and PR states before acting. Continue recursively through all independent READY tasks; keep blockers and owner-host-deferred tasks explicit.
+
+
+---
+
+## Addendum — canonical delivery merges and Gallery rebased integration, 2026-12-15
+
+### Canonical delivery branch
+
+The following changes have been integrated into the canonical product branch `MyFajr/2esds:delivery/android-installable`:
+
+- **PR #49** — route note-assignment reads through the persistence adapter. Merge commit: `c212d936187ff0446ebb42433542578eb9e69646`.
+- **PR #48** — scoped ZIP replacement preserves the other library. Merge commit: `fcfe4a84360b02b2cdd768a6ea6c7a7a2d48ea96`.
+- **PR #44** — lifecycle owns pending resources and observes unload persistence. The PR was rebased onto the current delivery line before merge. Merge commit: `aab6a4f6ed67c79963e799a20ac4e5fe2798d05e`.
+- **PR #50** — rebased replacement for the stale Gallery PR #38. Carries independent grid/list layout preference and validation, Gallery catalog layout, refreshed bottom navigation, expanded palette preview callouts, and main-view reveal/focus handling. Merge commit: `293ced4f1cf1ab6b0ee4b30b332e98ddd5d39c0a`.
+
+**Verified canonical delivery HEAD:** `293ced4f1cf1ab6b0ee4b30b332e98ddd5d39c0a`.
+
+The old fork-based/conflicting **PR #38** was commented as superseded by #50 and closed. It was not force-merged. PR #50 was created on top of the post-#44 canonical delivery tip, preserving the already merged #49/#48/#44 work.
+
+### Exact-head CI and Android package evidence
+
+For PR #50 final head `aa30a6cf4e6471a585512c3c0358be41c7ca406b`:
+
+- CI run `49408489876`: **SUCCESS** — TypeScript typecheck, ESLint, Prettier format check, full Vitest suite, production build and package validation.
+- Package run `49408489924`: **SUCCESS** — exact-source quality gate, manifest/version consistency, four-file installable `dist` inventory, reproducible build, SHA-256 checksums, ZIP structure/entry integrity, and package artifact upload.
+
+Both checks were completed on the exact final PR head before merge. The merge result and canonical branch HEAD were read back from GitHub.
+
+### ZIP boundary test performance adjustment
+
+An earlier CI attempt on the Gallery replacement hit the 120-second timeout in `tests/unit/persistence/zip-container.test.ts`. The test repeatedly encoded large nested payloads while binary-searching the 32 MiB nested-archive budget. The test was tightened to encode the exact 32 MiB nested budget once and then test one byte above the budget, which is rejected before compression. The separate `tests/unit/persistence/zip-interop-fixtures.test.ts` continues to test the actual outer 50 MiB ZIP boundary (exactly 50 MiB accepted; one byte above rejected). After this adjustment, final exact-head CI and Package both passed.
+
+### Scope and remaining certification
+
+These merges record integration of the changes listed above; they do **not** certify all Stage 1–7 requirements or complete the master re-audit. Continue from the existing MASTER RE-AUDIT execution task and this addendum. Keep unresolved requirements, missing evidence, and browser/host checks explicit.
+
+The owner's personal Obsidian vault/profile/data and personal Android/Desktop installation remain outside the authorized test scope. Do not represent those host/device checks as passed; track them as `OWNER-HOST-DEFERRED`. Continue all available isolated synthetic-data, source, unit, integration, and browser UI/accessibility checks independently of those deferred owner-host checks.
