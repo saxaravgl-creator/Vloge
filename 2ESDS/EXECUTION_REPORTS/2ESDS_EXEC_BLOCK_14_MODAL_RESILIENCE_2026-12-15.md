@@ -96,9 +96,9 @@ On unchanged PR head `613147e7308bd4d522db00ebc4319c9d5f8708df`:
 
 ### Post-merge canonical validation
 On canonical merge commit `de67e31a849c3b300456ea8f4aa4dec323910466`:
-- CI #1343 [run 49619624233](https://github.com/MyFajr/2esds/actions/runs/49619624233): PASS. Quality gate and Chromium Browser UI E2E both passed; unit tests, build and package validation completed successfully.
+- CI #1343 [run 49619624233](https://github.com/MyFajr/2esds/actions/runs/49619624233): PASS. All 107/107 test files and 1,193/1,193 unit tests passed; TypeScript, ESLint, Prettier, build, package validation and Chromium Browser UI E2E passed.
 - Package #621 [run 49619624210](https://github.com/MyFajr/2esds/actions/runs/49619624210): PASS. Quality gate, manifest/version, exact inventory, reproducibility, SHA-256, ZIP integrity and artifact upload all passed.
-- Canonical installable package artifact [16916743015](https://github.com/MyFajr/2esds/actions/runs/49619624210/artifacts/16916743015), 465,136 bytes, generated from the merge SHA above.
+- Canonical installable package artifact [16916743015](https://github.com/MyFajr/2esds/actions/runs/49619624210/artifacts/16916743015), 465,136 bytes, generated from the merge SHA above. Browser E2E evidence artifact [16917826960](https://github.com/MyFajr/2esds/actions/runs/49619624233/artifacts/16917826960), 895,954 bytes.
 - Final readback confirmed PR #63 merged, both post-merge workflows completed with conclusion `success`, and canonical branch SHA unchanged at `de67e31a849c3b300456ea8f4aa4dec323910466`.
 
 ### Outcome and remaining verification boundary
