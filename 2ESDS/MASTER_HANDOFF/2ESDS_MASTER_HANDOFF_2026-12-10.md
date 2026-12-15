@@ -1606,3 +1606,19 @@ See the complete [Block 06 execution report](../EXECUTION_REPORTS/2ESDS_EXEC_BLO
 **Next bounded block:** W2 ZIP import UI scenarios first, then export cancel/save and backup restore confirmation. Use 50–100-operation bounded execution; append report, revalidate exact refs and stop.
 
 **Block 06 handoff archive readback:** the refreshed `2ESDS/HANDOFF_PACKAGES/2026-12-15/2ESDS_NEW_CHAT_HANDOFF_2026-12-15.zip` is published at the same path. Size **13,663 bytes**; SHA-256 `3e2f540edc51cb0e1306d92f9fef580bdb5e9d16e81cc670fba7ad646f508cf7`; Git blob `af702f8cbcb59853d718b9d59139101d5d16569d`. GitHub tree readback matched the exact size/blob; downloaded Base64 bytes matched SHA-256 and all four ZIP entry CRC-32 checks passed. Companion README and CHECKSUMS were refreshed. Full verification is appended to the Block 06 execution report.
+
+
+## 31. Execution checkpoint — Block 07 / 2026-12-15 — ZIP Import, Export and Backup Restore Chromium E2E
+
+See the complete [Block 07 execution report](2ESDS/EXECUTION_REPORTS/2ESDS_EXEC_BLOCK_07_ZIP_IMPORT_EXPORT_BACKUP_RESTORE_2026-12-15.md).
+
+- PR [#55](https://github.com/MyFajr/2esds/pull/55) CLOSED / MERGED by squash. Previous canonical base: `2e24d8012e39107861878b40886dfc0c3b6f6951`; PR head: `775704c89d8153644b1da4a10d9f23d8edd7ee17`; merge SHA and canonical HEAD: `96455461f4a1dae0ca6d66050cc9d5994b927e54`.
+- Product runtime unchanged. Only `tests/browser/e2e-entry.ts` changed (333 additions; no deletions).
+- Chromium/CDP UI E2E with production MainViewRenderer, ActionDispatcher, persistence session and synthetic data passes all checks. Twelve new assertions cover ZIP picker cancellation, entry-selection cancellation, selected import + Skip conflict, authoritative import readback, export cancel/save and selected archive content, backup durable creation, restore preview/Cancel, delayed durable restore and readback.
+- PR-head CI [49573547766] PASS (retry attempt 2) and Package [49573547062] PASS. Canonical post-merge CI [49574181570] PASS and Package [49574181500] PASS on the exact merge SHA. Exact-source quality gates: 103/103 test files; 1167/1167 tests; typecheck, lint, formatting, build, validation, manifest/version, dist inventory, reproducibility, SHA-256 and ZIP structure/entry integrity all PASS.
+- Canonical browser evidence [artifact 16897915276](https://github.com/MyFajr/2esds/actions/runs/49574181570/artifacts/16897915276), 107,230 bytes; artifact SHA-256 `96cf912e170533e061a79829cf8188ac3a374e3ecccb43e043f075a4f2c0696c`. Canonical package artifact [16897350900](https://github.com/MyFajr/2esds/actions/runs/49574181500/artifacts/16897350900), 465,033 bytes; Actions artifact SHA-256 `b5c44ca4ac8d750764bedc06d830c7bbb511c7a15c76a2ddbc93676aff30ff6e`.
+- Installable ZIP `dist/2ESDS-Android-install-0.1.3.zip`: 124,983 bytes, Git blob `07ffbf25d013f2ab516ad7620eb478f1348e8403`; version remains `0.1.3`.
+- Evidence boundary: the visible Settings actions, production dispatcher/handlers and Backup Restore confirmation panel are exercised. The native Obsidian file picker, nested archive review UI, import selection/conflict dialogs and export selection dialog use a deterministic injected PackageFileIO test adapter. Those native modal interactions remain NOT VERIFIED; this is not full Obsidian-host E2E.
+- Remaining: real Obsidian Desktop host E2E; native modal focus/keyboard; inspect/preview UI; replace/duplicate conflicts and category mapping; background/bundle ZIP import; broader feedback matrix and tablet/desktop viewport matrix.
+- Stage 1–7 remains NOT CERTIFIED. No personal vault/profile/device was accessed. Stage 8/release/tags/Community Plugins remain out of scope.
+- **Block 07 stopped. No next block started.**
