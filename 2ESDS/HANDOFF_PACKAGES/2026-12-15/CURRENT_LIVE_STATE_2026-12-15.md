@@ -67,3 +67,13 @@ Vloge PR #3 остаётся OPEN / DRAFT / NOT MERGED на отдельной e
 - Exact GitHub tree entry size: **4,119 bytes**; Git blob SHA: `278674ad51aaf6179cba067a2c75569bae018fe6`.
 - SHA-256 of exact local ZIP: `05642b1c5eef50921c492b11f67f10bbbdd27e98a982ffec4b5059ddcdcdca80`; Git blob SHA computed from those same bytes matches GitHub readback. Local ZIP CRC test passed.
 - Companion README, checksum, prompt, and MASTER HANDOFF correction are committed next to the ZIP.
+
+
+## Checkpoint refresh — Block 01 / 2026-12-15
+
+- Vloge coordination branch was re-read at `4de502b1b6c49552a7d4ab63aa41ccca3d1d8aef` before this checkpoint.
+- Product base remains `delivery/android-installable` @ `293ced4f1cf1ab6b0ee4b30b332e98ddd5d39c0a`.
+- PR #51 remains OPEN / NOT MERGED: head `b524df0168e8add13b4e1e2ef6f54f8b44da81a5`. CI run `49415965662` and Package run `49415965687` both fail at Prettier in `src/features/navigation/register-actions.ts`; test/build/package integrity steps did not complete.
+- PR #39 is OPEN / NOT MERGED / mergeable=false on stale base `11b0c3b...`; PR #43 is OPEN / NOT MERGED / stacked on historical Stage 1 branch. Do not merge either wholesale.
+- Source review queued F-01 (stale import activity flag after commit) and F-02 (unawaited permanent-delete note-reference cleanup). Details and exact source evidence are in [Block 01 report](https://github.com/saxaravgl-creator/Vloge/blob/coordination/2esds-master-handoff-2026-12-10/2ESDS/EXECUTION_REPORTS/2ESDS_EXEC_BLOCK_01_LIVE_REVALIDATION_2026-12-15.md).
+- The intermediate Package artifact is not verified for installation. Stage 1–7 remains NOT CERTIFIED.
