@@ -20,12 +20,18 @@ Block 08 produced a focused Chromium UI E2E extension for the ZIP import workflo
 
 The added test does not pretend to exercise native Obsidian modals: it tests the production action flow with an injected deterministic PackageFileIO adapter. Native Obsidian picker/modal UI and actual Obsidian Desktop host remain NOT VERIFIED.
 
+## Merge and post-merge state
+- PR [#56](https://github.com/MyFajr/2esds/pull/56) was squash-merged successfully.
+- Canonical merge commit / HEAD: `5c518b096899ccc5c9c631e8a736d369e293af47`.
+- PR-head CI [49595776502](https://github.com/MyFajr/2esds/actions/runs/49595776502): PASS; full quality gate and Chromium UI E2E passed.
+- PR-head Package [49595776294](https://github.com/MyFajr/2esds/actions/runs/49595776294): PASS; quality gate, manifest/version, exact dist inventory, source reproducibility, SHA-256 and ZIP integrity passed.
+- Post-merge CI [49596143534](https://github.com/MyFajr/2esds/actions/runs/49596143534) and Package [49596143629](https://github.com/MyFajr/2esds/actions/runs/49596143629) had started and were still in progress at the final checkpoint. Their final results are NOT YET VERIFIED.
+
 ## Validation
 - Chromium browser UI E2E job on corrected head: PASS — CI run [49595776502](https://github.com/MyFajr/2esds/actions/runs/49595776502), browser job succeeded and evidence artifact [16907865675](https://github.com/MyFajr/2esds/actions/runs/49595776502/artifacts/16907865675) was uploaded (107,313 bytes; SHA-256 `6e31d89fe177bd039dd651b09495fe526266f105ef01a28f79469a3715b383cd`).
 - Quality gate on corrected head: PASS — same CI run; typecheck, lint, Prettier, tests, build and package validation all succeeded.
 - Initial CI run [49595490370](https://github.com/MyFajr/2esds/actions/runs/49595490370) had failed only at Prettier because of an extra blank line. The formatting was corrected in commit `89c2eccd0f3ef00539f59509c348878bbcc88bf9`; the corrected full CI passed.
-- Package workflow [49595776294](https://github.com/MyFajr/2esds/actions/runs/49595776294) was still in progress at report time. Therefore package gate is NOT YET VERIFIED and PR #56 has not been merged.
-- Package workflow had rebuilt production outputs and passed its initial formatting/rebuild steps; final quality gate and manifest/inventory/reproducibility/checksum/ZIP checks remained pending.
+- Package workflow [49595776294](https://github.com/MyFajr/2esds/actions/runs/49595776294): PASS; all quality, manifest, inventory, reproducibility, SHA-256 and ZIP checks completed successfully.
 
 ## Scope boundaries / remaining work
 - No real Obsidian Desktop or Android host was launched.
@@ -36,4 +42,4 @@ The added test does not pretend to exercise native Obsidian modals: it tests the
 - Stage 8, production release/tags and Community Plugins remain out of scope.
 
 ## Stop point
-Code/test changes and the corrected full CI are recorded. PR #56 remains open pending the Package workflow. Do not merge until the Package workflow succeeds and the exact PR head is re-fetched. Block 08 is intentionally stopped at this bounded checkpoint; no additional block started.
+Block 08 code and docs are recorded; PR #56 is merged. PR-head CI and Package both PASS. Post-merge CI and Package runs were still in progress at the final checkpoint; do not claim their PASS until read back. Block 08 is stopped; no additional block started.

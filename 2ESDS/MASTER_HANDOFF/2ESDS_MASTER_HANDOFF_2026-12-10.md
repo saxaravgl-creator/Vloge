@@ -1647,3 +1647,12 @@ See [Block 08 execution report](2ESDS/EXECUTION_REPORTS/2ESDS_EXEC_BLOCK_08_ZIP_
 - No personal vault/profile/device/data was accessed. Stage 8/release/tags/Community Plugins remain out of scope.
 - **Block 08 stopped at the CI-green / Package-pending checkpoint. PR #56 remains open; no next block started.**
 
+
+
+### Block 08 final update — merge and gates
+
+- PR [#56](https://github.com/MyFajr/2esds/pull/56) squash-merged successfully; canonical HEAD `5c518b096899ccc5c9c631e8a736d369e293af47`.
+- PR-head CI [49595776502](https://github.com/MyFajr/2esds/actions/runs/49595776502) PASS and Package [49595776294](https://github.com/MyFajr/2esds/actions/runs/49595776294) PASS. Package gate included full quality, manifest/version, exact dist inventory, reproducibility, SHA-256 and ZIP integrity.
+- Post-merge CI [49596143534](https://github.com/MyFajr/2esds/actions/runs/49596143534) and Package [49596143629](https://github.com/MyFajr/2esds/actions/runs/49596143629) were running at the last readback; results remain pending verification.
+- Report updated to distinguish pre-merge PASS from post-merge in-progress. No native Obsidian UI/host testing is claimed.
+- **Block 08 stopped after merge and documentation update. No next block started.**
