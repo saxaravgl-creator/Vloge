@@ -1,7 +1,7 @@
 # 2ESDS Block 13 — Obsidian host lifecycle and modal cancellation contracts
 
 Date: 2026-12-15  
-Status: **MERGED — canonical post-merge CI/Package validation running**  
+Status: **CLOSED — PR-head and canonical post-merge CI/Package PASS**  
 Canonical base: `delivery/android-installable` at `b8dae84acb56746017a3b6bf2d3a879f20883ab3`  
 PR: [#61](https://github.com/MyFajr/2esds/pull/61)  
 Work branch: `work/stage1-7-block13-host-lifecycle-contract-2026-12-15`  
