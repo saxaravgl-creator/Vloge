@@ -90,3 +90,17 @@ Vloge PR #3 остаётся OPEN / DRAFT / NOT MERGED на отдельной e
 - Remediation closed: discrete import replace selection; awaited permanent-delete note assignment cleanup; import/export activity state reset after commit/unload; device-aware effect budgets; drop over-budget final layer with base-color fallback.
 - Stage 1–7 remain NOT CERTIFIED. Next block: W2 browser E2E spike with native Document/MainViewRenderer + Chromium; current unit UI harness is FakeEl and is not a browser. Real Obsidian host/device E2E remains separately deferred.
 - Full report: [Execution Block 02](../EXECUTION_REPORTS/2ESDS_EXEC_BLOCK_02_PR51_REMEDIATION_AND_INTEGRATION_2026-12-15.md).
+
+
+## Live refresh — Block 03 / 2026-12-15
+
+- Canonical `MyFajr/2esds:delivery/android-installable` HEAD: `b475114e3f308fe26af851542bb791c3b6cae139`.
+- PR #52 **CLOSED / MERGED** by squash at that exact SHA. PR head `34f0688189ee073ce22f89bd44780e0d0c953883`; previous delivery base `71f7b0b9d2bae95c9aa544e334812355b7224915`.
+- Exact PR-head CI #49499330208 PASS + Package #49499330197 PASS; canonical push CI #49500166739 PASS + Package #49500166741 PASS. Both exact-source validations report 103/103 test files and 1167/1167 tests.
+- Dedicated Chromium/CDP browser UI E2E is enabled in CI and PASS on PR head and canonical merge. It covers Palette → Details Preview → Favorite → authoritative readback → Favorites → Background, accessible names, keyboard focus, active aria-current and one current nav item, 390px viewport. Screenshot and result JSON uploaded.
+- Canonical browser evidence artifact ID `16858029958`, 68,913 bytes, SHA-256 `7fcb6eb62a2ed056ac0268955e0430d9c93aced7ae40e3b95fdb0480c31ff4d2`.
+- Canonical package artifact ID `16859756708`, 464,748 bytes, SHA-256 `64cff3c767734c9b11f671c1a6d538a580b31ce1268fb5f49e176a3eac4314ba`.
+- Product installer `dist/2ESDS-Android-install-0.1.3.zip`, 124,889 bytes, Git blob `1a6308dcfd291e902de33e9dc2257d9fa76fd5a5`; Package passed manifest, inventory, reproducibility, SHA-256 and ZIP integrity.
+- Product UI fix: catalog-card click now redraws Details Preview. Test harness uses real native browser DOM and production renderer/services, driven through CDP; it is not Obsidian-host E2E.
+- Stage 1–7 remains NOT CERTIFIED. Real Obsidian host E2E is separate and NOT VERIFIED; use a disposable profile/vault only. Next block expands W2 to other button/modal/notification/error/empty/progress/keyboard/focus cases and durable effect evidence.
+- Full report: [Execution Block 03](../EXECUTION_REPORTS/2ESDS_EXEC_BLOCK_03_CHROMIUM_BROWSER_UI_E2E_AND_PR52_MERGE_2026-12-15.md).

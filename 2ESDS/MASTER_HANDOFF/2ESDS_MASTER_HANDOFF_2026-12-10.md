@@ -1502,3 +1502,28 @@ See the complete [Block 02 execution report](../EXECUTION_REPORTS/2ESDS_EXEC_BLO
 **W2 reconnaissance:** Vitest currently runs in `node`; test UI helper uses `FakeEl`, not browser DOM. `MainViewRenderer` accepts injected native `Document` and services; `esbuild` is already installed. Next: an isolated Chromium browser UI E2E spike with real DOM input/click/focus and synthetic repositories. Do not mislabel it as real Obsidian-host testing.
 
 **Truth boundary:** Stage 1–7 remain NOT CERTIFIED. Real Obsidian Desktop host E2E in a disposable profile/vault is still a separate gate; no personal vault/profile/device use. Stage 8/release/tags/Community Plugins remain outside scope.
+
+
+---
+
+## 26. Execution checkpoint — Block 03 / 2026-12-15 — Chromium browser UI E2E and PR #52 merged
+
+See the complete [Block 03 execution report](../EXECUTION_REPORTS/2ESDS_EXEC_BLOCK_03_CHROMIUM_BROWSER_UI_E2E_AND_PR52_MERGE_2026-12-15.md).
+
+**Canonical product state:** `MyFajr/2esds:delivery/android-installable` now points to squash merge `b475114e3f308fe26af851542bb791c3b6cae139` (PR #52, merged). PR #52 final head `34f0688189ee073ce22f89bd44780e0d0c953883`; its base was Block 02 HEAD `71f7b0b9d2bae95c9aa544e334812355b7224915`.
+
+**W2 browser UI E2E:** Added a dedicated Chromium/CDP runner using native Document, production MainViewRenderer, real ActionDispatcher, MemoryLibraryRepository and LibrarySession with synthetic data. Fixed catalog-card navigation to redraw the view after transition to Details Preview. The scenario verifies Palette → card → Preview → Favorite → authoritative reload/readback → Favorites → Background; keyboard focus; `aria-current="page"` on all three active tabs; exactly one active navigation item; and 390px mobile viewport. Screenshot and JSON evidence are uploaded as an Actions artifact.
+
+**Exact PR-head validation:** CI `49499330208` PASS + Package `49499330197` PASS on `34f0688189ee073ce22f89bd44780e0d0c953883`. CI includes Chromium UI E2E, typecheck, lint, Prettier, 103/103 test files, 1167/1167 tests, build and validate. Package verifies manifest/version, exact inventory, source reproducibility, SHA-256 and ZIP integrity.
+
+**Canonical post-merge validation:** push CI `49500166739` PASS + Package `49500166741` PASS on `b475114e3f308fe26af851542bb791c3b6cae139`. Also 103/103 test files and 1167/1167 tests; Chromium job PASS; Package exact inventory, reproducibility, checksums and ZIP structure PASS.
+
+**Artifacts:**
+- PR-head browser evidence artifact `16859082892`, 68,913 bytes, SHA-256 `bd47d44847475e339757a21835ca1e7359add183469e7835d0e752b4de7b610a`.
+- Canonical post-merge browser evidence artifact `16858029958`, 68,913 bytes, SHA-256 `7fcb6eb62a2ed056ac0268955e0430d9c93aced7ae40e3b95fdb0480c31ff4d2`.
+- Canonical package artifact `16859756708`, 464,748 bytes, SHA-256 `64cff3c767734c9b11f671c1a6d538a580b31ce1268fb5f49e176a3eac4314ba`.
+- Installer `dist/2ESDS-Android-install-0.1.3.zip`, 124,889 bytes, Git blob `1a6308dcfd291e902de33e9dc2257d9fa76fd5a5`.
+
+**Truth boundary:** Chromium browser UI E2E PASS is not real Obsidian-host E2E. Real host/profile/vault validation remains separate and NOT VERIFIED; use only a disposable profile/vault. Full Stage 1–7 remains NOT CERTIFIED. Stage 8/release/tags/Community Plugins remain outside scope.
+
+**Next:** expand W2 to modal/notification/error/empty/progress and keyboard/focus flows; continue source-to-UI-to-handler-to-business-effect-to-durable-readback evidence; maintain distinct PASS / NOT VERIFIED / BLOCKED / OWNER-HOST-DEFERRED states.

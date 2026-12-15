@@ -1,56 +1,63 @@
 # Стартовая инструкция для нового чата 2ESDS
 
-Ты продолжаешь owner-authorized работу над Obsidian-плагином 2ESDS. Не начинай проект заново. Сначала выполни live re-fetch точных GitHub refs; исторические SHA/CI из архивов не считать текущими.
+Ты продолжаешь owner-authorized работу над Obsidian-плагином 2ESDS. Не начинай проект заново. Сначала выполни live re-fetch точных GitHub refs; SHA и CI из архивов — доказательства истории, не текущие значения.
 
 ## Текущая проверенная точка
 
 - Код: https://github.com/MyFajr/2esds
 - Каноническая ветка: `delivery/android-installable`
-- Текущий merge HEAD: `71f7b0b9d2bae95c9aa544e334812355b7224915`
-- PR #51: CLOSED / MERGED (squash); PR-head был `e61dbdb71c21089d6c66edd8394122d3c37c1320`.
-- PR-head CI #49479537542 + Package #49479537527: PASS на одном exact SHA.
-- Delivery-push CI #49480187115 + Package #49480187259: PASS на одном exact merge SHA.
+- Текущий merge HEAD: `b475114e3f308fe26af851542bb791c3b6cae139`
+- PR #52: CLOSED / MERGED (squash); PR-head был `34f0688189ee073ce22f89bd44780e0d0c953883`.
+- PR-head CI #49499330208 + Package #49499330197: PASS на одном exact SHA.
+- Delivery-push CI #49500166739 + Package #49500166741: PASS на одном exact merge SHA.
 - 103/103 test files, 1167/1167 tests.
-- Actions artifact: ID `16850243634`, 464,745 bytes, SHA-256 `b56a77a0607ecde957865ae655c4b35af3ee767ae169a499b4347a9ad9014357`.
-- Проверенный installer: `dist/2ESDS-Android-install-0.1.3.zip`, 124,888 bytes, Git blob `e19f33463cad43397bcb72d12e87f7674ddb0033`.
-- PR #39 CLOSED / NOT MERGED, superseded by merged #48. PR #43 CLOSED / NOT MERGED, superseded by merged #49. Их полезная реализация/тесты сохранены.
+- Browser UI E2E: Chromium/CDP PASS on PR head and canonical push; latest canonical evidence artifact ID `16858029958`, 68,913 bytes, SHA-256 `7fcb6eb62a2ed056ac0268955e0430d9c93aced7ae40e3b95fdb0480c31ff4d2`.
+- Package artifact ID `16859756708`, 464,748 bytes, SHA-256 `64cff3c767734c9b11f671c1a6d538a580b31ce1268fb5f49e176a3eac4314ba`.
+- Installer: `dist/2ESDS-Android-install-0.1.3.zip`, 124,889 bytes, Git blob `1a6308dcfd291e902de33e9dc2257d9fa76fd5a5`.
+- PR #51 merged previously at `71f7b0b9d2bae95c9aa544e334812355b7224915`.
+- PR #39 CLOSED / NOT MERGED, superseded by merged #48. PR #43 CLOSED / NOT MERGED, superseded by merged #49. Their useful work was reconciled and preserved.
 
-## Последняя выполненная работа
+## Latest work
 
-См. полный [Execution Report — Block 02](../EXECUTION_REPORTS/2ESDS_EXEC_BLOCK_02_PR51_REMEDIATION_AND_INTEGRATION_2026-12-15.md) и актуальные CURRENT LIVE STATE / MASTER HANDOFF.
+Read:
+- [Execution Block 03 — Chromium Browser UI E2E and PR #52](../EXECUTION_REPORTS/2ESDS_EXEC_BLOCK_03_CHROMIUM_BROWSER_UI_E2E_AND_PR52_MERGE_2026-12-15.md)
+- [Execution Block 02 — PR #51 remediation and integration](../EXECUTION_REPORTS/2ESDS_EXEC_BLOCK_02_PR51_REMEDIATION_AND_INTEGRATION_2026-12-15.md)
+- CURRENT LIVE STATE and MASTER HANDOFF.
 
-В PR #51 закрыты:
-1. Discrete import replace теперь уважает selected keys и required category dependencies.
-2. Permanent delete ждёт library persistence и note-assignment cleanup; на сбоях возвращает честное warning сообщение и activity code.
-3. Import/export transient flags сбрасываются после durable commit attempt и plugin unload.
-4. ADR-009 device effect budget подключён через `Platform.isAndroidApp`, public `budgetForDevice`, max layers/cost/minimum priority; даже последний over-budget слой удаляется, остаётся base-color fallback.
-5. Package workflow форматирует новые owner-controlled delivery PR ветки и сохраняет generated artifacts, не отключая Prettier/quality checks.
+PR #52 added:
+1. Dedicated `npm run test:browser` and Chromium/CDP CI job.
+2. Real native DOM execution with production MainViewRenderer/ActionDispatcher/LibraryRepository/LibrarySession and synthetic fixture data.
+3. Flow Palette → card → Details Preview → Favorite → authoritative reload/readback → Favorites → Background.
+4. Visible accessible nav names, keyboard focus, `aria-current` for current tab, exactly one active nav item, 390px viewport.
+5. Screenshot + structured JSON evidence artifact upload.
+6. Fixed a real UI bug: catalog-card click changed navigation state but did not redraw Details Preview.
 
-## Следующий блок — W2 browser E2E spike
+## Next block — expand W2 beyond smoke coverage
 
-Текущее ограничение:
-- Vitest конфигурирован как `environment: "node"`.
-- `tests/helpers/ui-harness.ts` использует custom `FakeEl`; это не настоящий browser DOM.
-- `happy-dom` dependency присутствует, но не включена как test environment.
-- Playwright/Puppeteer dependency сейчас нет.
-- `MainViewRenderer` принимает реальный `Document`, `UiLifecycleOwner` и typed services; esbuild доступен. Создай отдельный Chromium browser test harness на синтетических данных, реальных DOM clicks/input/focus, настоящем ActionDispatcher и repository. Предпочтителен pin browser runner + minimal CDP harness; не выдавай browser UI E2E за Obsidian-host E2E.
-- Отдельно проверяй доступность: роли/имена кнопок, focus order, keyboard activation, live feedback, ошибки/empty/progress, responsive viewport. Фиксируй browser screenshot или CDP evidence.
-- Реальный Obsidian Desktop host E2E выполнять только в disposable profile/vault. Личные vault/profile/device/data владельца не использовать.
+Extend the browser matrix over additional real controls and nested interactions:
+- Confirmation dialogs and destructive flows: close/cancel/confirm; ensure no accidental mutation before confirmation.
+- Import/export: picker cancellation, inspect/preview/commit, partial warnings and durable reload.
+- Trash/permanent delete: confirm, persistence warnings, saved note-reference cleanup/readback.
+- Notification/activity feedback: success, warning, error, empty and progress/loading states.
+- Keyboard-only navigation: tab order, Enter/Space activation, focus restoration after dialog close, visible focus ring.
+- Responsive layout at mobile/tablet/desktop viewports; verify controls remain visible, usable and named.
+- Where practical, add screenshot/state JSON artifacts per scenario and correlate action ID, handler, side effect, readback and feedback.
 
-## Жёсткие границы
+## Testing boundaries
 
-- Полный Stage 1–7 ещё **NOT CERTIFIED**. Нужна полная атомарная source → UI → handler → business effect → durable readback → feedback/accessibility матрица для всех применимых требований, 121 Action IDs и 13 feedback profiles.
-- Не помечай PASS по наличию handler, DOM label, unit test или зелёному CI отдельно от фактического сценария.
-- Не смешивай BLOCKED, NOT VERIFIED и OWNER-HOST-DEFERRED.
-- Stage 8, production release, tags и Community Plugins publication строго вне scope.
-- Не force-push, не удаляй старые ветки, не мержи исторические PR без file/commit-level reconciliation.
+- Browser UI E2E is native Chromium DOM testing, not full Obsidian-host E2E.
+- Real Obsidian Desktop host E2E remains separately NOT VERIFIED; use only a disposable profile/vault. Never access or modify the owner's personal vault/profile/device/data.
+- Full Stage 1–7 remains **NOT CERTIFIED**. Complete the atomic source → UI → handler → business effect → durable readback → feedback/accessibility matrix for all applicable requirements, 121 Action IDs and 13 feedback profiles.
+- Distinguish PASS, NOT VERIFIED, BLOCKED and OWNER-HOST-DEFERRED. Do not mark Stage PASS from handler presence, labels, unit tests or CI alone.
+- Stage 8, production release, tag creation and Community Plugins publication remain out of scope.
 
-## Правило работы
+## Execution rule
 
-Работай блоками примерно 50–100 GitHub операций. После каждого блока:
-1. Зафиксируй append-only report в Vloge.
-2. Обнови MASTER HANDOFF и CURRENT LIVE STATE.
-3. Повторно прочитай опубликованные файлы с GitHub и подтверди readback SHA.
-4. Только затем начинай следующий блок.
+Work autonomously in bounded blocks of approximately 50–100 GitHub operations. After each block:
+1. Publish an append-only execution report to Vloge.
+2. Update MASTER HANDOFF and CURRENT LIVE STATE.
+3. Update START_HERE, the new-chat prompt and handoff ZIP/checksum when the resume point changes.
+4. Read back the published GitHub files and verify exact SHAs.
+5. Only then begin the next block.
 
-В чате давай короткие статусы и существенные результаты; не засоряй диалог отдельными командами и промежуточным логом. Работай автономно по независимым READY-задачам, не ожидая подтверждения между этапами.
+Keep chat updates short and substantive; do not dump individual commands or technical logs.

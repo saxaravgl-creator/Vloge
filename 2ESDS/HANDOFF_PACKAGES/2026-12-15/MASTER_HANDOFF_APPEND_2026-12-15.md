@@ -72,3 +72,17 @@ This correction supersedes the package size/hash in §23.4 only. Earlier history
 - PR #39 closed superseded by merged #48; PR #43 closed superseded by merged #49. Their useful work was reconciled and preserved.
 - W2 reconnaissance: current Vitest uses Node + FakeEl; MainViewRenderer accepts native Document and services; esbuild exists. Next: isolated Chromium browser UI E2E spike. Real Obsidian host E2E is separate and remains deferred. Stage 1–7 NOT CERTIFIED.
 - Full evidence: [Execution Block 02](../EXECUTION_REPORTS/2ESDS_EXEC_BLOCK_02_PR51_REMEDIATION_AND_INTEGRATION_2026-12-15.md).
+
+
+## 26. Execution checkpoint — Block 03 / 2026-12-15 — Chromium browser UI E2E and PR #52 merged
+
+- Canonical product HEAD: `MyFajr/2esds:delivery/android-installable@b475114e3f308fe26af851542bb791c3b6cae139`; PR #52 squash merged at that exact SHA. PR head `34f0688189ee073ce22f89bd44780e0d0c953883`; base `71f7b0b9d2bae95c9aa544e334812355b7224915`.
+- PR-head CI #49499330208 PASS + Package #49499330197 PASS; canonical push CI #49500166739 PASS + Package #49500166741 PASS.
+- All exact source validation runs report 103/103 test files and 1167/1167 tests. Chromium Browser UI E2E PASS on PR head and canonical merge.
+- PR #52 adds CDP-driven Chromium browser UI E2E using native Document and production MainViewRenderer/ActionDispatcher/MemoryLibraryRepository/LibrarySession; fixes catalog card redraw on Details Preview.
+- Verified path: Palette → card → Details Preview → Favorite → authoritative reload/readback → Favorites → Background; accessible nav names, keyboard focus, aria-current for all three routes, exactly one active nav item, mobile 390px viewport.
+- Browser evidence artifact PR head #16859082892 (68,913 bytes; SHA256 `bd47d44847475e339757a21835ca1e7359add183469e7835d0e752b4de7b610a`); canonical postmerge #16858029958 (68,913 bytes; SHA256 `7fcb6eb62a2ed056ac0268955e0430d9c93aced7ae40e3b95fdb0480c31ff4d2`).
+- Canonical package artifact #16859756708 (464,748 bytes; SHA256 `64cff3c767734c9b11f671c1a6d538a580b31ce1268fb5f49e176a3eac4314ba`).
+- Installer `dist/2ESDS-Android-install-0.1.3.zip`, 124,889 bytes, Git blob `1a6308dcfd291e902de33e9dc2257d9fa76fd5a5`. Manifest/inventory/reproducibility/checksum/ZIP integrity passed.
+- Browser UI E2E is not Obsidian-host E2E. Real host tests remain NOT VERIFIED and require a disposable profile/vault. Full Stage 1–7 remains NOT CERTIFIED; Stage 8/release/tags/Community Plugins remain out of scope.
+- Next: expand W2 modal/dialog/import/export/trash/notification/error/empty/progress/keyboard/focus coverage and connect UI actions to durable readback/evidence. Full report: [Execution Block 03](../EXECUTION_REPORTS/2ESDS_EXEC_BLOCK_03_CHROMIUM_BROWSER_UI_E2E_AND_PR52_MERGE_2026-12-15.md).
