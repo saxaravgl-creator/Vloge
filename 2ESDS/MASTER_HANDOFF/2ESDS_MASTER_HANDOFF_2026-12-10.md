@@ -1815,3 +1815,19 @@ Execution checkpoint: [2ESDS_EXEC_BLOCK_14_MODAL_RESILIENCE_2026-12-15.md](../EX
 - Native Obsidian Desktop and physical Android remain NOT VERIFIED. Stage 1–7 remains NOT CERTIFIED.
 - No personal vault/profile/notes/settings/plugin data/device was accessed. Stage 8 remains out of scope.
 - **Block 14 remains OPEN pending exact-final-SHA CI and Package PASS and subsequent PR disposition.** Do not merge on the basis of the earlier Chromium-only PASS.
+
+## 43. Block 14 validation update — PR #63 / exact-head checks pending — 2026-12-15
+
+- Detailed checkpoint: [Block 14 modal resilience report](../EXECUTION_REPORTS/2ESDS_EXEC_BLOCK_14_MODAL_RESILIENCE_2026-12-15.md).
+- PR [#62](https://github.com/MyFajr/2esds/pull/62) closed unmerged after iterative test-only corrections; no product merge.
+- Current PR [#63](https://github.com/MyFajr/2esds/pull/63) OPEN / NOT MERGED, base `delivery/android-installable`, work branch `work/stage1-7-block14-modal-resilience-2026-12-15`.
+- Current final branch head at this readback: `d29ef62ab626c3cacf453ff6f5fbee2269db1125`.
+- Earlier exact-head failures were retained:
+  - `cfb2c44...`, `39cc998...`, `e25008f...`: TypeScript fixture typing errors.
+  - `272fa80...`: TypeScript PASS; ESLint found no-floating-promises in modal test calls; Chromium E2E PASS.
+- Corrections now use a typed deferred Promise and explicit `void` for intentionally pending modal promises.
+- Package generated-output refresh previously moved the branch tip to `e3fbdba84d3fad82957bd39e940a2b6e1b08886c`; workflows for that SHA were action-required. A clean PR-open event then started fresh checks for `d29ef62...`.
+- CI [49617354528](https://github.com/MyFajr/2esds/actions/runs/49617354528) and Package [49617354602](https://github.com/MyFajr/2esds/actions/runs/49617354602) were IN PROGRESS at last readback. TypeScript PASS is confirmed; lint, unit, build, Chromium E2E final status and Package integrity gates remain unconfirmed.
+- PR #63 must remain unmerged until CI and Package both PASS on the same final head and the head is confirmed unchanged.
+- Product version remains 0.1.3. Native Obsidian Desktop and physical Android remain NOT VERIFIED. Stage 1–7 remains NOT CERTIFIED. Stage 8/release/tags remain out of scope.
+- **Block 14 remains OPEN.**
