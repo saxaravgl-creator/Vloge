@@ -6,59 +6,67 @@
 
 - Продукт: https://github.com/MyFajr/2esds
 - Каноническая ветка: `delivery/android-installable`
-- Канонический HEAD: `96455461f4a1dae0ca6d66050cc9d5994b927e54`
-- Последний PR: [#55](https://github.com/MyFajr/2esds/pull/55), CLOSED / MERGED.
-- PR-head: `775704c89d8153644b1da4a10d9f23d8edd7ee17`; merge SHA: `96455461f4a1dae0ca6d66050cc9d5994b927e54`.
-- PR-head CI [49573547766] + Package [49573547062]: PASS on exact PR head (CI's successful attempt 2).
-- Canonical post-merge CI [49574181570] + Package [49574181500]: PASS on exact merge SHA.
-- Canonical suite: 103/103 test files; 1167/1167 tests. Typecheck, lint, Prettier, build, validation PASS; package manifest/version, inventory, source reproducibility, SHA-256 and ZIP integrity PASS.
-- Browser evidence [16897915276](https://github.com/MyFajr/2esds/actions/runs/49574181570/artifacts/16897915276), 107,230 bytes, SHA-256 `96cf912e170533e061a79829cf8188ac3a374e3ecccb43e043f075a4f2c0696c`.
-- Package artifact [16897350900](https://github.com/MyFajr/2esds/actions/runs/49574181500/artifacts/16897350900), 465,033 bytes, Actions artifact SHA-256 `b5c44ca4ac8d750764bedc06d830c7bbb511c7a15c76a2ddbc93676aff30ff6e`.
-- Installer `dist/2ESDS-Android-install-0.1.3.zip`: 124,983 bytes, Git blob `07ffbf25d013f2ab516ad7620eb478f1348e8403`; version remains `0.1.3`.
+- Канонический HEAD: `072fd389afface48af28f77cc966b8f1e59387f2`
+- Последний PR: [#57](https://github.com/MyFajr/2esds/pull/57), CLOSED / MERGED (squash).
+- PR base: `5c518b096899ccc5c9c631e8a736d369e293af47`; final PR head: `f5b3f8a4d71d43c0eddb3590fa6e30c7da7b36e7`; merge SHA: `072fd389afface48af28f77cc966b8f1e59387f2`.
+- PR-head CI [49599077284](https://github.com/MyFajr/2esds/actions/runs/49599077284) + Package [49599077184](https://github.com/MyFajr/2esds/actions/runs/49599077184): PASS.
+- Canonical post-merge CI [49599442726](https://github.com/MyFajr/2esds/actions/runs/49599442726) + Package [49599442634](https://github.com/MyFajr/2esds/actions/runs/49599442634): PASS on exact merge SHA.
+- Canonical suite: 103/103 test files; 1167/1167 tests. Chromium E2E, TypeScript, lint, formatting, build, validation PASS; package manifest/version, exact inventory, reproducibility, SHA-256 and ZIP integrity PASS.
+- Browser artifact [16908667822](https://github.com/MyFajr/2esds/actions/runs/49599442726/artifacts/16908667822), 112,788 bytes.
+- Package artifact [16907884848](https://github.com/MyFajr/2esds/actions/runs/49599442634/artifacts/16907884848), 465,033 bytes.
+- Manifest version remains `0.1.3`. These are CI artifacts, not a release/tag or Community Plugins publication.
 
 ## Read first
+
 1. [CURRENT LIVE STATE](./CURRENT_LIVE_STATE_2026-12-15.md).
-2. [MASTER HANDOFF](../../MASTER_HANDOFF/2ESDS_MASTER_HANDOFF_2026-12-10.md), especially the appended Block 07 closeout.
-3. [Block 07 execution report](../../EXECUTION_REPORTS/2ESDS_EXEC_BLOCK_07_ZIP_IMPORT_EXPORT_BACKUP_RESTORE_2026-12-15.md).
+2. [MASTER HANDOFF](../../MASTER_HANDOFF/2ESDS_MASTER_HANDOFF_2026-12-10.md), especially §34.
+3. [Block 09 execution report](../../EXECUTION_REPORTS/2ESDS_EXEC_BLOCK_09_BACKGROUND_BUNDLE_IMPORT_E2E_2026-12-15.md).
 4. The active [MASTER RE-AUDIT / RECURSIVE EXECUTION / UI E2E task](../EXECUTION_TASKS/2ESDS_MASTER_REAUDIT_RECURSIVE_EXECUTION_UI_E2E_2026-12-12.md) and original specifications/ADRs it requires.
 
-## What Block 07 completed
+## What Block 09 completed
 
-PR #55 added only Chromium E2E test code; no product runtime code changed. It exercises visible Settings actions, production MainViewRenderer/ActionDispatcher/handlers, persistence session and synthetic data. Twelve new checks pass:
-- ZIP picker cancel and import entry-selection cancel are non-mutating.
-- Selected import honors selection and a Skip conflict; authoritative storage reload/readback confirms imported/omitted/conflicting records.
-- Export cancel does not save; confirmed export decodes to a valid ZIP with only selected records.
-- Backup create waits for durable persistence and survives reload.
-- Backup restore preview is non-mutating; Cancel preserves live data; confirmed restore waits for durable persistence and survives reload.
+PR #57 modified only `tests/browser/e2e-entry.ts` (216 additions, no deletions); no product runtime code changed. It exercises visible Settings actions, production MainViewRenderer/ActionDispatcher/scoped import handlers, persistence session and synthetic ZIP records:
 
-**Important boundary:** native Obsidian file picker, nested archive review, import entry/conflict dialogs and export selection dialog are represented by a deterministic injected PackageFileIO adapter. They are NOT native modal E2E. Real Obsidian Desktop host E2E remains NOT VERIFIED.
+- Background-scoped Merge from a deliberately mixed Palette+Background ZIP imports only Background and Background-owned category; Palette inventory is unchanged.
+- Full Bundle Merge imports both Palette and Background records with independently typed categories.
+- Background-scoped Replace removes/replaces only Background records and preserves all Palette records.
+- All scenarios verify authoritative reload/read-back.
 
-## Next block — Block 08 (not started)
+**Important boundary:** these tests use an injected deterministic PackageFileIO adapter. They are NOT native Obsidian file picker/modal E2E. Real Obsidian Desktop host E2E remains NOT VERIFIED.
 
-Continue W2 with isolated testing of the Obsidian platform modal adapter:
-1. Native file picker and nested archive inspect/preview.
-2. Import entry selection/deselection and conflict variants (skip/replace/duplicate).
-3. Category mapping and background/bundle ZIP import.
-4. Export selection dialog.
-5. Keyboard/focus restoration, modal cancellation and truthful progress/warning/error feedback.
-6. Durable persistence and authoritative readback for all supported flows.
+## W0 — old fork PR decisions
 
-Do not re-run the already passing Block 07 Chromium flows unless a regression appears.
+- Fork PR #4: its main Grid/List, independent density, sort persistence, callout preview and view-leaf reveal behavior is already present in canonical code/tests. Do not merge the stale branch wholesale.
+- Fork PR #8: useful test-integrity work remains unintegrated. Current canonical `vitest.config.ts` still has `passWithNoTests: true`; add fail-closed test discovery, the `src/core` AST import-boundary guard and explicit exact-head checkout in a fresh canonical branch/PR.
+- Fork PR #9: separate Stage 2 semantic-policy change; reconcile with accepted ADRs and normative catalog/matrix before any integration.
+- Fork PR #10: the 16 MiB per-record ZIP limit has already been removed in canonical code; 16 MiB is metadata-only. Current tests cover 32 MiB nested budget and 50 MiB/+1 archive limit. Do not cherry-pick blindly.
+- Fork delivery branch is diverged (37 canonical-only commits, one fork-only commit); never use it as a new base.
+
+## Next bounded block — recommended, not started
+
+Start from a fresh W0 re-fetch and canonical HEAD. Rebase/review only the useful PR #8 test-integrity changes in an isolated branch:
+1. Remove `passWithNoTests: true` so zero discovered tests fail.
+2. Add/verify an AST regression guard for imports and forbidden host/UI/storage/Node APIs under `src/core`.
+3. Ensure CI checks out the exact PR head SHA, and evidence is tied to that source SHA.
+4. Run PR-head CI + Package, inspect actual logs/artifacts, merge only if gates pass, then run canonical post-merge CI + Package.
+5. Publish the next append-only report, update MASTER HANDOFF/live-state and stop.
 
 ## Hard boundaries
 
 - Stage 1–7 remains **NOT CERTIFIED** until atomic source → code → tests → evidence coverage is complete.
-- Real Obsidian Desktop host E2E remains **NOT VERIFIED**. Chromium/CDP with synthetic PluginDataHost is not an Obsidian host test.
+- Real Obsidian Desktop host E2E and native Obsidian modal/picker flows remain **NOT VERIFIED**. Chromium/CDP with synthetic PackageFileIO is not an Obsidian host test.
 - Use only synthetic data and disposable isolated profiles/vaults. Never access or modify the owner's personal vault/profile/device/data.
 - Stage 8, production release/tags and Community Plugins publication remain out of scope.
 - Distinguish PASS / NOT VERIFIED / BLOCKED / OWNER-HOST-DEFERRED; do not claim work that was not run.
 
 ## Execution rule
 
-Operate autonomously in bounded batches (approximately 150 GitHub operations when useful; logical completion takes priority over an exact count). After each batch:
+Operate autonomously in bounded batches (approximately 150 GitHub operations when useful; logical completion takes priority over an exact count). After each block:
 - Stop; do not silently begin another block.
 - Publish an append-only execution report.
 - Update MASTER HANDOFF and CURRENT LIVE STATE, then refresh START_HERE, this prompt and README.
-- Refresh the handoff ZIP/checksum when binary publication is available; verify exact GitHub tree/blob/checksum readback.
+- Refresh the handoff ZIP/checksum only when binary publication/readback is available; verify exact GitHub tree/blob/checksum.
 - Re-read all published files and exact refs.
 - Keep chat updates short and substantive; do not dump individual commands or logs.
+
+**Archive warning:** the existing binary handoff ZIP is a historical pre-Block-09 snapshot. Its adjacent checksum refers only to that old ZIP; do not use its embedded product SHA/status as current. The live-state and MASTER HANDOFF above are authoritative.
