@@ -1729,3 +1729,29 @@ See the complete [Block 10 execution report](2ESDS/EXECUTION_REPORTS/2ESDS_EXEC_
 - Six tests use mocked Obsidian API doubles only. They are not native Desktop, modal/picker keyboard/focus, or physical Android evidence. Owner-waived/non-blocking native runtime scope remains unchanged. Stage 1–7 remains **NOT CERTIFIED** overall.
 - Execution report: `2ESDS/EXECUTION_REPORTS/2ESDS_EXEC_BLOCK_11_HOST_API_CONTRACT_TESTS_2026-12-15.md`.
 - **Block 11 CLOSED.** Canonical branch post-merge CI and Package both PASS. No subsequent block started in this execution.
+
+
+## 39. Block 11 final reconciliation and Block 12 start — 2026-12-15
+
+### Block 11 — final live-GitHub disposition
+
+This section supersedes the pending state at the end of §38; §36–§38 are retained as chronological checkpoints.
+
+- PR [#59](https://github.com/MyFajr/2esds/pull/59) is **CLOSED / MERGED** by squash.
+- Final PR head: `7ecfe9ce1c1c0d6be6f673e97dfe666577fe75a2`; canonical merge SHA: `e4a5cb95cbefb402783a854368962de0bb6a39bd`.
+- PR-head CI [49606318160](https://github.com/MyFajr/2esds/actions/runs/49606318160) PASS and Package [49606318269](https://github.com/MyFajr/2esds/actions/runs/49606318269) PASS on the exact final PR head, as recorded in §38.
+- Live readback for the merge SHA reports post-merge CI run [49606814528](https://github.com/MyFajr/2esds/actions/runs/49606814528) SUCCESS and Package run [49606816023](https://github.com/MyFajr/2esds/actions/runs/49606816023) SUCCESS.
+- The merged change adds six mocked Obsidian host-API contract tests. It does not launch Obsidian Desktop or verify native Modal/file-picker behavior. Native host and Android runtime remain NOT VERIFIED; Stage 1–7 remains NOT CERTIFIED.
+
+### Block 12 — desktop viewport and keyboard UI E2E (in progress)
+
+- Work branch: `work/stage1-7-block12-desktop-viewport-keyboard-e2e-2026-12-15`, based on canonical merge SHA `e4a5cb95cbefb402783a854368962de0bb6a39bd`.
+- Draft PR [#60](https://github.com/MyFajr/2esds/pull/60), base `delivery/android-installable`, current source SHA at this checkpoint: `b13e353a26f8e31138f8a3c5a1c24ad1ccf7f301`.
+- Three files are changed: `scripts/browser-e2e.mjs`, `tests/browser/e2e-entry.ts`, and `docs/testing/strategy.md`. No product runtime or installed-package code is changed.
+- The browser harness now applies the same `UI_ROOT_CLASS` and `data-esds-ui` root marker that `EsdsMainView.onOpen` applies in the real host, so the existing Chromium E2E runs against the production ItemView root contract.
+- Added tablet/desktop viewport checks at 768×1024, 1024×768 and 1440×900. Each records root/navigation widths and overflow, five navigation controls, minimum target height and viewport bounds; a screenshot is saved for each viewport.
+- Added Chrome DevTools keyboard input checks for Tab, Shift+Tab and Enter, including visible focus indication and activation of the Backgrounds navigation tab. Structured results are included in `browser-e2e-result.json`.
+- Exact-head CI [49609473309](https://github.com/MyFajr/2esds/actions/runs/49609473309) and Package [49609473301](https://github.com/MyFajr/2esds/actions/runs/49609473301) were created for the same SHA; both were **PENDING / QUEUED** at this checkpoint. No PASS is claimed.
+- Evidence boundary: this is desktop-sized Chromium UI automation, not an Obsidian Desktop launch. Native Obsidian modals/file pickers, real host lifecycle, physical keyboard behavior, Android and Stage 1–7 certification remain NOT VERIFIED.
+
+**Resume:** inspect exact-head CI and Package for PR #60. If either fails, inspect the failing job/log, correct only demonstrated issues, and revalidate the new exact head. Do not merge until both required gates pass on one unchanged final PR SHA. After merge, recheck CI and Package on the canonical merge SHA and update this handoff with the final run IDs and artifact evidence.
