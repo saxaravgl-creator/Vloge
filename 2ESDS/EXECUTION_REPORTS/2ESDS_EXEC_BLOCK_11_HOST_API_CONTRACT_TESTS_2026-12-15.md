@@ -5,7 +5,7 @@
 **Base SHA:** `c08e30b12d86815735d9e4cebfc96546dda42d22`  
 **Work branch:** `work/stage1-7-block11-host-contract-tests-2026-12-15`  
 **PR:** [#59](https://github.com/MyFajr/2esds/pull/59) — Draft  
-**Current PR SHA:** `f026cd2be58012ec719e196a4a82d5bad7052830`
+**Current PR SHA:** `7ecfe9ce1c1c0d6be6f673e97dfe666577fe75a2`
 
 ## Objective
 
@@ -23,15 +23,14 @@ Strengthen automated verification of the Obsidian-facing workspace contract with
 2. Updated `docs/testing/strategy.md` to distinguish Host API contract tests from Host integration and Device smoke. It explicitly states that mocked Obsidian API tests and Chromium E2E do not prove native host behavior.
 3. Added the new test file to the existing Package workflow's explicit Prettier and staging lists so the workflow formats and commits it consistently with the other curated test files.
 
-## Validation
+## Validation — exact PR SHA
 
-- New test file, testing strategy and Package workflow were fetched back from GitHub and inspected.
-- Initial CI on `bb05db17d3cc44fcd8c3bca28514e0861269938c` caught a test-harness defect: the private activation method was invoked unbound, so its `this` context was missing. The first test run had 1173 PASS / 4 FAIL; the four failures were all caused by this helper.
-- The helper was corrected to bind `activateMainView` to the plugin instance. Corrected PR head: `f026cd2be58012ec719e196a4a82d5bad7052830`.
-- Corrected exact-SHA CI run: [49606123316](https://github.com/MyFajr/2esds/actions/runs/49606123316) — **IN PROGRESS at report update**.
-- Corrected exact-SHA Package run: [49606123544](https://github.com/MyFajr/2esds/actions/runs/49606123544) — **IN PROGRESS at report update**.
-- Earlier corrected-format CI run on `51be8ba65e6c316fb9435499bbe4e41a77a9ddb0` confirmed TypeScript, ESLint and Prettier PASS and Chromium browser E2E PASS, but Unit failed on the unbound helper. Do not treat it as final validation.
-- No local execution is claimed. Final PASS/FAIL must be read from the exact final PR SHA and its real workflow runs.
+**Final source SHA at this update:** `7ecfe9ce1c1c0d6be6f673e97dfe666577fe75a2`.
+
+- CI quality gate [#1310](https://github.com/MyFajr/2esds/actions/runs/49606318160): **PASS** — TypeScript, ESLint, Prettier, 105/105 test files, 1177/1177 tests, production build and package validation.
+- Package [#588](https://github.com/MyFajr/2esds/actions/runs/49606318269): **PASS** — exact source build, manifest/version, installable inventory, reproducibility, SHA-256 and ZIP structure checks.
+- Chromium E2E first attempt in CI #1310 failed to start Chromium because the DevToolsActivePort endpoint file did not appear before timeout. This is an infrastructure startup failure, not a reported UI assertion failure.
+- The failed Chromium E2E job was rerun without source changes. The retry was **IN PROGRESS at report update**. Overall CI is not yet green until this retry passes.
 
 ## Scope and evidence boundary
 
@@ -43,4 +42,4 @@ No live vault, notes, frontmatter/Properties, Obsidian settings, installed plugi
 
 ## Disposition
 
-**OPEN — corrected exact-SHA CI and Package runs are in progress.** Do not merge while either required gate is running or failing. Stage 1–7 certification status is unchanged.
+**OPEN — CI quality gate and Package are PASS on the same SHA; only the Chromium E2E retry remains pending.** PR #59 remains Draft and must not be merged until the rerun completes successfully and final head is rechecked. Stage 1–7 certification status is unchanged.
