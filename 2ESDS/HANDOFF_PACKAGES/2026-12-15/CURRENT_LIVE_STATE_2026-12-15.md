@@ -77,3 +77,16 @@ Vloge PR #3 остаётся OPEN / DRAFT / NOT MERGED на отдельной e
 - PR #39 is OPEN / NOT MERGED / mergeable=false on stale base `11b0c3b...`; PR #43 is OPEN / NOT MERGED / stacked on historical Stage 1 branch. Do not merge either wholesale.
 - Source review queued F-01 (stale import activity flag after commit) and F-02 (unawaited permanent-delete note-reference cleanup). Details and exact source evidence are in [Block 01 report](https://github.com/saxaravgl-creator/Vloge/blob/coordination/2esds-master-handoff-2026-12-10/2ESDS/EXECUTION_REPORTS/2ESDS_EXEC_BLOCK_01_LIVE_REVALIDATION_2026-12-15.md).
 - The intermediate Package artifact is not verified for installation. Stage 1–7 remains NOT CERTIFIED.
+
+
+## Live refresh — Block 02 / 2026-12-15
+
+- Canonical `MyFajr/2esds:delivery/android-installable` HEAD: `71f7b0b9d2bae95c9aa544e334812355b7224915`.
+- PR #51 is **CLOSED / MERGED** by squash at that exact SHA. Final PR head `e61dbdb71c21089d6c66edd8394122d3c37c1320`; previous base `293ced4f1cf1ab6b0ee4b30b332e98ddd5d39c0a`.
+- Exact PR-head CI #49479537542 PASS + Package #49479537527 PASS on `e61dbdb...`; canonical push CI #49480187115 PASS + Package #49480187259 PASS on `71f7b0b...`. Both gates report 103/103 test files and 1167/1167 tests.
+- Canonical Actions artifact ID `16850243634`; 464,745 bytes; SHA-256 `b56a77a0607ecde957865ae655c4b35af3ee767ae169a499b4347a9ad9014357`.
+- Validated installer ZIP path `dist/2ESDS-Android-install-0.1.3.zip`; size 124,888 bytes; Git blob `e19f33463cad43397bcb72d12e87f7674ddb0033`. Package job passed manifest, exact inventory, reproducibility, SHA-256 and ZIP integrity.
+- PR #39 CLOSED / NOT MERGED as superseded by merged #48; PR #43 CLOSED / NOT MERGED as superseded by merged #49. Their useful work was reconciled and preserved.
+- Remediation closed: discrete import replace selection; awaited permanent-delete note assignment cleanup; import/export activity state reset after commit/unload; device-aware effect budgets; drop over-budget final layer with base-color fallback.
+- Stage 1–7 remain NOT CERTIFIED. Next block: W2 browser E2E spike with native Document/MainViewRenderer + Chromium; current unit UI harness is FakeEl and is not a browser. Real Obsidian host/device E2E remains separately deferred.
+- Full report: [Execution Block 02](../EXECUTION_REPORTS/2ESDS_EXEC_BLOCK_02_PR51_REMEDIATION_AND_INTEGRATION_2026-12-15.md).
