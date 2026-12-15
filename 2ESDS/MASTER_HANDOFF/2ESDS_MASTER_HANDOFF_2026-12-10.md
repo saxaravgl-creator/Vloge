@@ -1731,27 +1731,27 @@ See the complete [Block 10 execution report](2ESDS/EXECUTION_REPORTS/2ESDS_EXEC_
 - **Block 11 CLOSED.** Canonical branch post-merge CI and Package both PASS. No subsequent block started in this execution.
 
 
-## 39. Block 11 final reconciliation and Block 12 start — 2026-12-15
+## 40. Block 12 — desktop viewport and keyboard UI E2E — 2026-12-15
 
-### Block 11 — final live-GitHub disposition
-
-This section supersedes the pending state at the end of §38; §36–§38 are retained as chronological checkpoints.
-
-- PR [#59](https://github.com/MyFajr/2esds/pull/59) is **CLOSED / MERGED** by squash.
-- Final PR head: `7ecfe9ce1c1c0d6be6f673e97dfe666577fe75a2`; canonical merge SHA: `e4a5cb95cbefb402783a854368962de0bb6a39bd`.
-- PR-head CI [49606318160](https://github.com/MyFajr/2esds/actions/runs/49606318160) PASS and Package [49606318269](https://github.com/MyFajr/2esds/actions/runs/49606318269) PASS on the exact final PR head, as recorded in §38.
-- Live readback for the merge SHA reports post-merge CI run [49606814528](https://github.com/MyFajr/2esds/actions/runs/49606814528) SUCCESS and Package run [49606816023](https://github.com/MyFajr/2esds/actions/runs/49606816023) SUCCESS.
-- The merged change adds six mocked Obsidian host-API contract tests. It does not launch Obsidian Desktop or verify native Modal/file-picker behavior. Native host and Android runtime remain NOT VERIFIED; Stage 1–7 remains NOT CERTIFIED.
-
-### Block 12 — desktop viewport and keyboard UI E2E (in progress)
+### Scope and implementation checkpoint
 
 - Work branch: `work/stage1-7-block12-desktop-viewport-keyboard-e2e-2026-12-15`, based on canonical merge SHA `e4a5cb95cbefb402783a854368962de0bb6a39bd`.
-- Draft PR [#60](https://github.com/MyFajr/2esds/pull/60), base `delivery/android-installable`, current source SHA at this checkpoint: `b13e353a26f8e31138f8a3c5a1c24ad1ccf7f301`.
+- Draft PR [#60](https://github.com/MyFajr/2esds/pull/60), base `delivery/android-installable`, current source SHA at this update: `26333d403aa5117ddba7436f60743baa973629d9`.
 - Three files are changed: `scripts/browser-e2e.mjs`, `tests/browser/e2e-entry.ts`, and `docs/testing/strategy.md`. No product runtime or installed-package code is changed.
-- The browser harness now applies the same `UI_ROOT_CLASS` and `data-esds-ui` root marker that `EsdsMainView.onOpen` applies in the real host, so the existing Chromium E2E runs against the production ItemView root contract.
-- Added tablet/desktop viewport checks at 768×1024, 1024×768 and 1440×900. Each records root/navigation widths and overflow, five navigation controls, minimum target height and viewport bounds; a screenshot is saved for each viewport.
-- Added Chrome DevTools keyboard input checks for Tab, Shift+Tab and Enter, including visible focus indication and activation of the Backgrounds navigation tab. Structured results are included in `browser-e2e-result.json`.
-- Exact-head CI [49609473309](https://github.com/MyFajr/2esds/actions/runs/49609473309) and Package [49609473301](https://github.com/MyFajr/2esds/actions/runs/49609473301) were created for the same SHA; both were **PENDING / QUEUED** at this checkpoint. No PASS is claimed.
-- Evidence boundary: this is desktop-sized Chromium UI automation, not an Obsidian Desktop launch. Native Obsidian modals/file pickers, real host lifecycle, physical keyboard behavior, Android and Stage 1–7 certification remain NOT VERIFIED.
+- Browser harness root now receives the same `UI_ROOT_CLASS` and `data-esds-ui` markers as `EsdsMainView.onOpen`.
+- Added viewport contracts for 768×1024, 1024×768 and 1440×900: root/navigation dimensions and overflow, five navigation controls, minimum target height, bottom boundary and button containment; one screenshot per viewport.
+- Added Chrome DevTools Tab, Shift+Tab and Enter input checks, including visible focus indication and Backgrounds-tab activation. The structured viewport/keyboard results are included in `browser-e2e-result.json`.
 
-**Resume:** inspect exact-head CI and Package for PR #60. If either fails, inspect the failing job/log, correct only demonstrated issues, and revalidate the new exact head. Do not merge until both required gates pass on one unchanged final PR SHA. After merge, recheck CI and Package on the canonical merge SHA and update this handoff with the final run IDs and artifact evidence.
+### Exact-SHA validation and correction history
+
+- Initial exact-head CI [49609473309](https://github.com/MyFajr/2esds/actions/runs/49609473309) on source SHA `b13e353a26f8e31138f8a3c5a1c24ad1ccf7f301` failed in two places: Prettier check flagged `scripts/browser-e2e.mjs`; Chromium E2E reached the keyboard scenario but Enter did not activate Backgrounds. Typecheck and ESLint had passed. No product-runtime defect was identified.
+- Package [49609473301](https://github.com/MyFajr/2esds/actions/runs/49609473301) succeeded on that initial SHA and automatically committed its formatting output as `7e6b006cff8c0fb1bb2ded47f853616db6b9a0cf`.
+- The browser failure artifact [16912678446](https://github.com/MyFajr/2esds/actions/runs/49609473309/artifacts/16912678446) was uploaded (895,344 bytes; SHA-256 `c9f11fa97ef3c30e7267d1ec503be4259f5632ef81d0a3b22ea1395d0f46f5a6`). It records the failing run and must not be described as a pass.
+- Corrected Enter dispatch to include the Enter character payload in the CDP keyDown event and simplified the keyUp payload. Latest PR-head source at this checkpoint is `26333d403aa5117ddba7436f60743baa973629d9`.
+- A fresh CI and Package PASS on this latest exact SHA has **not yet been verified**. Do not merge. Re-fetch the live PR head and inspect its exact-SHA workflow runs before any further disposition.
+
+### Evidence boundary
+
+This block tests desktop-sized Chromium UI and browser keyboard input only. It is not an Obsidian Desktop launch, native modal/file-picker verification, actual host lifecycle test, or physical keyboard/device test. Native Obsidian Desktop and Android remain NOT VERIFIED; Stage 1–7 remains NOT CERTIFIED.
+
+**Resume:** inspect exact-head CI/Package for the latest PR #60 SHA. Fix only confirmed failures, verify the final unchanged SHA, and record successful PR-head and post-merge runs before closing this block.
