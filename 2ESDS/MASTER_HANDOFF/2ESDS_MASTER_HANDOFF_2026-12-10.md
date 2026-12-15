@@ -1672,3 +1672,18 @@ See the complete [Block 09 execution report](2ESDS/EXECUTION_REPORTS/2ESDS_EXEC_
 - W0 branch/PR audit: fork PR #4's main Grid/List, density, sort, callout-preview and view-leaf behaviors already exist in canonical code/tests (do not duplicate-merge). Fork PR #10's 16 MiB per-record removal and ZIP budget behavior are already covered canonically (do not cherry-pick blindly). Fork PR #8 remains stale and contains a useful unmerged fail-closed test-discovery/core-boundary guard; current `vitest.config.ts` still has `passWithNoTests: true`, and PR CI uses default checkout rather than explicitly pinning the head SHA. Fork PR #9 remains a separate Stage 2 semantic-policy change requiring accepted-ADR/catalog reconciliation before integration. Fork delivery branch is diverged: canonical has 37 commits not in fork; fork has one fork-only commit. Upstream PRs #39/#40/#42/#43 closed unmerged; #41/#44/#55/#56/#57 are merged.
 - **Block 09 stopped after merge, canonical post-merge CI/Package PASS and handoff update. No Block 10 changes started.** Next recommended bounded block is a fresh canonical-branch rebase/review of PR #8's test-integrity changes; keep Stage 2 PR #9 separate pending normative reconciliation.
 
+
+
+## 35. Execution checkpoint — Block 10 / 2026-12-15 — Fail-closed test discovery, core AST boundary and exact-SHA CI
+
+See the complete [Block 10 execution report](2ESDS/EXECUTION_REPORTS/2ESDS_EXEC_BLOCK_10_CI_TEST_GUARDS_2026-12-15.md).
+
+- PR [#58](https://github.com/MyFajr/2esds/pull/58) CLOSED / MERGED by squash. PR-head SHA checked: `484c1c41190b86587c7838b042720ac48e831750`; canonical merge SHA / HEAD: `c08e30b12d86815735d9e4cebfc96546dda42d22`.
+- Exactly six files changed; no product runtime or UI handler changes.
+- Removed Vitest `passWithNoTests: true`; added AST-based `src/core` import/runtime boundary checks and negative fixture tests; added package validation to the standard check; pinned CI/Package checkout and Browser/Package artifact names to exact source SHA; refreshed testing evidence boundaries.
+- PR-head CI [49603333970](https://github.com/MyFajr/2esds/actions/runs/49603333970) PASS — 104/104 files, 1171/1171 tests, typecheck, lint, Prettier, build, validation and Chromium UI E2E PASS. Browser artifact [16911545299](https://github.com/MyFajr/2esds/actions/runs/49603333970/artifacts/16911545299), 112,788 bytes.
+- PR-head Package [49603333759](https://github.com/MyFajr/2esds/actions/runs/49603333759) PASS — manifest/version, exact inventory, reproducibility, SHA-256 and ZIP integrity. Artifact [16911820476](https://github.com/MyFajr/2esds/actions/runs/49603333759/artifacts/16911820476), 465,033 bytes.
+- Canonical post-merge CI [49603743409](https://github.com/MyFajr/2esds/actions/runs/49603743409) PASS — exact merge SHA, 104/104 files and 1171/1171 tests; Chromium E2E PASS. Browser artifact [16910732663](https://github.com/MyFajr/2esds/actions/runs/49603743409/artifacts/16910732663), 112,788 bytes.
+- Canonical post-merge Package [49603743629](https://github.com/MyFajr/2esds/actions/runs/49603743629) PASS — manifest/version, exact four-file dist inventory, reproducibility, SHA-256 and ZIP integrity. Artifact [16911915553](https://github.com/MyFajr/2esds/actions/runs/49603743629/artifacts/16911915553), 465,033 bytes.
+- Stage 1–7 remains NOT CERTIFIED. Native Obsidian Desktop modals/pickers, real host lifecycle, keyboard/focus, physical Android and complete viewport/feedback matrices remain NOT VERIFIED. No personal vault/profile/device/data used. Stage 8, releases/tags and Community Plugins remain out of scope.
+- **Block 10 stopped after PR #58 merge, canonical post-merge CI/Package PASS and handoff update. No Block 11 started.**
