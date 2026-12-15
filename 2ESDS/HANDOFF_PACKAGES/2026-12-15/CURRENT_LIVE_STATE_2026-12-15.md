@@ -58,3 +58,12 @@ Vloge PR #3 остаётся OPEN / DRAFT / NOT MERGED на отдельной e
 Не использовать старый архив как основу для слепого overwrite. Кодовые snapshot links:
 - [Canonical base ZIP](https://github.com/MyFajr/2esds/archive/293ced4f1cf1ab6b0ee4b30b332e98ddd5d39c0a.zip)
 - [PR #51 source ZIP](https://github.com/MyFajr/2esds/archive/b524df0168e8add13b4e1e2ef6f54f8b44da81a5.zip)
+
+
+## Final GitHub publication readback — 2026-12-15
+
+- Vloge handoff branch after archive publication: `b8a0dcc683198e6fb0e3edb58051c57561663eef`.
+- Final handoff ZIP: `2ESDS/HANDOFF_PACKAGES/2026-12-15/2ESDS_NEW_CHAT_HANDOFF_2026-12-15.zip`.
+- Exact GitHub tree entry size: **4,119 bytes**; Git blob SHA: `278674ad51aaf6179cba067a2c75569bae018fe6`.
+- SHA-256 of exact local ZIP: `05642b1c5eef50921c492b11f67f10bbbdd27e98a982ffec4b5059ddcdcdca80`; Git blob SHA computed from those same bytes matches GitHub readback. Local ZIP CRC test passed.
+- Companion README, checksum, prompt, and MASTER HANDOFF correction are committed next to the ZIP.
