@@ -1553,3 +1553,19 @@ Before starting the next bounded execution block, the current product and handof
 Block 04 was limited to approximately 90 GitHub API operations and is now stopped. The append-only evidence is [2ESDS_EXEC_BLOCK_04_CHROMIUM_TRASH_CONFIRMATION_2026-12-15.md](../EXECUTION_REPORTS/2ESDS_EXEC_BLOCK_04_CHROMIUM_TRASH_CONFIRMATION_2026-12-15.md). A focused real-Chromium test was added to `tests/browser/e2e-entry.ts` (100 additions, 0 deletions) on branch `work/chromium-block04-trash-confirmation-2026-12-15`, final head `cfe9af6b21cea7850eaa9bd58b308030768e9a65`, PR #53. It covers the actual UI route into Trash, visible permanent-delete confirmation, no mutation before confirmation, Cancel preservation/focus restoration, Confirm delete, status announcement and authoritative reload readback. PR #53 remains OPEN / UNMERGED; CI #49547509695 and Package #49547509770 were IN_PROGRESS at the last check. Do not claim test PASS until terminal runs and evidence are inspected. Canonical product branch is still `b475114e3f308fe26af851542bb791c3b6cae139`.
 
 The initial freeze for this block was separately published in `2ESDS_EXEC_BLOCK_04_PRE_RUN_FREEZE_2026-12-15.md`. This is a partial UI scenario, not full button coverage. Empty-Trash durable readback (handler currently calls `void session?.afterMutation()`), trash restore, import/export browser flows, backup restore confirmation, full feedback/keyboard/viewport matrix all remain NOT VERIFIED. Obsidian host E2E remains NOT VERIFIED; Stage 1–7 remains NOT CERTIFIED. The existing handoff ZIP remains the Block 03 archive and has not been refreshed with this checkpoint/PR. The next chat must resume by resolving PR #53 exact-head CI/Package and artifact evidence, then update the archive/checksum only after the PR disposition is final.
+
+
+## 29. Execution checkpoint — Block 05 / 2026-12-15
+
+The bounded batch is closed after approximately 70 GitHub operations. Full report: [2ESDS_EXEC_BLOCK_05_PR53_MERGE_AND_CANONICAL_VALIDATION_2026-12-15.md](../EXECUTION_REPORTS/2ESDS_EXEC_BLOCK_05_PR53_MERGE_AND_CANONICAL_VALIDATION_2026-12-15.md).
+
+- PR #53 CLOSED / MERGED by squash at canonical `delivery/android-installable` HEAD `38bd19f2599744002f468d75121a4b6851a29a78`; PR head `34ee096a5e815ecda3cdbb5f42ea37e46df23a92`.
+- PR-head CI #49548325739 PASS and Package #49548325810 PASS. Canonical post-merge CI #49548640258 PASS and Package #49548640269 PASS.
+- Canonical CI: 103/103 test files and 1167/1167 tests; typecheck, lint, formatting, build and package validation PASS.
+- PR adds 103 lines to `tests/browser/e2e-entry.ts` only; no production implementation files changed. Chromium verifies Trash permanent-delete confirmation, no mutation before confirmation, Cancel preservation/focus restoration, Confirm delete, status announcement and authoritative reload readback.
+- Browser artifact #16883442078 (41,143 bytes; SHA-256 `9ed9f6732cea1f9fc88f00bccd15b2864db9a55a2cec21f1b0f8bce6324a29d8`). Package artifact #16883481281 (464,748 bytes; SHA-256 `bfd22e81f0003d02451917b5de274dd34bb25549f9936972cf934da448988837`). Both PASS.
+- Installer v0.1.3 unchanged: 124,889 bytes, Git blob `1a6308dcfd291e902de33e9dc2257d9fa76fd5a5`.
+- Empty Trash persistence/readback, Trash restore, import/export UI, backup restore confirmation, remaining feedback states, complete keyboard/focus and tablet/desktop remain NOT VERIFIED. `action.trash.empty` currently calls `void session?.afterMutation()`; test it before certification.
+- Obsidian host E2E NOT VERIFIED; Stage 1–7 NOT CERTIFIED. Only disposable profile/vault may be used. Stage 8/release/tags/Community Plugins out of scope.
+
+This supersedes the earlier pending PR #53 status in §28; historical records are retained.
