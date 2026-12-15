@@ -1572,3 +1572,35 @@ This supersedes the earlier pending PR #53 status in §28; historical records ar
 
 
 **Final handoff archive readback — Block 05:** `2ESDS/HANDOFF_PACKAGES/2026-12-15/2ESDS_NEW_CHAT_HANDOFF_2026-12-15.zip`, 31,345 bytes; SHA-256 `b8ba6dc1a344470d0d059381691c90e4fee9e1c336f2f1deec89206929d7be76`; Git blob `7a9a57149d33c480f6a9dc6decd6bd9e9e1553d2`. GitHub directory readback confirms the exact size and blob SHA. ZIP stores four current files: START_HERE, CURRENT_LIVE_STATE, PROMPT_FOR_NEW_CHAT and SOURCE_LINKS. README and CHECKSUMS were updated and read back with matching checksum.
+
+
+---
+
+## 30. Execution checkpoint — Block 06 / 2026-12-15 — Trash durable commit and E2E
+
+See the complete [Block 06 execution report](../EXECUTION_REPORTS/2ESDS_EXEC_BLOCK_06_TRASH_EMPTY_RESTORE_2026-12-15.md).
+
+**Canonical product state:** `MyFajr/2esds:delivery/android-installable` is at merge commit `2e24d8012e39107861878b40886dfc0c3b6f6951`. PR [#54](https://github.com/MyFajr/2esds/pull/54) is CLOSED / MERGED by squash. Previous base was Block 05 HEAD `38bd19f2599744002f468d75121a4b6851a29a78`; exact PR head was `dacfa78a2df970c466c57426e680ad1f09a77324`.
+
+**Confirmed defects fixed:** `action.trash.empty` and `action.trash.restore` previously launched `session.afterMutation()` without awaiting it. Both handlers now wait for durable persistence; storage failure produces warning rather than success, and Restore logs a failed activity outcome when its persistence commit cannot be confirmed.
+
+**Browser UI E2E:** Chromium/CDP through production MainViewRenderer/ActionDispatcher and synthetic PluginDataHost now covers:
+- Trash Restore via visible UI, delayed save, no premature success feedback, success announcement and authoritative reload/readback.
+- Empty Trash confirmation, non-mutating Cancel, focus restoration, mixed Palette + Background fixtures, delayed-save gate, success feedback only after commit, and authoritative reload/readback.
+- All new Block 06 result flags passed. This remains synthetic-host Chromium evidence, not Obsidian Desktop host E2E.
+
+**Exact PR-head gates on `dacfa78a2df970c466c57426e680ad1f09a77324`:**
+- CI [49569187522](https://github.com/MyFajr/2esds/actions/runs/49569187522) PASS; Chromium E2E PASS; 103/103 test files and 1167/1167 tests; typecheck, lint, Prettier, build and package validation PASS.
+- Package [49569187530](https://github.com/MyFajr/2esds/actions/runs/49569187530) PASS; manifest/version, dist inventory, source reproducibility, SHA-256, ZIP structure/entry integrity PASS.
+- Browser artifact [16893822066](https://github.com/MyFajr/2esds/actions/runs/49569187522/artifacts/16893822066), 47,849 bytes, SHA-256 `136ef1a7fffcb39ad601c010fff3001cc807553ab6a629d806cc40d983deb48c`.
+- PR package artifact [16893842345](https://github.com/MyFajr/2esds/actions/runs/49569187530/artifacts/16893842345), 465,033 bytes, SHA-256 `3349e40a09aa771bb763b5c5c93af5b4665e108eaaba97d1a4b01ea3763707f8`.
+
+**Canonical post-merge exact-SHA gates on `2e24d8012e39107861878b40886dfc0c3b6f6951`:**
+- Push CI [49569608034](https://github.com/MyFajr/2esds/actions/runs/49569608034) PASS; quality gate and Chromium E2E both PASS.
+- Push Package [49569608078](https://github.com/MyFajr/2esds/actions/runs/49569608078) PASS; manifest/version, exact dist inventory, reproducibility, SHA-256 and ZIP integrity PASS.
+- Canonical package artifact [16894803019](https://github.com/MyFajr/2esds/actions/runs/49569608078/artifacts/16894803019), 465,033 bytes, SHA-256 `0357871ae3935db238cfcefe17061d77e0c630103033f7bbf4cdaf52b35115a3`.
+- Manifest version remains `0.1.3`.
+
+**Residuals:** ZIP import picker cancel/preview/entry selection/conflict/commit; export cancel/save; backup restore confirmation; warning/partial/error/empty/progress feedback; full keyboard/focus and tablet/desktop matrix remain NOT VERIFIED. Obsidian Desktop host E2E remains NOT VERIFIED; Stage 1–7 remains NOT CERTIFIED. No personal vault/profile/device was used. Stage 8/release/tags/Community Plugins remain out of scope.
+
+**Next bounded block:** W2 ZIP import UI scenarios first, then export cancel/save and backup restore confirmation. Use 50–100-operation bounded execution; append report, revalidate exact refs and stop.
