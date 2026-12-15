@@ -1,49 +1,44 @@
 # 2ESDS — актуальное состояние на 15 декабря 2026
 
-**Состояние проверено после Block 06 и post-merge GitHub Actions.** При старте следующего сеанса всё равно выполнить W0 live re-fetch.
+**Состояние проверено после Block 07 и post-merge GitHub Actions на точном canonical SHA.** При старте следующего сеанса всё равно выполнить W0 live re-fetch.
 
 ## Канонические источники
 - Код: [MyFajr/2esds](https://github.com/MyFajr/2esds), ветка `delivery/android-installable`.
-- Канонический HEAD: `2e24d8012e39107861878b40886dfc0c3b6f6951`.
+- Канонический HEAD: `96455461f4a1dae0ca6d66050cc9d5994b927e54`.
 - Документация и отчёты: [Vloge](https://github.com/saxaravgl-creator/Vloge), ветка `coordination/2esds-master-handoff-2026-12-10`.
 - Активное ТЗ: [MASTER RE-AUDIT / RECURSIVE EXECUTION / UI E2E, 2026-12-12](https://github.com/saxaravgl-creator/Vloge/blob/coordination/2esds-master-handoff-2026-12-10/2ESDS/EXECUTION_TASKS/2ESDS_MASTER_REAUDIT_RECURSIVE_EXECUTION_UI_E2E_2026-12-12.md), W0–W10.
 - Основной журнал: [MASTER HANDOFF](https://github.com/saxaravgl-creator/Vloge/blob/coordination/2esds-master-handoff-2026-12-10/2ESDS/MASTER_HANDOFF/2ESDS_MASTER_HANDOFF_2026-12-10.md).
 
 ## Последний завершённый блок
-[Block 06 — Trash restore / Empty Trash](https://github.com/saxaravgl-creator/Vloge/blob/coordination/2esds-master-handoff-2026-12-10/2ESDS/EXECUTION_REPORTS/2ESDS_EXEC_BLOCK_06_TRASH_EMPTY_RESTORE_2026-12-15.md)
+[Block 07 — ZIP Import / Export / Backup Restore E2E](https://github.com/saxaravgl-creator/Vloge/blob/coordination/2esds-master-handoff-2026-12-10/2ESDS/EXECUTION_REPORTS/2ESDS_EXEC_BLOCK_07_ZIP_IMPORT_EXPORT_BACKUP_RESTORE_2026-12-15.md)
 
-- PR [#54](https://github.com/MyFajr/2esds/pull/54): CLOSED / MERGED.
-- Merge commit: `2e24d8012e39107861878b40886dfc0c3b6f6951`.
-- Исправлены два подтверждённых дефекта: Empty Trash и Restore теперь ожидают durable persistence и не выдают ложный успех при проблеме записи.
-- Chromium UI E2E проверил видимое восстановление, отмену очистки, фокус, отложенную запись, правильный feedback и authoritative reload/readback.
-- Все новые browser assertions PASS.
+- PR [#55](https://github.com/MyFajr/2esds/pull/55): CLOSED / MERGED (squash).
+- PR-head: `775704c89d8153644b1da4a10d9f23d8edd7ee17`.
+- Merge commit / current canonical HEAD: `96455461f4a1dae0ca6d66050cc9d5994b927e54`.
+- Изменён только `tests/browser/e2e-entry.ts` (333 additions; production runtime без изменений).
+- Добавлены 12 новых Chromium E2E assertions для ZIP import cancellation/selection/conflict/readback, Export cancel/save, Backup create/restore confirmation, durable commit и authoritative readback.
+- Chromium проверяет видимые Settings actions и реальный production renderer/dispatcher/handlers. Для native file picker, nested archive review, import/export selection/conflict modals использован deterministic PackageFileIO test adapter; реальные Obsidian modal interactions остаются NOT VERIFIED.
 
-## Проверки на точных SHA
+## Проверки на точном canonical SHA `96455461f4a1dae0ca6d66050cc9d5994b927e54`
 
-**PR-head `dacfa78a2df970c466c57426e680ad1f09a77324`:**
-- CI [49569187522](https://github.com/MyFajr/2esds/actions/runs/49569187522): PASS.
-- Package [49569187530](https://github.com/MyFajr/2esds/actions/runs/49569187530): PASS.
-- 103/103 test files; 1167/1167 tests.
-- Browser artifact [16893822066](https://github.com/MyFajr/2esds/actions/runs/49569187522/artifacts/16893822066), 47,849 bytes, SHA-256 `136ef1a7fffcb39ad601c010fff3001cc807553ab6a629d806cc40d983deb48c`.
-- Package artifact [16893842345](https://github.com/MyFajr/2esds/actions/runs/49569187530/artifacts/16893842345), 465,033 bytes, SHA-256 `3349e40a09aa771bb763b5c5c93af5b4665e108eaaba97d1a4b01ea3763707f8`.
-
-**Canonical merge SHA `2e24d8012e39107861878b40886dfc0c3b6f6951`:**
-- Push CI [49569608034](https://github.com/MyFajr/2esds/actions/runs/49569608034): PASS (Quality gate + Chromium UI E2E).
-- Push Package [49569608078](https://github.com/MyFajr/2esds/actions/runs/49569608078): PASS (manifest/version, dist inventory, source reproducibility, SHA-256, ZIP structure/entry integrity).
-- Canonical Package artifact [16894803019](https://github.com/MyFajr/2esds/actions/runs/49569608078/artifacts/16894803019), 465,033 bytes, SHA-256 `0357871ae3935db238cfcefe17061d77e0c630103033f7bbf4cdaf52b35115a3`.
-- Plugin version remains `0.1.3`.
+- CI [49574181570](https://github.com/MyFajr/2esds/actions/runs/49574181570): PASS — Quality gate + Chromium UI E2E.
+- Package [49574181500](https://github.com/MyFajr/2esds/actions/runs/49574181500): PASS — quality gate, manifest/version, dist inventory, reproducibility, SHA-256, ZIP structure/entry integrity.
+- 103/103 test files; 1167/1167 tests; typecheck, lint, Prettier, build and validation PASS.
+- Browser artifact [16897915276](https://github.com/MyFajr/2esds/actions/runs/49574181570/artifacts/16897915276): 107,230 bytes; SHA-256 `96cf912e170533e061a79829cf8188ac3a374e3ecccb43e043f075a4f2c0696c`.
+- Package artifact [16897350900](https://github.com/MyFajr/2esds/actions/runs/49574181500/artifacts/16897350900): 465,033 bytes; Actions artifact SHA-256 `b5c44ca4ac8d750764bedc06d830c7bbb511c7a15c76a2ddbc93676aff30ff6e`.
+- Installer `dist/2ESDS-Android-install-0.1.3.zip`: 124,983 bytes; Git blob `07ffbf25d013f2ab516ad7620eb478f1348e8403`. Manifest version `0.1.3`.
 
 ## Что остаётся NOT VERIFIED
-- ZIP Import: picker cancellation, inspect/preview, entry selection, conflict resolution, commit, authoritative readback.
-- Export cancellation/save result.
-- Backup restore confirmation.
-- Warning/partial/error/empty/progress feedback matrix.
-- Full keyboard/focus and tablet/desktop viewport matrix.
-- Real Obsidian Desktop host E2E.
+- Реальный Obsidian Desktop host E2E.
+- Нативные Obsidian file picker/modal interactions: inspect/preview, import entry selection/conflict dialogs, export selection dialog; keyboard/focus behavior внутри native modals.
+- Replace/duplicate conflict variants и category mapping.
+- Background ZIP и full bundle ZIP import.
+- Полная матрица warning/partial/error/empty/progress feedback.
+- Полная tablet/desktop viewport matrix.
 
-**Stage 1–7: NOT CERTIFIED.** Chromium synthetic-host tests are not Obsidian-host tests. Use only synthetic data and disposable test environments; never access the owner's personal vault/profile/device/data. Stage 8, production release/tags and Community Plugins remain out of scope.
+**Stage 1–7: NOT CERTIFIED.** Chromium synthetic-host tests are not Obsidian-host tests. Использовать только synthetic data и disposable test environments; никогда не обращаться к личному vault/profile/device/data владельца. Stage 8, production release/tags и Community Plugins остаются вне scope.
 
-## Следующая работа — Block 07
-Продолжить W2 с ZIP Import UI E2E: отмена picker → preview/inspect → выбор записей → разрешение конфликтов → commit → durable reload/readback → feedback. Затем Export cancel/save и backup restore confirmation.
+## Следующая работа — Block 08 (не начат)
+Изолированное тестирование native Obsidian platform modal adapter в disposable host; завершить inspect/preview, conflict variants, category mapping, background/bundle ZIP import, клавиатуру/focus и дополнительные feedback состояния. Не повторять уже прошедшие Block 07 Chromium flows без причины.
 
-Правило исполнения: один ограниченный блок примерно на 50–100 GitHub operations; после него остановиться, опубликовать append-only report, обновить handoff и перепроверить публикацию. Не повторять сценарии Block 03–06.
+**Остановка:** Block 07 завершён, handoff обновляется; следующий блок не начинался.
