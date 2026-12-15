@@ -1852,3 +1852,18 @@ Execution checkpoint: [2ESDS_EXEC_BLOCK_14_MODAL_RESILIENCE_2026-12-15.md](../EX
 - No merge until CI completes PASS on the same unchanged head. No merge attempted.
 - Native Obsidian Desktop and physical Android remain NOT VERIFIED. Stage 1–7 remains NOT CERTIFIED. No release/tag/Stage 8 action.
 - **Block 14 remains OPEN pending final CI and PR disposition.**
+
+
+## 46. Block 14 CLOSED — canonical post-merge gates PASS — 2026-12-15
+
+- Final execution record: [Block 14 modal resilience report](../EXECUTION_REPORTS/2ESDS_EXEC_BLOCK_14_MODAL_RESILIENCE_2026-12-15.md).
+- PR [#63](https://github.com/MyFajr/2esds/pull/63) is CLOSED / MERGED (squash). Merge commit: `de67e31a849c3b300456ea8f4aa4dec323910466`.
+- Canonical `delivery/android-installable` branch was read back after merge at exactly `de67e31a849c3b300456ea8f4aa4dec323910466`.
+- Before merge, unchanged PR head `613147e7308bd4d522db00ebc4319c9d5f8708df` passed CI #1342 [49619296121](https://github.com/MyFajr/2esds/actions/runs/49619296121) and Package #620 [49619295741](https://github.com/MyFajr/2esds/actions/runs/49619295741). CI includes TypeScript, ESLint, Prettier, unit tests, build, validation and Chromium Browser UI E2E. Package includes exact-source quality gate, manifest/version, exact four-file inventory, reproducibility, SHA-256 and ZIP integrity.
+- Post-merge canonical CI #1343 [49619624233](https://github.com/MyFajr/2esds/actions/runs/49619624233): **PASS** (Quality gate and Chromium Browser UI E2E).
+- Post-merge canonical Package #621 [49619624210](https://github.com/MyFajr/2esds/actions/runs/49619624210): **PASS** (quality, manifest/version, inventory, reproducibility, SHA-256, ZIP integrity and artifact upload).
+- Canonical installable package artifact: [16916743015](https://github.com/MyFajr/2esds/actions/runs/49619624210/artifacts/16916743015), 465,136 bytes, generated from merge SHA `de67e31...`.
+- The implementation handles rejected nested ZIP opens, restores modal readiness with an actionable message, and prevents late async results from rendering after dismissal. Regression tests cover rejection recovery/retry and close-during-open.
+- Product version remains 0.1.3. No release, tag, or Stage 8 action.
+- Native Obsidian Desktop and physical Android execution remain **NOT VERIFIED**; therefore Stage 1–7 overall remains **NOT CERTIFIED**.
+- **Block 14 CLOSED.** Both required gates passed on exact PR head and again on canonical post-merge SHA.
