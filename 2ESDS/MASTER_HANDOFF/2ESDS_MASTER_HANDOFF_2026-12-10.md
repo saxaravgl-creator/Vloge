@@ -1731,27 +1731,53 @@ See the complete [Block 10 execution report](2ESDS/EXECUTION_REPORTS/2ESDS_EXEC_
 - **Block 11 CLOSED.** Canonical branch post-merge CI and Package both PASS. No subsequent block started in this execution.
 
 
-## 40. Block 12 — desktop viewport and keyboard UI E2E — 2026-12-15
+## 40. Block 12 CLOSED — desktop viewport and keyboard UI E2E — 2026-12-15
 
-### Scope and implementation checkpoint
+Execution report: [2ESDS_EXEC_BLOCK_12_DESKTOP_VIEWPORT_KEYBOARD_E2E_2026-12-15.md](../EXECUTION_REPORTS/2ESDS_EXEC_BLOCK_12_DESKTOP_VIEWPORT_KEYBOARD_E2E_2026-12-15.md).
 
-- Work branch: `work/stage1-7-block12-desktop-viewport-keyboard-e2e-2026-12-15`, based on canonical merge SHA `e4a5cb95cbefb402783a854368962de0bb6a39bd`.
-- Draft PR [#60](https://github.com/MyFajr/2esds/pull/60), base `delivery/android-installable`, current source SHA at this update: `26333d403aa5117ddba7436f60743baa973629d9`.
-- Three files are changed: `scripts/browser-e2e.mjs`, `tests/browser/e2e-entry.ts`, and `docs/testing/strategy.md`. No product runtime or installed-package code is changed.
-- Browser harness root now receives the same `UI_ROOT_CLASS` and `data-esds-ui` markers as `EsdsMainView.onOpen`.
-- Added viewport contracts for 768×1024, 1024×768 and 1440×900: root/navigation dimensions and overflow, five navigation controls, minimum target height, bottom boundary and button containment; one screenshot per viewport.
-- Added Chrome DevTools Tab, Shift+Tab and Enter input checks, including visible focus indication and Backgrounds-tab activation. The structured viewport/keyboard results are included in `browser-e2e-result.json`.
+### Scope and implementation
 
-### Exact-SHA validation and correction history
+- Work branch: work/stage1-7-block12-desktop-viewport-keyboard-e2e-2026-12-15; created from canonical Block 11 merge SHA e4a5cb95cbefb402783a854368962de0bb6a39bd.
+- PR [#60](https://github.com/MyFajr/2esds/pull/60) CLOSED / MERGED by squash. Final PR head: 26333d403aa5117ddba7436f60743baa973629d9. Canonical merge SHA: b8dae84acb56746017a3b6bf2d3a879f20883ab3.
+- Three files changed: scripts/browser-e2e.mjs, tests/browser/e2e-entry.ts, docs/testing/strategy.md. No production plugin runtime, host adapter or installed-package source behavior changed.
+- The browser harness now applies the same UI_ROOT_CLASS and data-esds-ui root marker that EsdsMainView.onOpen applies.
+- Added tablet/desktop viewport contracts at 768×1024, 1024×768 and 1440×900, plus a screenshot for each viewport and structured JSON evidence.
+- Added CDP keyboard input coverage for Tab, Shift+Tab and Enter, including focus-visible and Backgrounds activation assertions.
 
-- Initial exact-head CI [49609473309](https://github.com/MyFajr/2esds/actions/runs/49609473309) on source SHA `b13e353a26f8e31138f8a3c5a1c24ad1ccf7f301` failed in two places: Prettier check flagged `scripts/browser-e2e.mjs`; Chromium E2E reached the keyboard scenario but Enter did not activate Backgrounds. Typecheck and ESLint had passed. No product-runtime defect was identified.
-- Package [49609473301](https://github.com/MyFajr/2esds/actions/runs/49609473301) succeeded on that initial SHA and automatically committed its formatting output as `7e6b006cff8c0fb1bb2ded47f853616db6b9a0cf`.
-- The browser failure artifact [16912678446](https://github.com/MyFajr/2esds/actions/runs/49609473309/artifacts/16912678446) was uploaded (895,344 bytes; SHA-256 `c9f11fa97ef3c30e7267d1ec503be4259f5632ef81d0a3b22ea1395d0f46f5a6`). It records the failing run and must not be described as a pass.
-- Corrected Enter dispatch to include the Enter character payload in the CDP keyDown event and simplified the keyUp payload. Latest PR-head source at this checkpoint is `26333d403aa5117ddba7436f60743baa973629d9`.
-- A fresh CI and Package PASS on this latest exact SHA has **not yet been verified**. Do not merge. Re-fetch the live PR head and inspect its exact-SHA workflow runs before any further disposition.
+### Verified viewport and keyboard results
 
-### Evidence boundary
+| Viewport | Root width / scroll | Nav width / scroll | Minimum button height | Nav bottom | Result |
+|---|---:|---:|---:|---:|---|
+| 768×1024 | 737 / 737 px | 737 / 737 px | 52.9375 px | 1009 px | PASS |
+| 1024×768 | 993 / 993 px | 993 / 993 px | 52.9375 px | 753 px | PASS |
+| 1440×900 | 1409 / 1409 px | 1409 / 1409 px | 52.9375 px | 885 px | PASS |
 
-This block tests desktop-sized Chromium UI and browser keyboard input only. It is not an Obsidian Desktop launch, native modal/file-picker verification, actual host lifecycle test, or physical keyboard/device test. Native Obsidian Desktop and Android remain NOT VERIFIED; Stage 1–7 remains NOT CERTIFIED.
+- All viewports show five navigation controls, no root/navigation horizontal overflow, controls inside navigation and navigation within viewport bounds.
+- Tab to Backgrounds PASS; :focus-visible PASS with 2 px outline; Shift+Tab to Palettes PASS; Enter activation of Backgrounds PASS.
+- Browser E2E JSON reports 54 successful checks and no errors. Canonical post-merge artifact [16912448403](https://github.com/MyFajr/2esds/actions/runs/49610750670/artifacts/16912448403) contains the three viewport screenshots and JSON evidence.
 
-**Resume:** inspect exact-head CI/Package for the latest PR #60 SHA. Fix only confirmed failures, verify the final unchanged SHA, and record successful PR-head and post-merge runs before closing this block.
+### PR-head exact-SHA validation
+
+- Final source SHA 26333d403aa5117ddba7436f60743baa973629d9.
+- CI [#1316](https://github.com/MyFajr/2esds/actions/runs/49610405953) PASS — TypeScript, ESLint, Prettier, 105/105 test files, 1177/1177 tests, build, package validation and Chromium browser UI E2E.
+- Package [#594](https://github.com/MyFajr/2esds/actions/runs/49610405983) PASS — quality, manifest/version, exact inventory, reproducibility, SHA-256 and ZIP structure/integrity.
+
+### Canonical post-merge validation
+
+- Canonical merge SHA b8dae84acb56746017a3b6bf2d3a879f20883ab3.
+- CI [#1317](https://github.com/MyFajr/2esds/actions/runs/49610750670) PASS — TypeScript, ESLint, Prettier, 105/105 test files, 1177/1177 tests, build, package validation and Chromium browser UI E2E.
+- Package [#595](https://github.com/MyFajr/2esds/actions/runs/49610750726) PASS — quality, manifest/version, exact four-file inventory, reproducibility, SHA-256, ZIP structure and ZIP entry comparison.
+- Canonical Package artifact [16914765480](https://github.com/MyFajr/2esds/actions/runs/49610750726/artifacts/16914765480), 465,033 bytes. Plugin version remains 0.1.3; minApp is 1.5.0.
+- Post-merge comparison confirms delivery/android-installable is identical to merge SHA: ahead_by=0, behind_by=0.
+
+### Correction history
+
+- Initial CI [49609473309](https://github.com/MyFajr/2esds/actions/runs/49609473309) found a Prettier mismatch and a missing Enter activation in the test harness. These were test-runner issues, not plugin runtime defects.
+- Package formatting refreshed the runner; CDP Enter keyDown was corrected to include its character payload. The failed initial run artifact [16912678446](https://github.com/MyFajr/2esds/actions/runs/49609473309/artifacts/16912678446) is diagnostic only and is not counted as successful evidence.
+- Final exact-SHA PR-head and canonical post-merge runs all passed after the corrections above.
+
+### Evidence limits
+
+This is desktop-sized Chromium UI and CDP keyboard evidence, not an Obsidian Desktop launch. Native Obsidian ItemView lifecycle, native Modal/file picker behavior, actual host keyboard/focus handling, physical keyboard behavior, and Android device runtime remain NOT VERIFIED. Stage 1–7 remains NOT CERTIFIED overall. No personal vault/profile/device data was used.
+
+**Block 12 CLOSED.** PR #60 merged; exact-head and canonical post-merge CI/Package gates PASS. No subsequent block started in this execution.
