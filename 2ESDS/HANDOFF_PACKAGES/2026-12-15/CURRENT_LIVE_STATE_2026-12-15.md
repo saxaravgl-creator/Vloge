@@ -116,3 +116,18 @@ Vloge PR #3 остаётся OPEN / DRAFT / NOT MERGED на отдельной e
 - Handoff ZIP in this branch is the Block 03 package; regenerate after closing the next bounded work block so its resume point and checksums match the new state.
 - Next: bounded Block 04 (approximately 50–100 GitHub operations) to expand Chromium modal/destructive/import-export/feedback/keyboard/responsive scenarios. Stop and append closeout, update live state/prompt/handoff and read back exact SHAs.
 - Detailed frozen baseline: [Block 04 pre-run freeze report](../EXECUTION_REPORTS/2ESDS_EXEC_BLOCK_04_PRE_RUN_FREEZE_2026-12-15.md).
+
+
+## Block 04 closeout — 2026-12-15 (bounded batch stopped)
+
+- Batch size: approximately 90 GitHub API operations; stopped here as requested.
+- Added real Chromium/CDP UI scenario in `tests/browser/e2e-entry.ts`, 100 additions / 0 deletions. Working branch `work/chromium-block04-trash-confirmation-2026-12-15`, final head `cfe9af6b21cea7850eaa9bd58b308030768e9a65`, PR #53 OPEN / UNMERGED.
+- New test covers Menu → Trash, confirmation visible, no delete before confirmation, focus to confirm, Cancel preserves item and restores focus, Confirm permanently deletes, status message announced, and deletion persists after authoritative readback.
+- Last exact-head check: CI #49547509695 IN_PROGRESS; Package #49547509770 IN_PROGRESS. No PASS claimed and no merge performed.
+- Canonical product branch remains `delivery/android-installable` at `b475114e3f308fe26af851542bb791c3b6cae139`. Existing canonical PR #52 tests/gates remain PASS (103/103 files, 1167/1167 tests).
+- Remaining browser gaps: empty Trash confirm/cancel/readback, trash restore, ZIP import picker cancellation/preview/selection/conflict/commit, export cancel/save, backup restore confirmation, warning/error/partial/progress/empty states, full keyboard flow/focus cycling and tablet/desktop matrix.
+- Source audit note only: `action.trash.empty` uses non-awaited `void session?.afterMutation()`; prove durable state before certifying empty-trash behavior.
+- Real Obsidian Desktop host E2E NOT VERIFIED; Stage 1–7 NOT CERTIFIED; do not access personal vault/profile/device.
+- Handoff ZIP remains the Block 03 archive (21,531 bytes; SHA-256 `291aee79ac11218cd974e928ff8b3021bff09ba6f1468255f6cab73c55725843`); it has not been refreshed with PR #53. Rebuild and re-hash once PR disposition is final.
+- Full report: [Block 04 Chromium Trash confirmation checkpoint](../EXECUTION_REPORTS/2ESDS_EXEC_BLOCK_04_CHROMIUM_TRASH_CONFIRMATION_2026-12-15.md). Pre-run record: [Block 04 pre-run freeze](../EXECUTION_REPORTS/2ESDS_EXEC_BLOCK_04_PRE_RUN_FREEZE_2026-12-15.md).
+- Exact resume step: resolve PR #53 CI/Package and inspect browser evidence. Then extend the next bounded browser matrix to import/export and empty-Trash confirmation/readback.
