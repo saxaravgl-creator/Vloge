@@ -4,8 +4,9 @@
 **Product base:** `MyFajr/2esds:delivery/android-installable`  
 **Base SHA:** `c08e30b12d86815735d9e4cebfc96546dda42d22`  
 **Work branch:** `work/stage1-7-block11-host-contract-tests-2026-12-15`  
-**PR:** [#59](https://github.com/MyFajr/2esds/pull/59) — Draft  
-**Current PR SHA:** `7ecfe9ce1c1c0d6be6f673e97dfe666577fe75a2`
+**PR:** [#59](https://github.com/MyFajr/2esds/pull/59) — **MERGED (Squash)**  
+**PR head SHA:** `7ecfe9ce1c1c0d6be6f673e97dfe666577fe75a2`  
+**Canonical merge SHA:** `e4a5cb95cbefb402783a854368962de0bb6a39bd`
 
 ## Objective
 
@@ -25,12 +26,17 @@ Strengthen automated verification of the Obsidian-facing workspace contract with
 
 ## Validation — exact PR SHA
 
-**Final source SHA at this update:** `7ecfe9ce1c1c0d6be6f673e97dfe666577fe75a2`.
-
+On PR SHA `7ecfe9ce1c1c0d6be6f673e97dfe666577fe75a2`:
 - CI quality gate [#1310](https://github.com/MyFajr/2esds/actions/runs/49606318160): **PASS** — TypeScript, ESLint, Prettier, 105/105 test files, 1177/1177 tests, production build and package validation.
 - Package [#588](https://github.com/MyFajr/2esds/actions/runs/49606318269): **PASS** — exact source build, manifest/version, installable inventory, reproducibility, SHA-256 and ZIP structure checks.
-- Chromium E2E first attempt in CI #1310 failed to start Chromium because the DevToolsActivePort endpoint file did not appear before timeout. This is an infrastructure startup failure, not a reported UI assertion failure.
-- The failed Chromium E2E job was rerun without source changes. The retry was **IN PROGRESS at report update**. Overall CI is not yet green until this retry passes.
+- Chromium E2E first attempt hit a Chromium DevToolsActivePort startup timeout; the failed job was rerun without source changes and the retry **PASSED**.
+
+## Post-merge validation — canonical SHA
+
+On merge SHA `e4a5cb95cbefb402783a854368962de0bb6a39bd`:
+- Post-merge CI [#1311](https://github.com/MyFajr/2esds/actions/runs/49606814528): **PASS** — Quality gate and Chromium browser UI E2E both passed.
+- Post-merge Package [#589](https://github.com/MyFajr/2esds/actions/runs/49606816023): **PASS** — build, quality gate, manifest/version, exact four-file inventory, reproducibility, SHA-256 and ZIP structure/integrity all passed.
+- PR #59 is merged by Squash Merge. Canonical branch changes are limited to the three reviewed test/documentation/workflow files; product runtime behavior and plugin version remain unchanged.
 
 ## Scope and evidence boundary
 
@@ -42,4 +48,4 @@ No live vault, notes, frontmatter/Properties, Obsidian settings, installed plugi
 
 ## Disposition
 
-**OPEN — CI quality gate and Package are PASS on the same SHA; only the Chromium E2E retry remains pending.** PR #59 remains Draft and must not be merged until the rerun completes successfully and final head is rechecked. Stage 1–7 certification status is unchanged.
+**CLOSED — PR merged and both exact-SHA PR-head and post-merge CI/Package gates passed.** Stage 1–7 certification status is unchanged; native Obsidian runtime and physical Android evidence remain separate, owner-waived/non-blocking checks and must not be inferred from these results.
