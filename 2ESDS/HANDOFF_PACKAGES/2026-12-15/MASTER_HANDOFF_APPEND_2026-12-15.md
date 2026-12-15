@@ -57,3 +57,18 @@ The initial binary object recorded in §23.4 did not pass byte-size readback: Gi
 - The adjacent `README_2026-12-15.md` and `CHECKSUMS.sha256` contain the same final size and checksum.
 
 This correction supersedes the package size/hash in §23.4 only. Earlier history is retained. The canonical product source itself is not copied into Vloge; the handoff ZIP points to exact product SHAs. Stage 1–7 remain NOT CERTIFIED.
+
+
+## 25. Execution checkpoint — Block 02 / 2026-12-15 — PR #51 merged
+
+- Canonical product HEAD: `MyFajr/2esds:delivery/android-installable@71f7b0b9d2bae95c9aa544e334812355b7224915`.
+- PR #51 merged by squash at that exact SHA. PR head `e61dbdb71c21089d6c66edd8394122d3c37c1320`.
+- PR-head CI #49479537542 PASS + Package #49479537527 PASS on the same SHA.
+- Canonical push CI #49480187115 PASS + Package #49480187259 PASS on the same merge SHA.
+- Both exact-source validations report 103/103 test files and 1167/1167 tests.
+- Canonical Actions artifact ID `16850243634`, 464,745 bytes, SHA-256 `b56a77a0607ecde957865ae655c4b35af3ee767ae169a499b4347a9ad9014357`.
+- Product installer: `dist/2ESDS-Android-install-0.1.3.zip`, 124,888 bytes, Git blob `e19f33463cad43397bcb72d12e87f7674ddb0033`.
+- Closed residuals: import replace selection; awaited permanent-delete note cleanup; import/export activity reset; plugin unload reset; Android/Desktop effect cost/layer budget and over-budget-final-layer fallback.
+- PR #39 closed superseded by merged #48; PR #43 closed superseded by merged #49. Their useful work was reconciled and preserved.
+- W2 reconnaissance: current Vitest uses Node + FakeEl; MainViewRenderer accepts native Document and services; esbuild exists. Next: isolated Chromium browser UI E2E spike. Real Obsidian host E2E is separate and remains deferred. Stage 1–7 NOT CERTIFIED.
+- Full evidence: [Execution Block 02](../EXECUTION_REPORTS/2ESDS_EXEC_BLOCK_02_PR51_REMEDIATION_AND_INTEGRATION_2026-12-15.md).
