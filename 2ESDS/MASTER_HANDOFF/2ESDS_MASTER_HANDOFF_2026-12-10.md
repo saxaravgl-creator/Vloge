@@ -1718,3 +1718,14 @@ See the complete [Block 10 execution report](2ESDS/EXECUTION_REPORTS/2ESDS_EXEC_
 - PR remains Draft. Do not merge until the E2E retry passes and the final PR head is verified unchanged at the same SHA.
 - Six host API contract tests are mocked Vitest tests only. They do not certify native Obsidian Desktop, modal/picker keyboard/focus behavior, or Android. Physical Obsidian runtime remains owner-waived/non-blocking per the authoritative execution scope.
 - **Block 11 remains OPEN only for the Chromium E2E retry; Stage 1–7 certification status is unchanged.**
+
+## 39. Block 11 CLOSED — merged and post-merge gates PASS — 2026-12-15
+
+- PR [#59](https://github.com/MyFajr/2esds/pull/59) was marked ready and merged using Squash Merge. Canonical merge SHA: `e4a5cb95cbefb402783a854368962de0bb6a39bd`.
+- PR-head SHA `7ecfe9ce1c1c0d6be6f673e97dfe666577fe75a2`: CI [#1310](https://github.com/MyFajr/2esds/actions/runs/49606318160) **PASS** (105/105 test files, 1177/1177 tests, TypeScript, ESLint, Prettier, build and package validation); Package [#588](https://github.com/MyFajr/2esds/actions/runs/49606318269) **PASS** (manifest, inventory, reproducibility, SHA-256, ZIP).
+- The first Chromium attempt timed out waiting for `DevToolsActivePort`; only the failed E2E job was rerun, without source changes, and the retry **PASSED**.
+- Post-merge canonical SHA `e4a5cb95cbefb402783a854368962de0bb6a39bd`: CI [#1311](https://github.com/MyFajr/2esds/actions/runs/49606814528) **PASS** (Quality gate + Chromium E2E); Package [#589](https://github.com/MyFajr/2esds/actions/runs/49606816023) **PASS** (quality, manifest/version, installable inventory, reproducibility, checksums and ZIP).
+- Three files merged: new lifecycle host API contract tests, testing strategy clarification, and Package formatter/staging allowlist entry. No product runtime behavior or plugin version changes.
+- Six tests use mocked Obsidian API doubles only. They are not native Desktop, modal/picker keyboard/focus, or physical Android evidence. Owner-waived/non-blocking native runtime scope remains unchanged. Stage 1–7 remains **NOT CERTIFIED** overall.
+- Execution report: `2ESDS/EXECUTION_REPORTS/2ESDS_EXEC_BLOCK_11_HOST_API_CONTRACT_TESTS_2026-12-15.md`.
+- **Block 11 CLOSED.** Canonical branch post-merge CI and Package both PASS. No subsequent block started in this execution.
