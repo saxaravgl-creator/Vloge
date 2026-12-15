@@ -40,3 +40,20 @@ Still open/unmerged:
 - 435 semantic pairs: UNDECIDED is not ALLOWED.
 - Stage 8, production release, tags and Community Plugins publication remain out of scope.
 
+
+
+## 24. ZIP publication readback correction — 2026-12-15
+
+The initial binary object recorded in §23.4 did not pass byte-size readback: GitHub's tree reported 7,875 bytes rather than the prepared archive size. It has been superseded at the same package path. Do not use the earlier object.
+
+**Final ZIP object and readback:**
+- Path: `2ESDS/HANDOFF_PACKAGES/2026-12-15/2ESDS_NEW_CHAT_HANDOFF_2026-12-15.zip`.
+- Final blob SHA: `278674ad51aaf6179cba067a2c75569bae018fe6`.
+- Exact file size: **4,119 bytes**.
+- SHA-256: `05642b1c5eef50921c492b11f67f10bbbdd27e98a982ffec4b5059ddcdcdca80`.
+- Local ZIP integrity: 4 entries; CRC test passed.
+- Git blob SHA calculated from the exact local bytes matches the GitHub blob SHA.
+- Contents: `START_HERE.md`, `CURRENT_LIVE_STATE_2026-12-15.md`, `PROMPT_FOR_NEW_CHAT.md`, `SOURCE_LINKS.md`.
+- The adjacent `README_2026-12-15.md` and `CHECKSUMS.sha256` contain the same final size and checksum.
+
+This correction supersedes the package size/hash in §23.4 only. Earlier history is retained. The canonical product source itself is not copied into Vloge; the handoff ZIP points to exact product SHAs. Stage 1–7 remain NOT CERTIFIED.
