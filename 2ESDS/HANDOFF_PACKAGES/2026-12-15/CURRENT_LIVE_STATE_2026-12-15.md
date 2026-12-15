@@ -1,60 +1,60 @@
 # 2ESDS — актуальное состояние на 15 декабря 2026
 
-**Состояние проверено после Block 08 и post-merge GitHub Actions на точном canonical SHA.** При старте следующего сеанса всё равно выполнить W0 live re-fetch.
+**Состояние проверено после Block 09, PR #57 merge и post-merge GitHub Actions на точном canonical SHA.** Следующий сеанс всё равно должен начать с W0 live re-fetch.
 
 ## Канонические источники
+
 - Код: [MyFajr/2esds](https://github.com/MyFajr/2esds), ветка `delivery/android-installable`.
-- Канонический HEAD: `5c518b096899ccc5c9c631e8a736d369e293af47`.
+- Канонический HEAD: `072fd389afface48af28f77cc966b8f1e59387f2`.
 - Документация и отчёты: [Vloge](https://github.com/saxaravgl-creator/Vloge), ветка `coordination/2esds-master-handoff-2026-12-10`.
 - Активное ТЗ: [MASTER RE-AUDIT / RECURSIVE EXECUTION / UI E2E, 2026-12-12](https://github.com/saxaravgl-creator/Vloge/blob/coordination/2esds-master-handoff-2026-12-10/2ESDS/EXECUTION_TASKS/2ESDS_MASTER_REAUDIT_RECURSIVE_EXECUTION_UI_E2E_2026-12-12.md), W0–W10.
 - Основной журнал: [MASTER HANDOFF](https://github.com/saxaravgl-creator/Vloge/blob/coordination/2esds-master-handoff-2026-12-10/2ESDS/MASTER_HANDOFF/2ESDS_MASTER_HANDOFF_2026-12-10.md).
 
 ## Последний завершённый блок
-[Block 08 — ZIP Import Mode Cancellation E2E](https://github.com/saxaravgl-creator/Vloge/blob/coordination/2esds-master-handoff-2026-12-10/2ESDS/EXECUTION_REPORTS/2ESDS_EXEC_BLOCK_08_ZIP_IMPORT_MODE_CANCEL_E2E_2026-12-15.md)
 
-- PR [#56](https://github.com/MyFajr/2esds/pull/56): CLOSED / MERGED (squash).
-- Canonical HEAD: `5c518b096899ccc5c9c631e8a736d369e293af47`.
-- Only `tests/browser/e2e-entry.ts` changed; runtime unchanged.
-- PR-head CI [49595776502](https://github.com/MyFajr/2esds/actions/runs/49595776502) PASS; Package [49595776294](https://github.com/MyFajr/2esds/actions/runs/49595776294) PASS.
-- Post-merge CI [49596143534](https://github.com/MyFajr/2esds/actions/runs/49596143534): PASS — 103/103 test files, 1167/1167 tests; typecheck, lint, Prettier, build and validation. Post-merge Package [49596143629](https://github.com/MyFajr/2esds/actions/runs/49596143629): PASS — manifest/version, exact dist inventory, reproducibility, SHA-256 and ZIP integrity.
+[Block 09 — Background-scoped and Bundle ZIP import E2E](https://github.com/saxaravgl-creator/Vloge/blob/coordination/2esds-master-handoff-2026-12-10/2ESDS/EXECUTION_REPORTS/2ESDS_EXEC_BLOCK_09_BACKGROUND_BUNDLE_IMPORT_E2E_2026-12-15.md)
 
-## Последний checkpoint — Block 08
-[Block 08 — ZIP Import Mode Cancellation E2E](https://github.com/saxaravgl-creator/Vloge/blob/coordination/2esds-master-handoff-2026-12-10/2ESDS/EXECUTION_REPORTS/2ESDS_EXEC_BLOCK_08_ZIP_IMPORT_MODE_CANCEL_E2E_2026-12-15.md)
+- PR [#57](https://github.com/MyFajr/2esds/pull/57): CLOSED / MERGED by squash.
+- PR base: `5c518b096899ccc5c9c631e8a736d369e293af47`; final head: `f5b3f8a4d71d43c0eddb3590fa6e30c7da7b36e7`; merge / canonical HEAD: `072fd389afface48af28f77cc966b8f1e59387f2`.
+- Только `tests/browser/e2e-entry.ts` изменён (216 additions, 0 deletions); production/runtime не менялся.
+- Добавлены Chromium E2E для Background-scoped Merge из mixed ZIP, полного Bundle Merge и Background-scoped Replace. Проверяются strict scope isolation Palette/Background, typed category ownership и authoritative persistence read-back.
+- PR-head CI [49599077284](https://github.com/MyFajr/2esds/actions/runs/49599077284) PASS; Package [49599077184](https://github.com/MyFajr/2esds/actions/runs/49599077184) PASS.
+- Post-merge CI [49599442726](https://github.com/MyFajr/2esds/actions/runs/49599442726) PASS — Chromium E2E, 103/103 test files, 1167/1167 tests, typecheck/lint/format/build/validation. Post-merge Package [49599442634](https://github.com/MyFajr/2esds/actions/runs/49599442634) PASS — manifest/version, dist inventory, reproducibility, SHA-256 and ZIP integrity.
+- Canonical Browser artifact [16908667822](https://github.com/MyFajr/2esds/actions/runs/49599442726/artifacts/16908667822), 112,788 bytes. Canonical Package artifact [16907884848](https://github.com/MyFajr/2esds/actions/runs/49599442634/artifacts/16907884848), 465,033 bytes.
+- Manifest version remains `0.1.3`; PR did not change product runtime or create a release.
 
-- PR [#56](https://github.com/MyFajr/2esds/pull/56) is open, latest corrected head `89c2eccd0f3ef00539f59509c348878bbcc88bf9`.
-- Corrected-head CI [49595776502](https://github.com/MyFajr/2esds/actions/runs/49595776502): PASS, including Chromium UI E2E and full quality gate.
-- Package [49595776294](https://github.com/MyFajr/2esds/actions/runs/49595776294): still running at checkpoint; do not merge until all package gates pass.
-- Only `tests/browser/e2e-entry.ts` changed; runtime unchanged. This tests production renderer/dispatcher with synthetic PackageFileIO, not native Obsidian modals.
+## Что подтверждено
 
-- PR [#55](https://github.com/MyFajr/2esds/pull/55): CLOSED / MERGED (squash).
-- PR-head: `775704c89d8153644b1da4a10d9f23d8edd7ee17`.
-- Merge commit / current canonical HEAD: `96455461f4a1dae0ca6d66050cc9d5994b927e54`.
-- Изменён только `tests/browser/e2e-entry.ts` (333 additions; production runtime без изменений).
-- Добавлены 12 новых Chromium E2E assertions для ZIP import cancellation/selection/conflict/readback, Export cancel/save, Backup create/restore confirmation, durable commit и authoritative readback.
-- Chromium проверяет видимые Settings actions и реальный production renderer/dispatcher/handlers. Для native file picker, nested archive review, import/export selection/conflict modals использован deterministic PackageFileIO test adapter; реальные Obsidian modal interactions остаются NOT VERIFIED.
-
-## Проверки на точном canonical SHA `96455461f4a1dae0ca6d66050cc9d5994b927e54`
-
-- CI [49574181570](https://github.com/MyFajr/2esds/actions/runs/49574181570): PASS — Quality gate + Chromium UI E2E.
-- Package [49574181500](https://github.com/MyFajr/2esds/actions/runs/49574181500): PASS — quality gate, manifest/version, dist inventory, reproducibility, SHA-256, ZIP structure/entry integrity.
-- 103/103 test files; 1167/1167 tests; typecheck, lint, Prettier, build and validation PASS.
-- Browser artifact [16897915276](https://github.com/MyFajr/2esds/actions/runs/49574181570/artifacts/16897915276): 107,230 bytes; SHA-256 `96cf912e170533e061a79829cf8188ac3a374e3ecccb43e043f075a4f2c0696c`.
-- Package artifact [16897350900](https://github.com/MyFajr/2esds/actions/runs/49574181500/artifacts/16897350900): 465,033 bytes; Actions artifact SHA-256 `b5c44ca4ac8d750764bedc06d830c7bbb511c7a15c76a2ddbc93676aff30ff6e`.
-- Installer `dist/2ESDS-Android-install-0.1.3.zip`: 124,983 bytes; Git blob `07ffbf25d013f2ab516ad7620eb478f1348e8403`. Manifest version `0.1.3`.
+- Palette and Background import actions are exercised via production renderer/dispatcher/persistence and synthetic ZIP records.
+- Background-scoped Merge ignores Palette records and Palette-owned categories from a mixed archive.
+- Bundle Merge includes Palette + Background records and their separate category ownership.
+- Background Replace replaces only Background inventory, preserving Palette inventory.
+- Results survive authoritative reload/read-back.
+- Existing Grid/List, separate density, durable sort preference, callout preview families and Obsidian view-leaf reveal behavior from fork PR #4 are already represented in canonical code/current tests.
+- Canonical ZIP behavior already removes the 16 MiB per-record restriction (16 MiB is metadata-only), checks the 32 MiB nested-archive budget, and has a 50 MiB/+1-byte archive boundary test. Fork PR #10 does not need blind reapplication.
 
 ## Что остаётся NOT VERIFIED
-- Реальный Obsidian Desktop host E2E.
-- Нативные Obsidian file picker/modal interactions: inspect/preview, import entry selection/conflict dialogs, export selection dialog; keyboard/focus behavior внутри native modals.
-- Replace/duplicate conflict variants и category mapping.
-- Background ZIP и full bundle ZIP import.
-- Полная матрица warning/partial/error/empty/progress feedback.
+
+- Нативные Obsidian file picker и import/export selection/conflict/replace/duplicate dialogs.
+- Реальные Obsidian modal keyboard/focus/accessibility interactions.
+- Полноценный Obsidian Desktop host E2E в disposable profile/vault.
+- UI category mapping/remapping flow (Block 09 проверяет типизированную принадлежность категорий, а не native mapping dialog).
+- Полная warning/partial/error/empty/progress feedback matrix.
 - Полная tablet/desktop viewport matrix.
 
-**Stage 1–7: NOT CERTIFIED.** Chromium synthetic-host tests are not Obsidian-host tests. Использовать только synthetic data и disposable test environments; никогда не обращаться к личному vault/profile/device/data владельца. Stage 8, production release/tags и Community Plugins остаются вне scope.
+**Stage 1–7: NOT CERTIFIED.** Synthetic Chromium UI E2E не является Obsidian-host E2E. Использовать только synthetic data и disposable environments; не обращаться к личному vault/profile/device/data владельца. Stage 8, production release/tags и Community Plugins остаются вне scope.
 
-## Следующий шаг после Block 08
-Начать следующий ограниченный блок только после отдельного W0 live re-fetch и повторного чтения активного master task. Приоритет — оставшиеся непроверенные import variants и modal/accessibility gaps; не повторять уже прошедшие сценарии без причины.
+## W0 — статус старых веток и PR
 
-Далее — оставшиеся scope: native modal/platform adapter in a disposable host only if permitted by active master task; replace/duplicate variants, category mapping, background/full-bundle ZIP, keyboard/focus, warning/partial/error/empty/progress feedback and tablet/desktop viewport matrix. Keep native Obsidian Desktop host E2E NOT VERIFIED until genuinely run.
+- Fork PR #4: open на старом base, основное поведение уже есть в canonical; DUPLICATE/SUPERSEDED для повторного merge.
+- Fork PR #8: open на устаревшем Stage 1 base; NEEDS-REBASE/REVIEW. Его fail-closed test discovery и core-import-boundary guard ещё не в canonical. В `vitest.config.ts` по-прежнему `passWithNoTests: true`. Текущий PR CI использует default checkout; exact PR-head checkout требует отдельной правки/проверки.
+- Fork PR #9: open на устаревшем Stage 1–3 base; NEEDS-REVIEW. Это отдельное изменение Stage 2 semantic policy; сверить с принятыми ADR и нормативным каталогом до интеграции.
+- Fork PR #10: open на устаревшем base; основная 16 MiB/ZIP budget политика уже в canonical, повторно не cherry-pick.
+- Fork `delivery/android-installable` diverged: canonical содержит 37 commits, отсутствующих в fork; в fork есть один fork-only commit. Не использовать fork как base.
+- Upstream PR #39/#40/#42/#43 закрыты без merge. #41/#44/#55/#56/#57 merged. Остальные открытые upstream PR на момент аудита — dependency updates.
 
-**Остановка Block 08:** PR #56 merged; PR-head and post-merge CI/Package all PASS. Следующий блок не начинался.
+## Следующий шаг
+
+Начать следующий bounded block от повторно проверенного canonical HEAD. Приоритет — rebase/review полезной части fork PR #8 отдельным PR: убрать `passWithNoTests: true`, добавить AST core-import-boundary guard и привязать PR CI к exact head SHA. Stage 2 PR #9 держать отдельной задачей до нормативной reconciliation. Далее продолжать native modal/host, keyboard/focus и обратную связь в disposable Obsidian environment.
+
+**Остановка Block 09:** PR #57 merged; PR-head и post-merge CI/Package PASS; MASTER HANDOFF и live state обновлены. Block 10 не начинался.
