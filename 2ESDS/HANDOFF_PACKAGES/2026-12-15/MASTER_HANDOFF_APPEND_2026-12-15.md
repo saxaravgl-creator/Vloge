@@ -86,3 +86,16 @@ This correction supersedes the package size/hash in §23.4 only. Earlier history
 - Installer `dist/2ESDS-Android-install-0.1.3.zip`, 124,889 bytes, Git blob `1a6308dcfd291e902de33e9dc2257d9fa76fd5a5`. Manifest/inventory/reproducibility/checksum/ZIP integrity passed.
 - Browser UI E2E is not Obsidian-host E2E. Real host tests remain NOT VERIFIED and require a disposable profile/vault. Full Stage 1–7 remains NOT CERTIFIED; Stage 8/release/tags/Community Plugins remain out of scope.
 - Next: expand W2 modal/dialog/import/export/trash/notification/error/empty/progress/keyboard/focus coverage and connect UI actions to durable readback/evidence. Full report: [Execution Block 03](../EXECUTION_REPORTS/2ESDS_EXEC_BLOCK_03_CHROMIUM_BROWSER_UI_E2E_AND_PR52_MERGE_2026-12-15.md).
+
+
+## 27. Execution checkpoint — Block 05 / PR #53 merge and canonical validation / 2026-12-15
+
+- Bounded batch: approximately 70 GitHub operations; stopped after handoff refresh/readback. Full report: [Block 05](../EXECUTION_REPORTS/2ESDS_EXEC_BLOCK_05_PR53_MERGE_AND_CANONICAL_VALIDATION_2026-12-15.md).
+- PR #53 CLOSED / MERGED at canonical HEAD `38bd19f2599744002f468d75121a4b6851a29a78`; PR head `34ee096a5e815ecda3cdbb5f42ea37e46df23a92`.
+- PR-head CI #49548325739 and Package #49548325810 PASS. Canonical post-merge CI #49548640258 and Package #49548640269 PASS.
+- Canonical CI: 103/103 test files and 1167/1167 tests; typecheck, lint, format, build and validation PASS.
+- Browser artifact #16883442078 (41,143 bytes; SHA-256 `9ed9f6732cea1f9fc88f00bccd15b2864db9a55a2cec21f1b0f8bce6324a29d8`), PASS. Package artifact #16883481281 (464,748 bytes; SHA-256 `bfd22e81f0003d02451917b5de274dd34bb25549f9936972cf934da448988837`), PASS.
+- Only `tests/browser/e2e-entry.ts` changed (103 additions); no production code changed. Covered actual browser Trash UI confirmation/cancel/no-mutation/focus restoration/confirmed delete/feedback/readback.
+- Full UI/button coverage remains incomplete: Empty Trash persistence/readback, Trash restore, import/export UI, backup restore confirmation, all feedback states, full keyboard/focus and tablet/desktop. `action.trash.empty` still calls non-awaited `void session?.afterMutation()`; verify durable readback before marking it certified.
+- Obsidian-host E2E NOT VERIFIED; Stage 1–7 NOT CERTIFIED; do not use personal vault/profile/device. Stage 8/release/tags/Community Plugins remain out of scope.
+- Next bounded block: Empty Trash persistence/readback and Trash restore, then import/export E2E. Avoid rerunning verified Block03/05 paths.
