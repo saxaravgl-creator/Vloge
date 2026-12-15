@@ -1687,3 +1687,14 @@ See the complete [Block 10 execution report](2ESDS/EXECUTION_REPORTS/2ESDS_EXEC_
 - Canonical post-merge Package [49603743629](https://github.com/MyFajr/2esds/actions/runs/49603743629) PASS — manifest/version, exact four-file dist inventory, reproducibility, SHA-256 and ZIP integrity. Artifact [16911915553](https://github.com/MyFajr/2esds/actions/runs/49603743629/artifacts/16911915553), 465,033 bytes.
 - Stage 1–7 remains NOT CERTIFIED. Native Obsidian Desktop modals/pickers, real host lifecycle, keyboard/focus, physical Android and complete viewport/feedback matrices remain NOT VERIFIED. No personal vault/profile/device/data used. Stage 8, releases/tags and Community Plugins remain out of scope.
 - **Block 10 stopped after PR #58 merge, canonical post-merge CI/Package PASS and handoff update. No Block 11 started.**
+
+## 36. Execution checkpoint — Block 11 / 2026-12-15 — Obsidian host API contract coverage
+
+- Work branch: `work/stage1-7-block11-host-contract-tests-2026-12-15`, created directly from canonical `delivery/android-installable` SHA `c08e30b12d86815735d9e4cebfc96546dda42d22`.
+- Draft PR [#59](https://github.com/MyFajr/2esds/pull/59) opened against `delivery/android-installable`; current PR head: `bb05db17d3cc44fcd8c3bca28514e0861269938c`. Two files changed: one new lifecycle host-contract test file and the testing strategy.
+- New `tests/unit/lifecycle/plugin-host-contract.test.ts` adds six focused checks for existing Obsidian leaf reuse, right-leaf selection, new-leaf fallback, activation failure reporting, external plugin-data-change handling, and startup-failure guard behavior.
+- `docs/testing/strategy.md` now separates mocked Host API contract tests from native Obsidian Desktop integration. It explicitly prohibits treating Vitest doubles or Chromium E2E as proof of real-host behavior.
+- Exact source readback completed for both changed files. At checkpoint time, no PR-head workflow run had yet appeared for the PR SHA; CI/Package status is therefore **PENDING / NOT VERIFIED**. No merge or canonical branch change has occurred.
+- Evidence boundary: this block adds automated host-API contract coverage only. It does not launch Obsidian Desktop, exercise native modal/picker keyboard/focus behavior, or test a physical Android device. Native host and device checks remain **NOT VERIFIED**; Stage 1–7 remains **NOT CERTIFIED**.
+- No personal vault, profile, notes, settings or device data were accessed. The draft PR must remain unmerged until exact-SHA CI/Package gates pass and the test behavior is reviewed.
+- **Block 11 remains OPEN pending exact-SHA CI/Package validation and PR disposition.**
