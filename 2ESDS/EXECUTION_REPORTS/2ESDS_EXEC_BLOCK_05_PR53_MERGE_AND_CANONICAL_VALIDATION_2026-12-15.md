@@ -41,3 +41,6 @@ Real Obsidian Desktop host E2E is NOT VERIFIED; Chromium DOM E2E does not equal 
 ## Next bounded block
 
 Begin with Empty Trash persistence/readback and Trash restore; then import/export UI scenarios. Preserve the exact UI action → handler → effect → authoritative readback → feedback/accessibility evidence. Continue in approximately 50–100 operation batches and stop with append-only handoff publication.
+
+
+**Final handoff archive readback — Block 05:** `2ESDS/HANDOFF_PACKAGES/2026-12-15/2ESDS_NEW_CHAT_HANDOFF_2026-12-15.zip`, 31,345 bytes; SHA-256 `b8ba6dc1a344470d0d059381691c90e4fee9e1c336f2f1deec89206929d7be76`; Git blob `7a9a57149d33c480f6a9dc6decd6bd9e9e1553d2`. GitHub directory readback confirms the exact size and blob SHA. ZIP stores four current files: START_HERE, CURRENT_LIVE_STATE, PROMPT_FOR_NEW_CHAT and SOURCE_LINKS. README and CHECKSUMS were updated and read back with matching checksum.
