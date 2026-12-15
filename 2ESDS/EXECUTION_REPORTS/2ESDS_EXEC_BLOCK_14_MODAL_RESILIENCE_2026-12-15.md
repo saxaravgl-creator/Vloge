@@ -64,3 +64,16 @@ Re-trigger or otherwise obtain CI and Package for final head `39cc998c36f561f30b
 - CI [49617354528](https://github.com/MyFajr/2esds/actions/runs/49617354528): TypeScript PASS, ESLint PASS, Prettier PASS, Chromium Browser E2E PASS. Unit tests are still IN PROGRESS; Build and package validation have not started yet.
 - Package [49617354602](https://github.com/MyFajr/2esds/actions/runs/49617354602): format and rebuild steps PASS; generated output refresh completed without moving the PR head; its quality gate is still IN PROGRESS. Manifest, inventory, reproducibility, SHA-256 and ZIP checks have not yet been confirmed.
 - No merge has been attempted. PR #63 remains OPEN / NOT MERGED.
+
+
+## Exact-head correction and Package result — 2026-12-15
+
+- The PR #63 validation on head `d29ef62ab626c3cacf453ff6f5fbee2269db1125` failed one newly added unit test. The test assigned `void fileIO.reviewNestedArchives(archive)` to `pending`, so the test attempted `.resolves` on `undefined`. This was a test-harness mistake, not a production modal failure.
+- Corrected the test to retain the returned Promise and assert cancellation on dismissal.
+- Fix commit: `613147e7308bd4d522db00ebc4319c9d5f8708df`.
+- Current PR [#63](https://github.com/MyFajr/2esds/pull/63) head and work-branch head both read back as that exact SHA after Package completed; Package generated-output refresh did not move the branch tip.
+- CI [49619296121](https://github.com/MyFajr/2esds/actions/runs/49619296121): TypeScript, ESLint, Prettier and Chromium Browser UI E2E PASS. Unit test step remains IN PROGRESS at this checkpoint; the full CI conclusion is not yet available.
+- Package [49619295741](https://github.com/MyFajr/2esds/actions/runs/49619295741): PASS, including exact-source quality gate, manifest/version consistency, exact four-file installable inventory, reproducible build, SHA-256 verification, ZIP structure/integrity and artifact upload.
+- Package artifact [16916463263](https://github.com/MyFajr/2esds/actions/runs/49619295741/artifacts/16916463263), 465,136 bytes, generated from the exact head above.
+- PR #63 remains OPEN / NOT MERGED. Do not merge until CI itself completes PASS on this same unchanged head.
+- Native Obsidian Desktop execution and physical Android execution remain NOT VERIFIED; Stage 1–7 remains NOT CERTIFIED.
