@@ -1708,3 +1708,13 @@ See the complete [Block 10 execution report](2ESDS/EXECUTION_REPORTS/2ESDS_EXEC_
 - Corrected exact-SHA CI [49606123316](https://github.com/MyFajr/2esds/actions/runs/49606123316) and Package [49606123544](https://github.com/MyFajr/2esds/actions/runs/49606123544) were started for `f026cd2be58012ec719e196a4a82d5bad7052830`; both were still running at this update. No merge is authorized until both are complete and PASS on the same final PR SHA.
 - Host API contract tests remain mocked tests. Native Obsidian/Android evidence status and Stage 1–7 certification status are unchanged. Physical Obsidian runtime remains owner-waived/non-blocking per the authoritative execution scope.
 - **Block 11 remains OPEN pending corrected exact-SHA CI and Package results.**
+
+## 38. Block 11 exact-SHA validation update — 2026-12-15
+
+- Final product PR head at this update: [#59](https://github.com/MyFajr/2esds/pull/59), SHA `7ecfe9ce1c1c0d6be6f673e97dfe666577fe75a2`, base `delivery/android-installable` SHA `c08e30b12d86815735d9e4cebfc96546dda42d22`.
+- CI quality gate [#1310](https://github.com/MyFajr/2esds/actions/runs/49606318160) is **PASS** on that exact SHA: TypeScript, ESLint, Prettier, 105/105 test files, 1177/1177 tests, production build and package validation.
+- Package [#588](https://github.com/MyFajr/2esds/actions/runs/49606318269) is **PASS** on the same SHA: manifest/version consistency, exact four-file installable inventory, reproducible build, SHA-256 checksums and ZIP structure/integrity.
+- Chromium E2E first attempt failed to start Chromium because `DevToolsActivePort` was not created before timeout. No browser assertion failure was reported. The failed E2E job was rerun without source changes; retry remained **IN PROGRESS** at this update.
+- PR remains Draft. Do not merge until the E2E retry passes and the final PR head is verified unchanged at the same SHA.
+- Six host API contract tests are mocked Vitest tests only. They do not certify native Obsidian Desktop, modal/picker keyboard/focus behavior, or Android. Physical Obsidian runtime remains owner-waived/non-blocking per the authoritative execution scope.
+- **Block 11 remains OPEN only for the Chromium E2E retry; Stage 1–7 certification status is unchanged.**
