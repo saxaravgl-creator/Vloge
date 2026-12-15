@@ -1569,3 +1569,6 @@ The bounded batch is closed after approximately 70 GitHub operations. Full repor
 - Obsidian host E2E NOT VERIFIED; Stage 1–7 NOT CERTIFIED. Only disposable profile/vault may be used. Stage 8/release/tags/Community Plugins out of scope.
 
 This supersedes the earlier pending PR #53 status in §28; historical records are retained.
+
+
+**Final handoff archive readback — Block 05:** `2ESDS/HANDOFF_PACKAGES/2026-12-15/2ESDS_NEW_CHAT_HANDOFF_2026-12-15.zip`, 31,345 bytes; SHA-256 `b8ba6dc1a344470d0d059381691c90e4fee9e1c336f2f1deec89206929d7be76`; Git blob `7a9a57149d33c480f6a9dc6decd6bd9e9e1553d2`. GitHub directory readback confirms the exact size and blob SHA. ZIP stores four current files: START_HERE, CURRENT_LIVE_STATE, PROMPT_FOR_NEW_CHAT and SOURCE_LINKS. README and CHECKSUMS were updated and read back with matching checksum.
