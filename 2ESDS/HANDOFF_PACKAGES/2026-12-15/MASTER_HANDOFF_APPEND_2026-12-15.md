@@ -99,3 +99,16 @@ This correction supersedes the package size/hash in §23.4 only. Earlier history
 - Full UI/button coverage remains incomplete: Empty Trash persistence/readback, Trash restore, import/export UI, backup restore confirmation, all feedback states, full keyboard/focus and tablet/desktop. `action.trash.empty` still calls non-awaited `void session?.afterMutation()`; verify durable readback before marking it certified.
 - Obsidian-host E2E NOT VERIFIED; Stage 1–7 NOT CERTIFIED; do not use personal vault/profile/device. Stage 8/release/tags/Community Plugins remain out of scope.
 - Next bounded block: Empty Trash persistence/readback and Trash restore, then import/export E2E. Avoid rerunning verified Block03/05 paths.
+
+
+## 28. Execution checkpoint — Block 07 / 2026-12-15 — PR #55 merged and canonical validation
+
+- Full report: [Block 07 ZIP Import / Export / Backup Restore E2E](../EXECUTION_REPORTS/2ESDS_EXEC_BLOCK_07_ZIP_IMPORT_EXPORT_BACKUP_RESTORE_2026-12-15.md).
+- PR [#55](https://github.com/MyFajr/2esds/pull/55) CLOSED / MERGED by squash. Canonical HEAD: `96455461f4a1dae0ca6d66050cc9d5994b927e54`; PR head `775704c89d8153644b1da4a10d9f23d8edd7ee17`; product version `0.1.3`.
+- Only `tests/browser/e2e-entry.ts` changed (333 insertions, no deletions); no production runtime code changed.
+- Chromium E2E passes 12 new ZIP import/export/backup assertions: picker cancel and entry selection cancel are non-mutating; selected import and Skip conflict are read back; export cancel does not save and confirmed export produces a valid ZIP containing only selected records; backup create waits for durable commit; restore preview Cancel preserves data; confirmed restore waits for persistence and survives authoritative reload.
+- PR-head CI #49573547766 PASS (attempt 2); PR-head Package #49573547062 PASS. Canonical CI #49574181570 and Package #49574181500 PASS on exact merge SHA. Canonical quality: 103/103 test files, 1167/1167 tests, typecheck/lint/format/build/validate PASS; package integrity checks PASS.
+- Canonical Browser artifact #16897915276, 107,230 bytes, SHA-256 `96cf912e170533e061a79829cf8188ac3a374e3ecccb43e043f075a4f2c0696c`. Canonical Package artifact #16897350900, 465,033 bytes, GitHub Actions artifact SHA-256 `b5c44ca4ac8d750764bedc06d830c7bbb511c7a15c76a2ddbc93676aff30ff6e`.
+- Installer ZIP size 124,983 bytes; Git blob `07ffbf25d013f2ab516ad7620eb478f1348e8403`; manifest remains 0.1.3.
+- Deterministic PackageFileIO test adapter stands in for native Obsidian picker and import/export modal components; real Obsidian native modal flows are NOT VERIFIED. Obsidian Desktop host E2E NOT VERIFIED; Stage 1–7 NOT CERTIFIED. Native modal keyboard/focus, inspect/preview, conflict replace/duplicate/category mapping, background/bundle ZIP import and broader feedback/viewport matrix remain open.
+- No personal vault/profile/device was used. Stage 8/release/tags/Community Plugins remain out of scope. Block 07 stopped; Block 08 not started.
