@@ -1787,15 +1787,15 @@ This is desktop-sized Chromium UI and CDP keyboard evidence, not an Obsidian Des
 
 Execution report: [2ESDS_EXEC_BLOCK_13_OBSIDIAN_HOST_LIFECYCLE_2026-12-15.md](../EXECUTION_REPORTS/2ESDS_EXEC_BLOCK_13_OBSIDIAN_HOST_LIFECYCLE_2026-12-15.md).
 
-- PR [#61](https://github.com/MyFajr/2esds/pull/61) remains OPEN and unmerged. Work branch: `work/stage1-7-block13-host-lifecycle-contract-2026-12-15`. Last observed PR head: `97ad15a53d64b39c1ac5672620dc1885ca1ab9c9`; canonical base remains `b8dae84acb56746017a3b6bf2d3a879f20883ab3`.
+- PR [#61](https://github.com/MyFajr/2esds/pull/61) MERGED by squash. Final PR head: `3b4faa49b797cca85c329a9a490387dd68a5aeff`. Canonical merge SHA: `687f7b9f7dae8f5029a608f2f4db7d1ca41509e9`. Canonical branch compare reports identical (ahead=0, behind=0).
+- PR-head CI [#1329](https://github.com/MyFajr/2esds/actions/runs/49613274639) PASS and Package [#607](https://github.com/MyFajr/2esds/actions/runs/49613274510) PASS on the same final PR head. CI: TypeScript, ESLint, Prettier, 107/107 test files, 1191/1191 tests, production build, package validation and Chromium Browser E2E. Package: quality gate, manifest/version, exact inventory, reproducible build, SHA-256 and ZIP structure/integrity.
 - Added two ItemView lifecycle tests: navigation unsubscribe and root reference cleanup on close; repeated close with no active subscription.
 - Added six mocked modal cancellation tests covering import mode, nested archive review, import report, import selection, export selection and conflict review.
-- Expanded the existing file-picker lifecycle suite with six additional cases: browser cancel, empty selection, invalid extension, oversize ZIP rejection, successful byte read and read-failure cleanup. The suite now contains seven picker lifecycle cases including owner-unload cleanup.
-- Updated `docs/testing/strategy.md` and both formatter/staging allowlists in `.github/workflows/package.yml` to include the new ItemView and modal tests. Existing file-picker test path was already included in those allowlists.
+- Expanded the existing file-picker lifecycle suite with six additional cases: browser cancel, empty selection, invalid extension, oversize ZIP rejection, successful byte read and read-failure cleanup. The suite contains seven picker lifecycle cases including owner-unload cleanup.
+- Updated `docs/testing/strategy.md` and both formatter/staging allowlists in `.github/workflows/package.yml` to include the new ItemView and modal tests. Existing file-picker test path was already included.
 - No production runtime source, manifest, product version, Android compatibility metadata or installable ZIP changed. Product version remains 0.1.3.
-- Latest PR snapshot reported `mergeable=false` while GitHub recalculates; recheck mergeability before any merge decision.
-- GitHub workflow-run and combined-status lookups returned no records for the observed PR head. Exact-head CI and Package are therefore **NOT VERIFIED**; do not infer PASS from an empty response. No local test/build execution was available.
+- Canonical post-merge CI [#1330](https://github.com/MyFajr/2esds/actions/runs/49613550403) and Package [#608](https://github.com/MyFajr/2esds/actions/runs/49613550646) are running on merge SHA `687f7b9f7dae8f5029a608f2f4db7d1ca41509e9`. Do not close Block 13 until both report PASS and canonical branch SHA is rechecked.
 - All new lifecycle tests use mocked Obsidian host objects. Native Obsidian Desktop modal/file-picker behavior and physical Android execution remain NOT VERIFIED.
 - Stage 1–7 remains **NOT CERTIFIED**.
-- **Block 13 remains OPEN pending exact-final-SHA CI and Package PASS, review of any workflow-generated changes, mergeability recheck, and canonical post-merge validation. Do not merge yet.**
+- **Block 13 is merged; final closure awaits canonical post-merge CI and Package PASS.**
 
