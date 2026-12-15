@@ -25,10 +25,12 @@ Extend host API contract coverage for Obsidian-owned view and modal lifecycles w
 
 ## Validation and evidence
 
-- GitHub compare initially reported the branch 10 commits ahead and 0 behind; the latest PR snapshot reports 13 commits and five changed files (Package workflow, testing strategy, existing file-picker lifecycle test, ItemView lifecycle test and package-modal cancellation test). The latest observed head is `97ad15a53d64b39c1ac5672620dc1885ca1ab9c9`.
+- Final PR head is `3b4faa49b797cca85c329a9a490387dd68a5aeff`; PR #61 contained five changed files: Package workflow, testing strategy, existing file-picker lifecycle test, ItemView lifecycle test and package-modal cancellation test. The final compare to canonical base was 14 commits ahead and 0 behind before squash merge.
 - PR [#61](https://github.com/MyFajr/2esds/pull/61) was merged by squash after exact-head gates passed. Merge SHA: `687f7b9f7dae8f5029a608f2f4db7d1ca41509e9`.
 - Exact PR-head CI [#1329](https://github.com/MyFajr/2esds/actions/runs/49613274639) **PASS** and Package [#607](https://github.com/MyFajr/2esds/actions/runs/49613274510) **PASS** on the same head `3b4faa49b797cca85c329a9a490387dd68a5aeff`. CI: TypeScript, ESLint, Prettier, 107/107 test files, 1191/1191 tests, production build, validation and Chromium Browser E2E. Package: quality gate, manifest/version, exact inventory, reproducibility, SHA-256 and ZIP structure/integrity.
-- The source changes were reviewed through GitHub file retrieval. No local Vitest, TypeScript, ESLint, Prettier, Chromium or package build was executed in this environment.
+- No local Vitest, TypeScript, ESLint, Prettier, Chromium or package build was executed in this environment; these checks were executed by GitHub Actions on PR head and canonical merge SHA.
+- Canonical post-merge CI [#1330](https://github.com/MyFajr/2esds/actions/runs/49613550403) **PASS** and Package [#608](https://github.com/MyFajr/2esds/actions/runs/49613550646) **PASS** on merge SHA `687f7b9f7dae8f5029a608f2f4db7d1ca41509e9`. Canonical CI confirms 107/107 test files and 1191/1191 tests, TypeScript, ESLint, Prettier, build, validation and Chromium E2E. Package confirms quality, manifest/version consistency, exact installable inventory, reproducible build, SHA-256 and ZIP integrity.
+- Canonical compare is identical (ahead=0, behind=0). Browser evidence artifact: [16913154179](https://github.com/MyFajr/2esds/actions/runs/49613550403/artifacts/16913154179). Package artifact: [16913019588](https://github.com/MyFajr/2esds/actions/runs/49613550646/artifacts/16913019588), 465,033 bytes; artifact digest `sha256:e339df2499313cd8e3cd49ebcc52581ef44d73aeb205ffff2ff737cd4322d4c4`.
 - These tests use mocked Obsidian API objects. They do not prove native Obsidian Desktop modal behavior, real file picker behavior, keyboard/focus behavior, or physical Android execution.
 
 ## Product and certification impact
@@ -40,4 +42,4 @@ Extend host API contract coverage for Obsidian-owned view and modal lifecycles w
 
 ## Exit criteria
 
-Keep Block 13 open until CI and Package both report PASS on the same final PR head, generated package changes (if any) are reconciled and revalidated, and canonical post-merge checks are confirmed. Do not merge based on an empty status response.
+**Block 13 CLOSED.** PR-head and canonical post-merge CI/Package gates all PASS. The canonical branch is identical to the merge SHA. Native Desktop/Android host execution remains explicitly outside this block's evidence.
