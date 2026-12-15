@@ -1839,3 +1839,16 @@ Execution checkpoint: [2ESDS_EXEC_BLOCK_14_MODAL_RESILIENCE_2026-12-15.md](../EX
 - Package [49617354602](https://github.com/MyFajr/2esds/actions/runs/49617354602): format and production rebuild PASS; generated-output refresh completed without moving the PR head; exact-source quality gate remains IN PROGRESS. Manifest/inventory/reproducibility/SHA-256/ZIP checks are not yet confirmed.
 - PR #63 remains OPEN / NOT MERGED. Do not merge until both workflows are fully PASS on this same unchanged head.
 - Block 14 remains OPEN; native Obsidian Desktop and physical Android remain NOT VERIFIED; Stage 1–7 remains NOT CERTIFIED.
+
+
+## 45. Block 14 exact-head correction — Package PASS / CI pending — 2026-12-15
+
+- Detailed report: [Block 14 modal resilience](../EXECUTION_REPORTS/2ESDS_EXEC_BLOCK_14_MODAL_RESILIENCE_2026-12-15.md).
+- PR [#63](https://github.com/MyFajr/2esds/pull/63) is OPEN / NOT MERGED. Current PR head and work-branch head are both `613147e7308bd4d522db00ebc4319c9d5f8708df`; base remains canonical `delivery/android-installable` at `687f7b9f7dae8f5029a608f2f4db7d1ca41509e`.
+- The prior CI run found one unit-test-only mistake: a test used `const pending = void fileIO.reviewNestedArchives(archive)`, producing `undefined` before a `.resolves` assertion. Corrected by retaining the Promise. No production source change was needed for this correction.
+- CI [49619296121](https://github.com/MyFajr/2esds/actions/runs/49619296121): TypeScript, ESLint, Prettier and Chromium Browser UI E2E PASS; unit tests still IN PROGRESS at this checkpoint.
+- Package [49619295741](https://github.com/MyFajr/2esds/actions/runs/49619295741): **PASS** — exact-source quality gate, manifest/version, exact four-file inventory, reproducibility, SHA-256 and ZIP integrity. Package artifact [16916463263](https://github.com/MyFajr/2esds/actions/runs/49619295741/artifacts/16916463263), 465,136 bytes.
+- Package-generated-output refresh did not move the PR/work-branch head. The exact head is still `613147e7308bd4d522db00ebc4319c9d5f8708df`.
+- No merge until CI completes PASS on the same unchanged head. No merge attempted.
+- Native Obsidian Desktop and physical Android remain NOT VERIFIED. Stage 1–7 remains NOT CERTIFIED. No release/tag/Stage 8 action.
+- **Block 14 remains OPEN pending final CI and PR disposition.**
