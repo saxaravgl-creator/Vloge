@@ -1,0 +1,60 @@
+# 2ESDS — актуальное состояние на 15 декабря 2026
+
+Снимок повторно сверён с GitHub непосредственно перед публикацией. При начале следующего сеанса всё равно выполнить W0 live re-fetch.
+
+## Канонические источники
+- Код продукта: [MyFajr/2esds](https://github.com/MyFajr/2esds), ветка `delivery/android-installable`.
+- Текущий HEAD канонической ветки: `293ced4f1cf1ab6b0ee4b30b332e98ddd5d39c0a`.
+- Документация/отчёты: [Vloge](https://github.com/saxaravgl-creator/Vloge), ветка `coordination/2esds-master-handoff-2026-12-10`.
+- HEAD Vloge перед этим обновлением: `371dda83382b6405c1662530f29b7cb26663860e`.
+- Активное ТЗ: [MASTER RE-AUDIT / RECURSIVE EXECUTION / UI E2E, 2026-12-12](https://github.com/saxaravgl-creator/Vloge/blob/coordination/2esds-master-handoff-2026-12-10/2ESDS/EXECUTION_TASKS/2ESDS_MASTER_REAUDIT_RECURSIVE_EXECUTION_UI_E2E_2026-12-12.md), W0–W10.
+
+## PR #51 — главная текущая точка работы
+[Открыть PR #51](https://github.com/MyFajr/2esds/pull/51)
+
+- OPEN / NOT MERGED / NOT DRAFT; GitHub сообщает mergeable=true.
+- Head: `b524df0168e8add13b4e1e2ef6f54f8b44da81a5`; base: `293ced4f1cf1ab6b0ee4b30b332e98ddd5d39c0a`.
+- 5 commits ahead / 0 behind, 6 changed files, 124 additions / 3 deletions.
+- Residual work: discrete replace selection, permanent-delete cleanup of note/category assignment references, import/export activity flags, device-aware effects budget.
+
+**Проверки на точном PR head (через PR event):**
+- [CI run 49415965662](https://github.com/MyFajr/2esds/actions/runs/49415965662): FAILURE. `npm ci`, typecheck и lint прошли; Prettier падает на `src/features/navigation/register-actions.ts`. Tests, build и package validation после этого пропущены.
+- [Package run 49415965687](https://github.com/MyFajr/2esds/actions/runs/49415965687): FAILURE. Production bundle rebuild прошёл; exact-source quality gate упал на том же Prettier. Manifest/version, dist inventory, source reproducibility, SHA-256 и ZIP integrity checks пропущены.
+- Artifact ID `16820007215` (462,295 bytes) загружен несмотря на красный workflow. Это промежуточный артефакт, **не проверенный Android installer**.
+
+Следующий шаг: исправить только подтверждённое форматирование на ветке PR #51, просмотреть diff, выполнить полный набор проверок; получить CI и Package PASS на одном exact SHA. Только после этого скачать и проверить package ZIP.
+
+## Остальные PR — состояние после повторного чтения
+| PR | Состояние | Действие |
+|---|---|---|
+| #50 | MERGED | Не интегрировать повторно. |
+| #49 | MERGED | Учесть при сравнении старого #43. |
+| #48 | MERGED | Учесть при сравнении старого #39. |
+| #47 | MERGED | Замещает callout fix #42. |
+| #46 | MERGED | ZIP boundary remediation; сравнить с историческим #40. |
+| #44 | MERGED | Lifecycle/unload resource work. |
+| #41 | MERGED | Migration backup before recovery. |
+| #39 | OPEN / NOT MERGED / mergeable=false | Head `398922eb2c33d8e990d86e9cbf65a673c6f81978`, старая база `11b0c3b…`, head repo fork `saxaravgl-creator/2esds`. Проверить конфликт/уникальные изменения; не мержить целиком. |
+| #43 | OPEN / NOT MERGED / mergeable=true | Head `c39069873d22ed31066fefa52dfdc819bbda09d9`, stacked on old #42. Сверить с merged #47/#49; сохранить только уникальные изменения. |
+| #51 | OPEN / NOT MERGED / mergeable=true | Активная residual ветка; сначала исправить Prettier и добиться новых зелёных gates. |
+
+Vloge PR #3 остаётся OPEN / DRAFT / NOT MERGED на отдельной evidence ветке `coordination/2esds-stage1-7-30pct-2026-12-11`, head `35f3ce1a32621b79e4065fd27225ffb1ba2bb46d`. Это отдельная историческая ветка и не замена текущему MASTER HANDOFF branch.
+
+## Незакрытые обязательные gates
+- Stage 1–7 **NOT CERTIFIED**.
+- 121 canonical Action IDs и 13 feedback profiles проследить от видимой UI-точки до business effect, durable persistence/read-back и корректного feedback/accessibility.
+- Проверить все кнопки/меню/модальные окна/уведомления/keyboard/focus, Gallery/Preview, импорт/экспорт/backup/restore, русскую локализацию и accessibility.
+- Требование активного task 12/12 — реальная Obsidian Desktop E2E в disposable profile/vault; личный профиль/реальный vault владельца не использовать. Если хост недоступен, честно отметить BLOCKED/NOT VERIFIED и продолжить независимую работу.
+- Исторический Stage 1 primary spec ранее не найден; S1-C01…S1-C24 — derived atoms, а не восстановленный original text.
+- В semantic matrix 435 пар UNDECIDED не означает ALLOWED.
+- Stage 8, production release, tag и Community Plugins publication вне scope.
+
+## Порядок запуска следующего чата
+1. W0: повторно проверить refs, PR dependencies, reviews, CI/Package runs и job logs в GitHub.
+2. Исправить PR #51 formatting; test/typecheck/lint/build/package gates на одном SHA.
+3. Сверить #39 и #43 по commit/file-level с уже слитыми replacements, сохранить уникальные исправления.
+4. Продолжить W1–W10 и публиковать append-only checkpoints по каждому завершённому блоку.
+
+Не использовать старый архив как основу для слепого overwrite. Кодовые snapshot links:
+- [Canonical base ZIP](https://github.com/MyFajr/2esds/archive/293ced4f1cf1ab6b0ee4b30b332e98ddd5d39c0a.zip)
+- [PR #51 source ZIP](https://github.com/MyFajr/2esds/archive/b524df0168e8add13b4e1e2ef6f54f8b44da81a5.zip)
