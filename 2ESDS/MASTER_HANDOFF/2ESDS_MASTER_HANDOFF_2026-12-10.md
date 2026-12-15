@@ -1783,17 +1783,19 @@ This is desktop-sized Chromium UI and CDP keyboard evidence, not an Obsidian Des
 
 **Block 12 CLOSED.** PR #60 merged; exact-head and canonical post-merge CI/Package gates PASS. No subsequent block started in this execution.
 
-## 41. Block 13 — Obsidian host lifecycle and modal cancellation contracts — 2026-12-15
+## 41. Block 13 — Obsidian host lifecycle, modal cancellation and file-picker contracts — 2026-12-15
 
 Execution report: [2ESDS_EXEC_BLOCK_13_OBSIDIAN_HOST_LIFECYCLE_2026-12-15.md](../EXECUTION_REPORTS/2ESDS_EXEC_BLOCK_13_OBSIDIAN_HOST_LIFECYCLE_2026-12-15.md).
 
-- PR [#61](https://github.com/MyFajr/2esds/pull/61) remains OPEN and unmerged. Work branch: `work/stage1-7-block13-host-lifecycle-contract-2026-12-15`. Last observed PR head: `74dd0651060a2fad2a47896330b94dec620317a0`; canonical base remains `b8dae84acb56746017a3b6bf2d3a879f20883ab3`.
+- PR [#61](https://github.com/MyFajr/2esds/pull/61) remains OPEN and unmerged. Work branch: `work/stage1-7-block13-host-lifecycle-contract-2026-12-15`. Last observed PR head: `97ad15a53d64b39c1ac5672620dc1885ca1ab9c9`; canonical base remains `b8dae84acb56746017a3b6bf2d3a879f20883ab3`.
 - Added two ItemView lifecycle tests: navigation unsubscribe and root reference cleanup on close; repeated close with no active subscription.
 - Added six mocked modal cancellation tests covering import mode, nested archive review, import report, import selection, export selection and conflict review.
-- Updated `docs/testing/strategy.md` and both formatter/staging allowlists in `.github/workflows/package.yml` to include the new tests.
+- Expanded the existing file-picker lifecycle suite with six additional cases: browser cancel, empty selection, invalid extension, oversize ZIP rejection, successful byte read and read-failure cleanup. The suite now contains seven picker lifecycle cases including owner-unload cleanup.
+- Updated `docs/testing/strategy.md` and both formatter/staging allowlists in `.github/workflows/package.yml` to include the new ItemView and modal tests. Existing file-picker test path was already included in those allowlists.
 - No production runtime source, manifest, product version, Android compatibility metadata or installable ZIP changed. Product version remains 0.1.3.
+- Latest PR snapshot reported `mergeable=false` while GitHub recalculates; recheck mergeability before any merge decision.
 - GitHub workflow-run and combined-status lookups returned no records for the observed PR head. Exact-head CI and Package are therefore **NOT VERIFIED**; do not infer PASS from an empty response. No local test/build execution was available.
 - All new lifecycle tests use mocked Obsidian host objects. Native Obsidian Desktop modal/file-picker behavior and physical Android execution remain NOT VERIFIED.
 - Stage 1–7 remains **NOT CERTIFIED**.
-- **Block 13 remains OPEN pending exact-final-SHA CI and Package PASS, review of any workflow-generated changes, and canonical post-merge validation. Do not merge yet.**
+- **Block 13 remains OPEN pending exact-final-SHA CI and Package PASS, review of any workflow-generated changes, mergeability recheck, and canonical post-merge validation. Do not merge yet.**
 
