@@ -73,3 +73,15 @@ Keep chat updates short and substantive; do not dump individual commands or tech
 - This is not full action coverage. Real Obsidian host E2E NOT VERIFIED; Stage 1–7 NOT CERTIFIED. Do not access personal profile/vault/device.
 - Handoff ZIP remains Block 03, 21,531 bytes, SHA-256 `291aee79ac11218cd974e928ff8b3021bff09ba6f1468255f6cab73c55725843`. It has not been refreshed with Block 04. Regenerate ZIP/checksum once PR disposition and resume state are final.
 - Full evidence: `2ESDS/EXECUTION_REPORTS/2ESDS_EXEC_BLOCK_04_CHROMIUM_TRASH_CONFIRMATION_2026-12-15.md` and pre-run freeze report.
+
+
+## Latest resume point — Block 05 / 2026-12-15
+
+- PR #53 CLOSED / MERGED; canonical product branch `delivery/android-installable` at `38bd19f2599744002f468d75121a4b6851a29a78`.
+- PR-head `34ee096a5e815ecda3cdbb5f42ea37e46df23a92`: CI #49548325739 PASS; Package #49548325810 PASS. Canonical post-merge: CI #49548640258 PASS; Package #49548640269 PASS.
+- Canonical CI 103/103 test files, 1167/1167 tests. Browser artifact #16883442078 passed; Package artifact #16883481281 passed exact inventory/reproducibility/checksum/ZIP validation.
+- New Chromium flow covers Trash permanent-delete confirmation, cancel/no mutation/focus restore, confirm, status announcement and durable readback. Only test file changed; production code unchanged.
+- Next: Empty Trash confirmation/cancel and durable readback (handler currently calls `void session?.afterMutation()`), Trash restore, then ZIP import/export UI. Do not rerun already verified Block03/05 scenarios.
+- Remaining gaps: backup restore confirmation; warning/partial/error/empty/progress; full keyboard/focus; tablet/desktop. Obsidian host E2E NOT VERIFIED; Stage 1–7 NOT CERTIFIED; do not touch personal vault/profile/device.
+- Exact handoff ZIP details are in README and CHECKSUMS. Keep next work to 50–100 GitHub operations and stop with append-only handoff update.
+- Full report: `2ESDS/EXECUTION_REPORTS/2ESDS_EXEC_BLOCK_05_PR53_MERGE_AND_CANONICAL_VALIDATION_2026-12-15.md`.
