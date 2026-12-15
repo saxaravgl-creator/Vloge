@@ -131,3 +131,17 @@ Vloge PR #3 остаётся OPEN / DRAFT / NOT MERGED на отдельной e
 - Handoff ZIP remains the Block 03 archive (21,531 bytes; SHA-256 `291aee79ac11218cd974e928ff8b3021bff09ba6f1468255f6cab73c55725843`); it has not been refreshed with PR #53. Rebuild and re-hash once PR disposition is final.
 - Full report: [Block 04 Chromium Trash confirmation checkpoint](../EXECUTION_REPORTS/2ESDS_EXEC_BLOCK_04_CHROMIUM_TRASH_CONFIRMATION_2026-12-15.md). Pre-run record: [Block 04 pre-run freeze](../EXECUTION_REPORTS/2ESDS_EXEC_BLOCK_04_PRE_RUN_FREEZE_2026-12-15.md).
 - Exact resume step: resolve PR #53 CI/Package and inspect browser evidence. Then extend the next bounded browser matrix to import/export and empty-Trash confirmation/readback.
+
+
+## Block 05 closeout — 2026-12-15 (bounded batch stopped)
+
+- Batch: approximately 70 GitHub operations; stopped after merge verification and handoff update.
+- PR #53 CLOSED / MERGED at canonical HEAD `38bd19f2599744002f468d75121a4b6851a29a78`; PR head `34ee096a5e815ecda3cdbb5f42ea37e46df23a92`.
+- PR-head CI #49548325739 PASS; Package #49548325810 PASS. Canonical post-merge CI #49548640258 PASS; Package #49548640269 PASS.
+- Canonical CI: 103/103 test files, 1167/1167 tests. Typecheck, lint, format, build and validate passed.
+- Only `tests/browser/e2e-entry.ts` changed (103 additions / 0 deletions), no production code changed. Chromium covers Trash permanent-delete confirmation, no pre-confirm mutation, Cancel preserving item/focus, Confirm delete, status feedback and authoritative readback.
+- Browser artifact #16883442078: 41,143 bytes, SHA-256 `9ed9f6732cea1f9fc88f00bccd15b2864db9a55a2cec21f1b0f8bce6324a29d8`; JSON passed with 23 fields, no errors/DevTools events. Package artifact #16883481281: 464,748 bytes, SHA-256 `bfd22e81f0003d02451917b5de274dd34bb25549f9936972cf934da448988837`.
+- Installer v0.1.3 unchanged (124,889 bytes; blob `1a6308dcfd291e902de33e9dc2257d9fa76fd5a5`).
+- Still NOT VERIFIED: Empty Trash durable readback; Trash restore; import/export UI; backup restore confirmation; warning/partial/error/empty/progress; full keyboard/focus; tablet/desktop. `action.trash.empty` uses non-awaited `void session?.afterMutation()` and needs explicit readback.
+- Obsidian Desktop host E2E NOT VERIFIED; Stage 1–7 NOT CERTIFIED. Do not access personal vault/profile/device.
+- Report: [Block 05](../EXECUTION_REPORTS/2ESDS_EXEC_BLOCK_05_PR53_MERGE_AND_CANONICAL_VALIDATION_2026-12-15.md). Next bounded block: Empty Trash persistence/readback and Trash restore, then import/export UI. Do not repeat Block03/05 flows.
