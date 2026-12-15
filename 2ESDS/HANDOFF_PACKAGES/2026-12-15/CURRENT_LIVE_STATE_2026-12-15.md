@@ -104,3 +104,15 @@ Vloge PR #3 остаётся OPEN / DRAFT / NOT MERGED на отдельной e
 - Product UI fix: catalog-card click now redraws Details Preview. Test harness uses real native browser DOM and production renderer/services, driven through CDP; it is not Obsidian-host E2E.
 - Stage 1–7 remains NOT CERTIFIED. Real Obsidian host E2E is separate and NOT VERIFIED; use a disposable profile/vault only. Next block expands W2 to other button/modal/notification/error/empty/progress/keyboard/focus cases and durable effect evidence.
 - Full report: [Execution Block 03](../EXECUTION_REPORTS/2ESDS_EXEC_BLOCK_03_CHROMIUM_BROWSER_UI_E2E_AND_PR52_MERGE_2026-12-15.md).
+
+
+## Pre-run freeze — Block 04 / 2026-12-15
+
+- Fresh GitHub readback confirms product `delivery/android-installable` HEAD `b475114e3f308fe26af851542bb791c3b6cae139`; PR #52 CLOSED / MERGED, PR-head `34f0688189ee073ce22f89bd44780e0d0c953883`.
+- PR-head CI/Package #49499330208 / #49499330197 and canonical push CI/Package #49500166739 / #49500166741: all completed / success; 103/103 test files, 1167/1167 tests.
+- Chromium/CDP smoke flow PASS, but only Palette → Preview → Favorite → authoritative readback → Favorites → Background, nav accessibility/focus and 390px viewport. It is not complete button/UI coverage and not Obsidian-host E2E.
+- Installer remains `dist/2ESDS-Android-install-0.1.3.zip` (124,889 bytes; blob `1a6308dcfd291e902de33e9dc2257d9fa76fd5a5`).
+- Real Obsidian host E2E NOT VERIFIED; full Stage 1–7 NOT CERTIFIED. No personal vault/profile/device access.
+- Handoff ZIP in this branch is the Block 03 package; regenerate after closing the next bounded work block so its resume point and checksums match the new state.
+- Next: bounded Block 04 (approximately 50–100 GitHub operations) to expand Chromium modal/destructive/import-export/feedback/keyboard/responsive scenarios. Stop and append closeout, update live state/prompt/handoff and read back exact SHAs.
+- Detailed frozen baseline: [Block 04 pre-run freeze report](../EXECUTION_REPORTS/2ESDS_EXEC_BLOCK_04_PRE_RUN_FREEZE_2026-12-15.md).
