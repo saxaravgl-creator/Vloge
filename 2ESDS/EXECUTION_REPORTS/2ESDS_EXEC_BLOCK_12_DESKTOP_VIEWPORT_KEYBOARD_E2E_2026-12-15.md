@@ -58,6 +58,7 @@ The full Chromium browser E2E result contains 54 successful check entries and er
 - Package [#595](https://github.com/MyFajr/2esds/actions/runs/49610750726): PASS — quality gate, manifest/version, exact inventory, source/build reproducibility, SHA-256, ZIP structure and ZIP entry comparison.
 - Canonical browser evidence artifact [16912448403](https://github.com/MyFajr/2esds/actions/runs/49610750670/artifacts/16912448403), 895,954 bytes.
 - Canonical package artifact [16914765480](https://github.com/MyFajr/2esds/actions/runs/49610750726/artifacts/16914765480), 465,033 bytes.
+- Extracted installable file: [2ESDS-Android-install-0.1.3.zip](sandbox:/mnt/data/2ESDS-Android-install-0.1.3.zip); ZIP integrity check PASS, six entries verified; SHA-256: 4c3dbbbb75429dbf5f8907aa6ee7fd5053ade11256aa7553044c80451e1946e3.
 - The package validation log reports 2esds@0.1.3 and minApp 1.5.0. Plugin version remains 0.1.3.
 
 ## 7. Merge and canonical branch reconciliation
