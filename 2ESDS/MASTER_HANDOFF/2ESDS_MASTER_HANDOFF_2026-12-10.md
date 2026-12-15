@@ -1464,3 +1464,17 @@ The initial binary object recorded in §23.4 did not pass byte-size readback: Gi
 - The adjacent `README_2026-12-15.md` and `CHECKSUMS.sha256` contain the same final size and checksum.
 
 This correction supersedes the package size/hash in §23.4 only. Earlier history is retained. The canonical product source itself is not copied into Vloge; the handoff ZIP points to exact product SHAs. Stage 1–7 remain NOT CERTIFIED.
+
+
+---
+
+## Execution checkpoint — 2026-12-15 / Block 01
+
+The live-state refresh, exact-head PR #51 CI/Package log inspection, and initial source-level audit are recorded in [Execution Report — Block 01](../EXECUTION_REPORTS/2ESDS_EXEC_BLOCK_01_LIVE_REVALIDATION_2026-12-15.md).
+
+Current exact state from that checkpoint:
+- PR #51: OPEN / NOT MERGED; head `b524df0168e8add13b4e1e2ef6f54f8b44da81a5`, base `293ced4f1cf1ab6b0ee4b30b332e98ddd5d39c0a`.
+- CI #49415965662 and Package #49415965687 both FAIL on Prettier in `src/features/navigation/register-actions.ts`; downstream tests/package validations are skipped. The uploaded intermediate artifact is not a verified installer.
+- PR #39 remains stale and non-mergeable; PR #43 remains stacked on historical work. Neither is to be merged wholesale.
+- Two additional source-level findings are queued: import activity flag not cleared after durable commit attempt; permanent-delete assignment cleanup is fire-and-forget and ignores persistence failure.
+- No product files were changed in Block 01. Continue with formatter-generated remediation and targeted regression tests; preserve exact-SHA evidence.
