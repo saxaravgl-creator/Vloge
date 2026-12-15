@@ -53,3 +53,16 @@ Still **NOT VERIFIED**: import/export browser workflows, backup restore confirma
 ## Next bounded block
 
 Continue W2 with ZIP import UI: picker cancellation, inspect/preview, entry selection, conflict resolution, commit, authoritative reload/readback and feedback. Then cover export cancel/save and backup restore confirmation. Use another bounded 50–100-operation batch and stop with append-only closeout.
+
+
+## Handoff package publication and readback
+
+The 2026-12-15 new-chat handoff ZIP was rebuilt from the four current files and published to:
+`2ESDS/HANDOFF_PACKAGES/2026-12-15/2ESDS_NEW_CHAT_HANDOFF_2026-12-15.zip`.
+
+- Size: **13,663 bytes**.
+- SHA-256: `3e2f540edc51cb0e1306d92f9fef580bdb5e9d16e81cc670fba7ad646f508cf7`.
+- Git blob SHA: `af702f8cbcb59853d718b9d59139101d5d16569d`.
+- Four entries: START_HERE, CURRENT_LIVE_STATE, PROMPT_FOR_NEW_CHAT, SOURCE_LINKS.
+- GitHub tree readback confirms exact path, size and blob SHA. Downloaded Base64 readback was decoded and independently checked: byte length 13,663, SHA-256 matches, ZIP signature valid and all four entry CRC-32 checks pass.
+- Companion README and CHECKSUMS.sha256 were updated and read back.
