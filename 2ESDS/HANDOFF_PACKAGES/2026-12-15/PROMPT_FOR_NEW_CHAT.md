@@ -61,3 +61,15 @@ Work autonomously in bounded blocks of approximately 50–100 GitHub operations.
 5. Only then begin the next block.
 
 Keep chat updates short and substantive; do not dump individual commands or technical logs.
+
+
+## Latest resume point — Block 04 / 2026-12-15
+
+- Work is stopped after a bounded batch of approximately 90 GitHub API operations. Do not repeat the Block 03 smoke flow from scratch.
+- Product base: `delivery/android-installable` at `b475114e3f308fe26af851542bb791c3b6cae139`.
+- Current proposed change: PR #53, branch `work/chromium-block04-trash-confirmation-2026-12-15`, head `cfe9af6b21cea7850eaa9bd58b308030768e9a65`. It extends Chromium E2E with visible Trash permanent-delete confirmation, Cancel no-mutation + focus restore, Confirm delete, status feedback and authoritative readback.
+- Last run state: CI #49547509695 IN_PROGRESS; Package #49547509770 IN_PROGRESS. PR is OPEN / UNMERGED. First action in the next chat: re-read exact PR/head and these exact runs until terminal; inspect evidence artifact and JSON; merge only if gates PASS and head unchanged.
+- After disposition, check empty-Trash cancel/confirm/readback (not yet covered; handler's `void session?.afterMutation()` deserves explicit persistence verification), then import/export, backup restore confirmations, feedback and keyboard/responsive scenarios.
+- This is not full action coverage. Real Obsidian host E2E NOT VERIFIED; Stage 1–7 NOT CERTIFIED. Do not access personal profile/vault/device.
+- Handoff ZIP remains Block 03, 21,531 bytes, SHA-256 `291aee79ac11218cd974e928ff8b3021bff09ba6f1468255f6cab73c55725843`. It has not been refreshed with Block 04. Regenerate ZIP/checksum once PR disposition and resume state are final.
+- Full evidence: `2ESDS/EXECUTION_REPORTS/2ESDS_EXEC_BLOCK_04_CHROMIUM_TRASH_CONFIRMATION_2026-12-15.md` and pre-run freeze report.
