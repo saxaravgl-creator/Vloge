@@ -121,3 +121,15 @@ This correction supersedes the package size/hash in §23.4 only. Earlier history
 - ZIP_STORED; four UTF-8 entries: START_HERE, CURRENT_LIVE_STATE, PROMPT_FOR_NEW_CHAT and SOURCE_LINKS. The new archive is based on the Block 07-updated documents.
 - Git tree readback confirms the exact path, blob SHA and 15,395-byte size. Companion README and CHECKSUMS.sha256 were refreshed with the same size/hash. The binary blob endpoint does not expose ZIP bytes through the connected text fetch interface, so a second byte-for-byte download/readback was not available here.
 - The ZIP is a handoff pointer to exact refs, not a product source archive. Do not overlay it onto a live checkout.
+
+
+## 29. Execution checkpoint — Block 09 / 2026-12-15
+
+- PR [#57](https://github.com/MyFajr/2esds/pull/57) merged by squash at canonical SHA `072fd389afface48af28f77cc966b8f1e59387f2`; PR head `f5b3f8a4d71d43c0eddb3590fa6e30c7da7b36e7`.
+- Only `tests/browser/e2e-entry.ts` changed (216 additions). Background-scoped Merge from mixed ZIP, full Bundle Merge and Background-scoped Replace are now covered with strict Palette/Background isolation, typed category ownership and authoritative reload/read-back.
+- PR-head CI #49599077284 and Package #49599077184 PASS; canonical post-merge CI #49599442726 and Package #49599442634 PASS. 103/103 files and 1167/1167 tests; typecheck/lint/format/build/validation and package inventory/reproducibility/SHA-256/ZIP integrity PASS.
+- Browser artifact [16908667822](https://github.com/MyFajr/2esds/actions/runs/49599442726/artifacts/16908667822), 112,788 bytes; Package artifact [16907884848](https://github.com/MyFajr/2esds/actions/runs/49599442634/artifacts/16907884848), 465,033 bytes.
+- Production/runtime unchanged. Synthetic PackageFileIO adapter used; native Obsidian modals and real Desktop host E2E remain NOT VERIFIED. Stage 1–7 remains NOT CERTIFIED.
+- W0: fork PR #4 and #10 substantially superseded; PR #8 test-integrity guard is useful but not integrated; PR #9 semantic policy requires accepted-ADR review. Recommended next block is a fresh canonical rebase/review of PR #8.
+- The binary handoff ZIP was not rebuilt; adjacent README now explicitly marks it a pre-Block-09 historical snapshot. Updated START_HERE, PROMPT_FOR_NEW_CHAT, SOURCE_LINKS, live state, report and main MASTER HANDOFF are the textual authoritative handoff.
+- **Block 09 stopped. No Block 10 changes started.**
