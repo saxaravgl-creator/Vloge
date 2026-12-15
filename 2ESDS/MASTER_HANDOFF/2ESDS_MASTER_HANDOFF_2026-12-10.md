@@ -1641,11 +1641,11 @@ See [Block 08 execution report](2ESDS/EXECUTION_REPORTS/2ESDS_EXEC_BLOCK_08_ZIP_
 - Only `tests/browser/e2e-entry.ts` changed. No product runtime changes.
 - Added E2E coverage for import-mode cancellation: cancel Merge/Replace after file selection, ensure entry selection/conflict review do not execute, verify no library mutation, and ensure the import pipeline calls nested-archive review.
 - Corrected-head CI [49595776502](https://github.com/MyFajr/2esds/actions/runs/49595776502) PASS, including Chromium UI E2E, typecheck, lint, Prettier, full tests, build and package validation. Browser artifact [16907865675](https://github.com/MyFajr/2esds/actions/runs/49595776502/artifacts/16907865675), 107,313 bytes, SHA-256 `6e31d89fe177bd039dd651b09495fe526266f105ef01a28f79469a3715b383cd`.
-- Package run [49595776294](https://github.com/MyFajr/2esds/actions/runs/49595776294) was still in progress at report time. Do not claim Package PASS or merge PR until final manifest/inventory/reproducibility/SHA-256/ZIP integrity gates pass and exact PR head is re-read.
+- Package run [49595776294](https://github.com/MyFajr/2esds/actions/runs/49595776294): PASS — all quality, manifest/version, exact inventory, reproducibility, SHA-256 and ZIP integrity gates.
 - Evidence boundary: synthetic PackageFileIO adapter + production renderer/dispatcher; not native Obsidian modal or Desktop host E2E.
 - Native Obsidian picker/modal interactions, modal keyboard/focus, replace/duplicate variants, category mapping, background/bundle ZIP and full feedback/viewport matrices remain NOT VERIFIED. Stage 1–7 NOT CERTIFIED.
 - No personal vault/profile/device/data was accessed. Stage 8/release/tags/Community Plugins remain out of scope.
-- **Block 08 stopped at the CI-green / Package-pending checkpoint. PR #56 remains open; no next block started.**
+- **Block 08 stopped after PR #56 merge and successful PR-head/post-merge CI + Package gates. No next block started.**
 
 
 
@@ -1654,5 +1654,5 @@ See [Block 08 execution report](2ESDS/EXECUTION_REPORTS/2ESDS_EXEC_BLOCK_08_ZIP_
 - PR [#56](https://github.com/MyFajr/2esds/pull/56) squash-merged successfully; canonical HEAD `5c518b096899ccc5c9c631e8a736d369e293af47`.
 - PR-head CI [49595776502](https://github.com/MyFajr/2esds/actions/runs/49595776502) PASS and Package [49595776294](https://github.com/MyFajr/2esds/actions/runs/49595776294) PASS. Package gate included full quality, manifest/version, exact dist inventory, reproducibility, SHA-256 and ZIP integrity.
 - Post-merge CI [49596143534](https://github.com/MyFajr/2esds/actions/runs/49596143534) PASS — 103/103 files, 1167/1167 tests; typecheck, lint, Prettier, build and validation PASS. Post-merge Package [49596143629](https://github.com/MyFajr/2esds/actions/runs/49596143629) PASS — manifest/version, exact dist inventory, reproducibility, SHA-256 and ZIP integrity PASS.
-- Report updated to distinguish pre-merge PASS from post-merge in-progress. No native Obsidian UI/host testing is claimed.
+- Report and live-state updated with final post-merge PASS. No native Obsidian UI/host testing is claimed.
 - **Block 08 stopped after merge, post-merge CI/Package PASS and documentation update. No next block started.**

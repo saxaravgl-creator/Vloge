@@ -1,10 +1,10 @@
 # 2ESDS — актуальное состояние на 15 декабря 2026
 
-**Состояние проверено после Block 07 и post-merge GitHub Actions на точном canonical SHA.** При старте следующего сеанса всё равно выполнить W0 live re-fetch.
+**Состояние проверено после Block 08 и post-merge GitHub Actions на точном canonical SHA.** При старте следующего сеанса всё равно выполнить W0 live re-fetch.
 
 ## Канонические источники
 - Код: [MyFajr/2esds](https://github.com/MyFajr/2esds), ветка `delivery/android-installable`.
-- Канонический HEAD: `96455461f4a1dae0ca6d66050cc9d5994b927e54`.
+- Канонический HEAD: `5c518b096899ccc5c9c631e8a736d369e293af47`.
 - Документация и отчёты: [Vloge](https://github.com/saxaravgl-creator/Vloge), ветка `coordination/2esds-master-handoff-2026-12-10`.
 - Активное ТЗ: [MASTER RE-AUDIT / RECURSIVE EXECUTION / UI E2E, 2026-12-12](https://github.com/saxaravgl-creator/Vloge/blob/coordination/2esds-master-handoff-2026-12-10/2ESDS/EXECUTION_TASKS/2ESDS_MASTER_REAUDIT_RECURSIVE_EXECUTION_UI_E2E_2026-12-12.md), W0–W10.
 - Основной журнал: [MASTER HANDOFF](https://github.com/saxaravgl-creator/Vloge/blob/coordination/2esds-master-handoff-2026-12-10/2ESDS/MASTER_HANDOFF/2ESDS_MASTER_HANDOFF_2026-12-10.md).
@@ -53,7 +53,7 @@
 **Stage 1–7: NOT CERTIFIED.** Chromium synthetic-host tests are not Obsidian-host tests. Использовать только synthetic data и disposable test environments; никогда не обращаться к личному vault/profile/device/data владельца. Stage 8, production release/tags и Community Plugins остаются вне scope.
 
 ## Следующий шаг после Block 08
-Проверить финальные post-merge CI [49596143534](https://github.com/MyFajr/2esds/actions/runs/49596143534) и Package [49596143629](https://github.com/MyFajr/2esds/actions/runs/49596143629) на точном canonical HEAD. PR-head CI и Package уже PASS; PR #56 уже merged.
+Начать следующий ограниченный блок только после отдельного W0 live re-fetch и повторного чтения активного master task. Приоритет — оставшиеся непроверенные import variants и modal/accessibility gaps; не повторять уже прошедшие сценарии без причины.
 
 Далее — оставшиеся scope: native modal/platform adapter in a disposable host only if permitted by active master task; replace/duplicate variants, category mapping, background/full-bundle ZIP, keyboard/focus, warning/partial/error/empty/progress feedback and tablet/desktop viewport matrix. Keep native Obsidian Desktop host E2E NOT VERIFIED until genuinely run.
 
