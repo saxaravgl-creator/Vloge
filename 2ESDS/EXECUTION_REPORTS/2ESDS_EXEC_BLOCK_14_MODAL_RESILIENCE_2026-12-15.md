@@ -77,3 +77,34 @@ Re-trigger or otherwise obtain CI and Package for final head `39cc998c36f561f30b
 - Package artifact [16916463263](https://github.com/MyFajr/2esds/actions/runs/49619295741/artifacts/16916463263), 465,136 bytes, generated from the exact head above.
 - PR #63 remains OPEN / NOT MERGED. Do not merge until CI itself completes PASS on this same unchanged head.
 - Native Obsidian Desktop execution and physical Android execution remain NOT VERIFIED; Stage 1–7 remains NOT CERTIFIED.
+
+
+## Final disposition — Block 14 CLOSED — 2026-12-15
+
+### Merge and canonical branch
+- PR [#63](https://github.com/MyFajr/2esds/pull/63) was squash-merged successfully after its exact PR head had both required workflows PASS.
+- Validated PR head: `613147e7308bd4d522db00ebc4319c9d5f8708df`.
+- Merge commit: `de67e31a849c3b300456ea8f4aa4dec323910466`.
+- Canonical branch `delivery/android-installable` was read back after merge and confirmed at exactly `de67e31a849c3b300456ea8f4aa4dec323910466`.
+- PR #62 remains historical and closed unmerged; PR #63 is the merged Block 14 change.
+
+### Exact PR-head validation
+On unchanged PR head `613147e7308bd4d522db00ebc4319c9d5f8708df`:
+- CI #1342 [run 49619296121](https://github.com/MyFajr/2esds/actions/runs/49619296121): PASS. TypeScript, ESLint, Prettier, unit tests, build, package validation and Chromium Browser UI E2E all passed.
+- Package #620 [run 49619295741](https://github.com/MyFajr/2esds/actions/runs/49619295741): PASS. Exact-source quality gate, manifest/version consistency, exact four-file installable inventory, reproducible build, SHA-256 and ZIP structure/integrity all passed.
+- PR-head package artifact [16916463263](https://github.com/MyFajr/2esds/actions/runs/49619295741/artifacts/16916463263), 465,136 bytes.
+
+### Post-merge canonical validation
+On canonical merge commit `de67e31a849c3b300456ea8f4aa4dec323910466`:
+- CI #1343 [run 49619624233](https://github.com/MyFajr/2esds/actions/runs/49619624233): PASS. Quality gate and Chromium Browser UI E2E both passed; unit tests, build and package validation completed successfully.
+- Package #621 [run 49619624210](https://github.com/MyFajr/2esds/actions/runs/49619624210): PASS. Quality gate, manifest/version, exact inventory, reproducibility, SHA-256, ZIP integrity and artifact upload all passed.
+- Canonical installable package artifact [16916743015](https://github.com/MyFajr/2esds/actions/runs/49619624210/artifacts/16916743015), 465,136 bytes, generated from the merge SHA above.
+- Final readback confirmed PR #63 merged, both post-merge workflows completed with conclusion `success`, and canonical branch SHA unchanged at `de67e31a849c3b300456ea8f4aa4dec323910466`.
+
+### Outcome and remaining verification boundary
+- Nested ZIP modal now handles a rejected nested-archive open by restoring its non-busy state and showing an actionable in-modal error. Async completion is guarded after modal dismissal.
+- Regression tests cover rejection recovery/retry and closing during an unresolved nested archive open; modal cancellation Promise is asserted correctly.
+- Product version remains 0.1.3. No manifest version bump, release, tag, or Stage 8 action occurred.
+- This is automated CI + Chromium browser evidence, not native Obsidian host certification. Native Obsidian Desktop behavior and physical Android execution remain **NOT VERIFIED**.
+- Stage 1–7 overall remains **NOT CERTIFIED** pending those real-host/device validations.
+- **Block 14 CLOSED**: PR merged; CI and Package passed both on the unchanged PR head and again on the exact canonical post-merge SHA.
