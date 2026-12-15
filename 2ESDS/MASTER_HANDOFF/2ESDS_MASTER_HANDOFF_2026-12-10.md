@@ -1527,3 +1527,22 @@ See the complete [Block 03 execution report](../EXECUTION_REPORTS/2ESDS_EXEC_BLO
 **Truth boundary:** Chromium browser UI E2E PASS is not real Obsidian-host E2E. Real host/profile/vault validation remains separate and NOT VERIFIED; use only a disposable profile/vault. Full Stage 1–7 remains NOT CERTIFIED. Stage 8/release/tags/Community Plugins remain outside scope.
 
 **Next:** expand W2 to modal/notification/error/empty/progress and keyboard/focus flows; continue source-to-UI-to-handler-to-business-effect-to-durable-readback evidence; maintain distinct PASS / NOT VERIFIED / BLOCKED / OWNER-HOST-DEFERRED states.
+
+
+---
+
+## 27. Pre-run freeze — Block 04 / 2026-12-15
+
+Before starting the next bounded execution block, the current product and handoff refs were re-read from GitHub and frozen in [Pre-run freeze report](../EXECUTION_REPORTS/2ESDS_EXEC_BLOCK_04_PRE_RUN_FREEZE_2026-12-15.md).
+
+**Verified product baseline:** `MyFajr/2esds:delivery/android-installable` = `b475114e3f308fe26af851542bb791c3b6cae139`. PR #52 is CLOSED / MERGED by squash; final PR head `34f0688189ee073ce22f89bd44780e0d0c953883`, prior base `71f7b0b9d2bae95c9aa544e334812355b7224915`. The exact PR-head CI/Package runs `49499330208` / `49499330197` and canonical push CI/Package runs `49500166739` / `49500166741` were re-fetched and all four are completed / success. Reported gate counts: 103/103 test files and 1167/1167 tests.
+
+**Chromium evidence baseline:** Browser E2E is enabled and passes in Chromium/CDP with native DOM and production renderer/services. Existing coverage is the narrow Block 03 path: Palette → card → Details Preview → Favorite → authoritative reload/readback → Favorites → Background; nav accessible names/focus/aria-current and 390px viewport. Canonical browser evidence artifact `16858029958` (68,913 bytes; SHA-256 `7fcb6eb62a2ed056ac0268955e0430d9c93aced7ae40e3b95fdb0480c31ff4d2`).
+
+**Installer baseline:** `dist/2ESDS-Android-install-0.1.3.zip`, 124,889 bytes, blob `1a6308dcfd291e902de33e9dc2257d9fa76fd5a5`. Canonical package artifact `16859756708`, 464,748 bytes; SHA-256 `64cff3c767734c9b11f671c1a6d538a580b31ce1268fb5f49e176a3eac4314ba`).
+
+**Handoff baseline:** Vloge coordination branch was read at `0aa5c9453462eae9fe82051ac42c8af0a3413b4c`. MASTER HANDOFF latest section was Block 03. CURRENT LIVE STATE and new-chat prompt both contain Block 03 as the latest execution checkpoint. Handoff archive is present at `2ESDS/HANDOFF_PACKAGES/2026-12-15/2ESDS_NEW_CHAT_HANDOFF_2026-12-15.zip` (21,531 bytes; blob `5ade85cda71f6f16260d10e5d5f436522dfaf12e`; SHA-256 in companion README: `291aee79ac11218cd974e928ff8b3021bff09ba6f1468255f6cab73c55725843`). That archive is the Block 03 handoff and is not represented as containing this pre-run freeze or later work; regenerate it after the bounded block is closed.
+
+**Truth boundary:** Chromium is not an Obsidian-host test. Real Obsidian Desktop host/profile/vault E2E remains NOT VERIFIED; only a disposable profile/vault may be used. Stage 1–7 remains NOT CERTIFIED. This checkpoint makes no claim that all 121 Action IDs, 13 feedback profiles, modal flows, trash, import/export, error/empty/progress states or tablet/desktop interaction are covered.
+
+**Next work:** begin Block 04 by expanding the Chromium browser matrix beyond the Block 03 smoke path, starting with modal/destructive confirmations, picker cancellation/import/export and feedback/focus states. Run one bounded batch of approximately 50–100 GitHub operations, stop, record exact touched refs/SHAs/results and remaining work, then refresh live state, prompt and handoff archive/checksum. Do not silently continue into another block.
