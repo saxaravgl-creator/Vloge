@@ -1698,3 +1698,13 @@ See the complete [Block 10 execution report](2ESDS/EXECUTION_REPORTS/2ESDS_EXEC_
 - Evidence boundary: this block adds automated host-API contract coverage only. It does not launch Obsidian Desktop, exercise native modal/picker keyboard/focus behavior, or test a physical Android device. Native host and device checks remain **NOT VERIFIED**; Stage 1–7 remains **NOT CERTIFIED**.
 - No personal vault, profile, notes, settings or device data were accessed. The draft PR must remain unmerged until exact-SHA CI/Package gates pass and the test behavior is reviewed.
 - **Block 11 remains OPEN pending exact-SHA CI/Package validation and PR disposition.**
+
+## 37. Block 11 validation update — corrected test harness / 2026-12-15
+
+- Current PR [#59](https://github.com/MyFajr/2esds/pull/59) head is `f026cd2be58012ec719e196a4a82d5bad7052830`; base remains canonical `c08e30b12d86815735d9e4cebfc96546dda42d22`.
+- First exact-SHA CI on `bb05db17d3cc44fcd8c3bca28514e0861269938c` caught a test harness defect: the private `activateMainView` method was invoked unbound. Four new tests failed because `this` was undefined; the other 1173 tests passed. This was a test-only defect, not a product runtime defect.
+- Corrected the helper to bind the method to the plugin instance. Added explicit reveal/focus assertions to both leaf fallback paths. Package formatter and staging lists now include the new host-contract test file.
+- On the intermediate formatted SHA `51be8ba65e6c316fb9435499bbe4e41a77a9ddb0`, TypeScript, ESLint, Prettier and Chromium browser E2E passed; Unit failed only on the unbound helper. This is not final validation.
+- Corrected exact-SHA CI [49606123316](https://github.com/MyFajr/2esds/actions/runs/49606123316) and Package [49606123544](https://github.com/MyFajr/2esds/actions/runs/49606123544) were started for `f026cd2be58012ec719e196a4a82d5bad7052830`; both were still running at this update. No merge is authorized until both are complete and PASS on the same final PR SHA.
+- Host API contract tests remain mocked tests. Native Obsidian/Android evidence status and Stage 1–7 certification status are unchanged. Physical Obsidian runtime remains owner-waived/non-blocking per the authoritative execution scope.
+- **Block 11 remains OPEN pending corrected exact-SHA CI and Package results.**
