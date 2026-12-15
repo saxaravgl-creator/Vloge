@@ -19,7 +19,7 @@
 - Canonical installer package artifact SHA-256: `0357871ae3935db238cfcefe17061d77e0c630103033f7bbf4cdaf52b35115a3`
 
 ## Coordination and requirements
-- MASTER HANDOFF: https://github.com/saxaravgl-creator/Vloge/blob/coordination/2esds-master-handoff-2026-12-10/2ES2DS/MASTER_HANDOFF/2ESDS_MASTER_HANDOFF_2026-12-10.md
+- MASTER HANDOFF: https://github.com/saxaravgl-creator/Vloge/blob/coordination/2esds-master-handoff-2026-12-10/2ESDS/MASTER_HANDOFF/2ESDS_MASTER_HANDOFF_2026-12-10.md
 - Active master task: https://github.com/saxaravgl-creator/Vloge/blob/coordination/2esds-master-handoff-2026-12-10/2ESDS/EXECUTION_TASKS/2ESDS_MASTER_REAUDIT_RECURSIVE_EXECUTION_UI_E2E_2026-12-12.md
 - Current live state: https://github.com/saxaravgl-creator/Vloge/blob/coordination/2esds-master-handoff-2026-12-10/2ESDS/HANDOFF_PACKAGES/2026-12-15/CURRENT_LIVE_STATE_2026-12-15.md
 - New-chat prompt: https://github.com/saxaravgl-creator/Vloge/blob/coordination/2esds-master-handoff-2026-12-10/2ESDS/HANDOFF_PACKAGES/2026-12-15/PROMPT_FOR_NEW_CHAT.md
