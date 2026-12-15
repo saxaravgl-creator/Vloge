@@ -1478,3 +1478,27 @@ Current exact state from that checkpoint:
 - PR #39 remains stale and non-mergeable; PR #43 remains stacked on historical work. Neither is to be merged wholesale.
 - Two additional source-level findings are queued: import activity flag not cleared after durable commit attempt; permanent-delete assignment cleanup is fire-and-forget and ignores persistence failure.
 - No product files were changed in Block 01. Continue with formatter-generated remediation and targeted regression tests; preserve exact-SHA evidence.
+
+
+---
+
+## 25. Execution checkpoint — Block 02 / 2026-12-15 — PR #51 merged
+
+See the complete [Block 02 execution report](../EXECUTION_REPORTS/2ESDS_EXEC_BLOCK_02_PR51_REMEDIATION_AND_INTEGRATION_2026-12-15.md).
+
+**Canonical product state:** `MyFajr/2esds:delivery/android-installable` now points to squash merge `71f7b0b9d2bae95c9aa544e334812355b7224915` (PR #51, merged). PR #51 head `e61dbdb71c21089d6c66edd8394122d3c37c1320`; its base was `293ced4f1cf1ab6b0ee4b30b332e98ddd5d39c0a`.
+
+**Exact validation:**
+- PR-head CI `49479537542` PASS and Package `49479537527` PASS on the same `e61dbdb...` SHA.
+- Canonical push CI `49480187115` PASS and Package `49480187259` PASS on the same merge SHA `71f7b0b...`.
+- Both exact-source runs report 103/103 test files and 1167/1167 tests. Package verifies manifest/version, exact inventory, source reproducibility, SHA-256 and ZIP structure/entry integrity.
+- Canonical Actions artifact ID `16850243634`, 464,745 bytes, SHA-256 `b56a77a0607ecde957865ae655c4b35af3ee767ae169a499b4347a9ad9014357`.
+- Tracked installer: `dist/2ESDS-Android-install-0.1.3.zip`, blob `e19f33463cad43397bcb72d12e87f7674ddb0033`, 124,888 bytes.
+
+**Residuals closed:** discrete import replace selection; awaited durable permanent-delete note cleanup with honest warning on failure; import/export transient-flag reset after commit and unload; public/device-aware Android/Desktop effect budget wiring and over-budget-final-layer fallback. Package workflow formatter/refresh gate now handles owner-controlled delivery PRs safely. Exact tests and behavior are in the Block 02 report.
+
+**PR lineage:** #39 CLOSED / NOT MERGED as superseded by merged #48; #43 CLOSED / NOT MERGED as superseded by merged #49. Their useful work was reconciled and preserved. Comments on both old PRs include replacement rationale.
+
+**W2 reconnaissance:** Vitest currently runs in `node`; test UI helper uses `FakeEl`, not browser DOM. `MainViewRenderer` accepts injected native `Document` and services; `esbuild` is already installed. Next: an isolated Chromium browser UI E2E spike with real DOM input/click/focus and synthetic repositories. Do not mislabel it as real Obsidian-host testing.
+
+**Truth boundary:** Stage 1–7 remain NOT CERTIFIED. Real Obsidian Desktop host E2E in a disposable profile/vault is still a separate gate; no personal vault/profile/device use. Stage 8/release/tags/Community Plugins remain outside scope.
