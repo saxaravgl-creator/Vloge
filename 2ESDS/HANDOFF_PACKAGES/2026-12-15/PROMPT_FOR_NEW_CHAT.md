@@ -1,16 +1,56 @@
 # Стартовая инструкция для нового чата 2ESDS
 
-Я передаю тебе проект Obsidian-плагина 2ESDS. Прочитай этот handoff-пакет, затем открой актуальный MASTER HANDOFF и активное master task на GitHub. Не начинай с нуля и не теряй предыдущую работу.
+Ты продолжаешь owner-authorized работу над Obsidian-плагином 2ESDS. Не начинай проект заново. Сначала выполни live re-fetch точных GitHub refs; исторические SHA/CI из архивов не считать текущими.
 
-**Первые обязательные действия**
-1. Выполни W0 live re-fetch: проверь текущие HEAD канонической ветки продукта и ветки Vloge, все открытые/слитые PR, ancestry/dependencies, reviews, CI/Package runs и логи. Не копируй SHA или PASS из архивов как текущие факты.
-2. Рабочая продуктовая база на последнем snapshot: `MyFajr/2esds:delivery/android-installable@293ced4f1cf1ab6b0ee4b30b332e98ddd5d39c0a`.
-3. Главная текущая ветка работы — PR #51, head `b524df0168e8add13b4e1e2ef6f54f8b44da81a5`. Последние CI и Package упали на Prettier в `src/features/navigation/register-actions.ts`; typecheck и lint прошли, а tests/build/package integrity checks пропущены. Сначала исправь formatting, просмотри diff, затем прогони все проверки. CI + Package должны пройти на одном exact SHA.
-4. Не принимай artifact #16820007215 за готовый installer: он создан при failed Package job и не прошёл integrity gates.
-5. Сверь #39 и #43 по commit/file-level с уже слитыми #46/#47/#48/#49/#50/#41/#44. #39 сейчас open и mergeable=false; #43 open и mergeable=true. Не сливай старые ветки целиком; выделяй только уникальную работу. Не повторяй уже слитые PR.
-6. Продолжай полное owner-authorized master task 12/12 W0–W10. Stage 1–7 не сертифицированы. Проверь каждую видимую кнопку, 121 Action IDs, 13 feedback profiles, durable read-back, Gallery/Preview, import/export/backup/restore, accessibility, localization и реальные UI сценарии.
-7. Выполняй Obsidian Desktop E2E только в disposable profile/vault; не трогай личный профиль, заметки, настройки, телефон или реальные данные владельца.
-8. После каждого блока обновляй GitHub MASTER HANDOFF append-only, добавляй execution report с точными SHA, командами, результатами и доказательствами. Не заявляй PASS без evidence.
-9. Работай автономно по независимым READY-задачам, не ожидай подтверждения между этапами. В чате — короткие статусы и существенные результаты без длинных логов.
+## Текущая проверенная точка
 
-Stage 8, release, tags и Community Plugins publication строго вне scope. Главная цель — проверенные изменения на GitHub, CI + Package и валидированный Android install ZIP, а не очередной план.
+- Код: https://github.com/MyFajr/2esds
+- Каноническая ветка: `delivery/android-installable`
+- Текущий merge HEAD: `71f7b0b9d2bae95c9aa544e334812355b7224915`
+- PR #51: CLOSED / MERGED (squash); PR-head был `e61dbdb71c21089d6c66edd8394122d3c37c1320`.
+- PR-head CI #49479537542 + Package #49479537527: PASS на одном exact SHA.
+- Delivery-push CI #49480187115 + Package #49480187259: PASS на одном exact merge SHA.
+- 103/103 test files, 1167/1167 tests.
+- Actions artifact: ID `16850243634`, 464,745 bytes, SHA-256 `b56a77a0607ecde957865ae655c4b35af3ee767ae169a499b4347a9ad9014357`.
+- Проверенный installer: `dist/2ESDS-Android-install-0.1.3.zip`, 124,888 bytes, Git blob `e19f33463cad43397bcb72d12e87f7674ddb0033`.
+- PR #39 CLOSED / NOT MERGED, superseded by merged #48. PR #43 CLOSED / NOT MERGED, superseded by merged #49. Их полезная реализация/тесты сохранены.
+
+## Последняя выполненная работа
+
+См. полный [Execution Report — Block 02](../EXECUTION_REPORTS/2ESDS_EXEC_BLOCK_02_PR51_REMEDIATION_AND_INTEGRATION_2026-12-15.md) и актуальные CURRENT LIVE STATE / MASTER HANDOFF.
+
+В PR #51 закрыты:
+1. Discrete import replace теперь уважает selected keys и required category dependencies.
+2. Permanent delete ждёт library persistence и note-assignment cleanup; на сбоях возвращает честное warning сообщение и activity code.
+3. Import/export transient flags сбрасываются после durable commit attempt и plugin unload.
+4. ADR-009 device effect budget подключён через `Platform.isAndroidApp`, public `budgetForDevice`, max layers/cost/minimum priority; даже последний over-budget слой удаляется, остаётся base-color fallback.
+5. Package workflow форматирует новые owner-controlled delivery PR ветки и сохраняет generated artifacts, не отключая Prettier/quality checks.
+
+## Следующий блок — W2 browser E2E spike
+
+Текущее ограничение:
+- Vitest конфигурирован как `environment: "node"`.
+- `tests/helpers/ui-harness.ts` использует custom `FakeEl`; это не настоящий browser DOM.
+- `happy-dom` dependency присутствует, но не включена как test environment.
+- Playwright/Puppeteer dependency сейчас нет.
+- `MainViewRenderer` принимает реальный `Document`, `UiLifecycleOwner` и typed services; esbuild доступен. Создай отдельный Chromium browser test harness на синтетических данных, реальных DOM clicks/input/focus, настоящем ActionDispatcher и repository. Предпочтителен pin browser runner + minimal CDP harness; не выдавай browser UI E2E за Obsidian-host E2E.
+- Отдельно проверяй доступность: роли/имена кнопок, focus order, keyboard activation, live feedback, ошибки/empty/progress, responsive viewport. Фиксируй browser screenshot или CDP evidence.
+- Реальный Obsidian Desktop host E2E выполнять только в disposable profile/vault. Личные vault/profile/device/data владельца не использовать.
+
+## Жёсткие границы
+
+- Полный Stage 1–7 ещё **NOT CERTIFIED**. Нужна полная атомарная source → UI → handler → business effect → durable readback → feedback/accessibility матрица для всех применимых требований, 121 Action IDs и 13 feedback profiles.
+- Не помечай PASS по наличию handler, DOM label, unit test или зелёному CI отдельно от фактического сценария.
+- Не смешивай BLOCKED, NOT VERIFIED и OWNER-HOST-DEFERRED.
+- Stage 8, production release, tags и Community Plugins publication строго вне scope.
+- Не force-push, не удаляй старые ветки, не мержи исторические PR без file/commit-level reconciliation.
+
+## Правило работы
+
+Работай блоками примерно 50–100 GitHub операций. После каждого блока:
+1. Зафиксируй append-only report в Vloge.
+2. Обнови MASTER HANDOFF и CURRENT LIVE STATE.
+3. Повторно прочитай опубликованные файлы с GitHub и подтверди readback SHA.
+4. Только затем начинай следующий блок.
+
+В чате давай короткие статусы и существенные результаты; не засоряй диалог отдельными командами и промежуточным логом. Работай автономно по независимым READY-задачам, не ожидая подтверждения между этапами.
