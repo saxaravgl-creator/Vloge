@@ -1867,3 +1867,14 @@ Execution checkpoint: [2ESDS_EXEC_BLOCK_14_MODAL_RESILIENCE_2026-12-15.md](../EX
 - Product version remains 0.1.3. No release, tag, or Stage 8 action.
 - Native Obsidian Desktop and physical Android execution remain **NOT VERIFIED**; therefore Stage 1–7 overall remains **NOT CERTIFIED**.
 - **Block 14 CLOSED.** Both required gates passed on exact PR head and again on canonical post-merge SHA.
+
+## 47. Independent external AI full-interaction audit requested — 2026-12-15
+
+- Task specification: [2ESDS_EXTERNAL_AI_FULL_INTERACTION_AUDIT_2026-12-15.md](../EXECUTION_TASKS/2ESDS_EXTERNAL_AI_FULL_INTERACTION_AUDIT_2026-12-15.md).
+- Intended executor: Grok or another independent AI agent with GitHub and desktop/mobile test-environment access.
+- Scope: enumerate and test every user-accessible control and nested UI flow; prioritize real Obsidian Desktop host integration and Android automation/device evidence.
+- Preferred Obsidian-specific harness: WebdriverIO Obsidian Plugin Testing Service, subject to compatibility verification. Appium is proposed for Android; Playwright/Electron is supplementary only.
+- Baseline product branch: `delivery/android-installable`; recorded baseline SHA: `de67e31a849c3b300456ea8f4aa4dec323910466`; product version `0.1.3`.
+- QA-only: the external executor must not change or merge production code, use personal vault data, create releases or tags, or claim untested surfaces as PASS.
+- Required output: complete control matrix, reproducible defects with evidence, desktop/emulator/physical-device status separated, and execution report under `2ESDS/EXECUTION_REPORTS/`.
+- This is a task handoff only; external execution has not yet started. Stage 1–7 remains NOT CERTIFIED until real-host/device evidence is reviewed.
