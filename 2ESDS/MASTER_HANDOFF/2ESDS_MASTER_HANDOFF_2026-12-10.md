@@ -1831,3 +1831,11 @@ Execution checkpoint: [2ESDS_EXEC_BLOCK_14_MODAL_RESILIENCE_2026-12-15.md](../EX
 - PR #63 must remain unmerged until CI and Package both PASS on the same final head and the head is confirmed unchanged.
 - Product version remains 0.1.3. Native Obsidian Desktop and physical Android remain NOT VERIFIED. Stage 1–7 remains NOT CERTIFIED. Stage 8/release/tags remain out of scope.
 - **Block 14 remains OPEN.**
+
+## 44. Block 14 live CI progress — PR #63 — 2026-12-15
+
+- Current PR [#63](https://github.com/MyFajr/2esds/pull/63) head remains `d29ef62ab626c3cacf453ff6f5fbee2269db1125` at latest readback.
+- CI [49617354528](https://github.com/MyFajr/2esds/actions/runs/49617354528): TypeScript PASS, ESLint PASS, Prettier PASS and Chromium Browser E2E PASS. Unit tests remain IN PROGRESS; Build and Validate package have not started at this readback.
+- Package [49617354602](https://github.com/MyFajr/2esds/actions/runs/49617354602): format and production rebuild PASS; generated-output refresh completed without moving the PR head; exact-source quality gate remains IN PROGRESS. Manifest/inventory/reproducibility/SHA-256/ZIP checks are not yet confirmed.
+- PR #63 remains OPEN / NOT MERGED. Do not merge until both workflows are fully PASS on this same unchanged head.
+- Block 14 remains OPEN; native Obsidian Desktop and physical Android remain NOT VERIFIED; Stage 1–7 remains NOT CERTIFIED.
