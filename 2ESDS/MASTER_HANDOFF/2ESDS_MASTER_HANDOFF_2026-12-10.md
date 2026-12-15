@@ -1622,3 +1622,12 @@ See the complete [Block 07 execution report](2ESDS/EXECUTION_REPORTS/2ESDS_EXEC_
 - Remaining: real Obsidian Desktop host E2E; native modal focus/keyboard; inspect/preview UI; replace/duplicate conflicts and category mapping; background/bundle ZIP import; broader feedback matrix and tablet/desktop viewport matrix.
 - Stage 1–7 remains NOT CERTIFIED. No personal vault/profile/device was accessed. Stage 8/release/tags/Community Plugins remain out of scope.
 - **Block 07 stopped. No next block started.**
+
+
+## 32. New-chat handoff ZIP refresh after Block 07 / 2026-12-15
+
+- Published at the existing path: `2ESDS/HANDOFF_PACKAGES/2026-12-15/2ESDS_NEW_CHAT_HANDOFF_2026-12-15.zip`.
+- Size: **15,395 bytes**; SHA-256: `4177ab1ada5163daca71e1e9f8f301d55db020c0a40c76249f1b6efbb22f8432`; Git blob: `a166fa68e0aa667913273bf71c96ef181d8e8507`.
+- ZIP_STORED; four UTF-8 entries: START_HERE, CURRENT_LIVE_STATE, PROMPT_FOR_NEW_CHAT and SOURCE_LINKS. The new archive is based on the Block 07-updated documents.
+- Git tree readback confirms the exact path, blob SHA and 15,395-byte size. Companion README and CHECKSUMS.sha256 were refreshed with the same size/hash. The binary blob endpoint does not expose ZIP bytes through the connected text fetch interface, so a second byte-for-byte download/readback was not available here.
+- The ZIP is a handoff pointer to exact refs, not a product source archive. Do not overlay it onto a live checkout.
