@@ -1800,3 +1800,18 @@ Execution report: [2ESDS_EXEC_BLOCK_13_OBSIDIAN_HOST_LIFECYCLE_2026-12-15.md](..
 - Stage 1–7 remains **NOT CERTIFIED** overall.
 - **Block 13 CLOSED.** PR-head and canonical post-merge CI/Package gates all PASS. No subsequent block started in this execution.
 
+## 42. Block 14 checkpoint — nested archive modal resilience — 2026-12-15
+
+Execution checkpoint: [2ESDS_EXEC_BLOCK_14_MODAL_RESILIENCE_2026-12-15.md](../EXECUTION_REPORTS/2ESDS_EXEC_BLOCK_14_MODAL_RESILIENCE_2026-12-15.md).
+
+- Work branch: `work/stage1-7-block14-modal-resilience-2026-12-15`, based on canonical `delivery/android-installable` SHA `687f7b9f7dae8f5029a608f2f4db7d1ca41509e`.
+- PR [#62](https://github.com/MyFajr/2esds/pull/62) is OPEN / DRAFT / NOT MERGED.
+- Confirmed source finding: nested ZIP modal handled resolved archive results but did not handle unexpected promise rejection; the modal could remain busy and an unhandled rejection could escape.
+- Added a rejection handler that restores the busy state and presents an in-modal error; async completion now checks the settled state to avoid rendering after dismissal.
+- Added regression tests for rejection recovery and close-during-open.
+- Initial PR head `cfb2c44d10729fdbc5aea4718f21e5f299bab65d`: Chromium browser E2E PASS. CI Quality gate failed at TypeScript because the new test resolver fixture omitted required fields. Package run failed its exact-source quality gate for the same TypeScript issue; later package integrity steps were skipped.
+- Corrective test typing commit: `39cc998c36f561f30b4335544f8f52572c6dd21e`. No new CI/Package result for this final SHA was observed at checkpoint time. Validation remains PENDING / NOT VERIFIED.
+- Product version remains 0.1.3; no manifest/release/tag change.
+- Native Obsidian Desktop and physical Android remain NOT VERIFIED. Stage 1–7 remains NOT CERTIFIED.
+- No personal vault/profile/notes/settings/plugin data/device was accessed. Stage 8 remains out of scope.
+- **Block 14 remains OPEN pending exact-final-SHA CI and Package PASS and subsequent PR disposition.** Do not merge on the basis of the earlier Chromium-only PASS.
