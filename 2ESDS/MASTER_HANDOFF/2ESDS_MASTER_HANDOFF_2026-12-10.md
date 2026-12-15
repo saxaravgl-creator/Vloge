@@ -1631,3 +1631,19 @@ See the complete [Block 07 execution report](2ESDS/EXECUTION_REPORTS/2ESDS_EXEC_
 - ZIP_STORED; four UTF-8 entries: START_HERE, CURRENT_LIVE_STATE, PROMPT_FOR_NEW_CHAT and SOURCE_LINKS. The new archive is based on the Block 07-updated documents.
 - Git tree readback confirms the exact path, blob SHA and 15,395-byte size. Companion README and CHECKSUMS.sha256 were refreshed with the same size/hash. The binary blob endpoint does not expose ZIP bytes through the connected text fetch interface, so a second byte-for-byte download/readback was not available here.
 - The ZIP is a handoff pointer to exact refs, not a product source archive. Do not overlay it onto a live checkout.
+
+
+## 33. Execution checkpoint — Block 08 / 2026-12-15 — ZIP Import Mode Cancellation E2E
+
+See [Block 08 execution report](2ESDS/EXECUTION_REPORTS/2ESDS_EXEC_BLOCK_08_ZIP_IMPORT_MODE_CANCEL_E2E_2026-12-15.md).
+
+- PR [#56](https://github.com/MyFajr/2esds/pull/56), work branch `work/stage1-7-block08-import-modal-cancel-e2e`; latest PR head at report time `89c2eccd0f3ef00539f59509c348878bbcc88bf9`; base remains canonical `96455461f4a1dae0ca6d66050cc9d5994b927e54`.
+- Only `tests/browser/e2e-entry.ts` changed. No product runtime changes.
+- Added E2E coverage for import-mode cancellation: cancel Merge/Replace after file selection, ensure entry selection/conflict review do not execute, verify no library mutation, and ensure the import pipeline calls nested-archive review.
+- Corrected-head CI [49595776502](https://github.com/MyFajr/2esds/actions/runs/49595776502) PASS, including Chromium UI E2E, typecheck, lint, Prettier, full tests, build and package validation. Browser artifact [16907865675](https://github.com/MyFajr/2esds/actions/runs/49595776502/artifacts/16907865675), 107,313 bytes, SHA-256 `6e31d89fe177bd039dd651b09495fe526266f105ef01a28f79469a3715b383cd`.
+- Package run [49595776294](https://github.com/MyFajr/2esds/actions/runs/49595776294) was still in progress at report time. Do not claim Package PASS or merge PR until final manifest/inventory/reproducibility/SHA-256/ZIP integrity gates pass and exact PR head is re-read.
+- Evidence boundary: synthetic PackageFileIO adapter + production renderer/dispatcher; not native Obsidian modal or Desktop host E2E.
+- Native Obsidian picker/modal interactions, modal keyboard/focus, replace/duplicate variants, category mapping, background/bundle ZIP and full feedback/viewport matrices remain NOT VERIFIED. Stage 1–7 NOT CERTIFIED.
+- No personal vault/profile/device/data was accessed. Stage 8/release/tags/Community Plugins remain out of scope.
+- **Block 08 stopped at the CI-green / Package-pending checkpoint. PR #56 remains open; no next block started.**
+

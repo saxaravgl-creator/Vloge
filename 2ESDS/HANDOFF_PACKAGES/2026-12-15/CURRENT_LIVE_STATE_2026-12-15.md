@@ -12,6 +12,14 @@
 ## Последний завершённый блок
 [Block 07 — ZIP Import / Export / Backup Restore E2E](https://github.com/saxaravgl-creator/Vloge/blob/coordination/2esds-master-handoff-2026-12-10/2ESDS/EXECUTION_REPORTS/2ESDS_EXEC_BLOCK_07_ZIP_IMPORT_EXPORT_BACKUP_RESTORE_2026-12-15.md)
 
+## Последний checkpoint — Block 08
+[Block 08 — ZIP Import Mode Cancellation E2E](https://github.com/saxaravgl-creator/Vloge/blob/coordination/2esds-master-handoff-2026-12-10/2ESDS/EXECUTION_REPORTS/2ESDS_EXEC_BLOCK_08_ZIP_IMPORT_MODE_CANCEL_E2E_2026-12-15.md)
+
+- PR [#56](https://github.com/MyFajr/2esds/pull/56) is open, latest corrected head `89c2eccd0f3ef00539f59509c348878bbcc88bf9`.
+- Corrected-head CI [49595776502](https://github.com/MyFajr/2esds/actions/runs/49595776502): PASS, including Chromium UI E2E and full quality gate.
+- Package [49595776294](https://github.com/MyFajr/2esds/actions/runs/49595776294): still running at checkpoint; do not merge until all package gates pass.
+- Only `tests/browser/e2e-entry.ts` changed; runtime unchanged. This tests production renderer/dispatcher with synthetic PackageFileIO, not native Obsidian modals.
+
 - PR [#55](https://github.com/MyFajr/2esds/pull/55): CLOSED / MERGED (squash).
 - PR-head: `775704c89d8153644b1da4a10d9f23d8edd7ee17`.
 - Merge commit / current canonical HEAD: `96455461f4a1dae0ca6d66050cc9d5994b927e54`.
@@ -38,7 +46,9 @@
 
 **Stage 1–7: NOT CERTIFIED.** Chromium synthetic-host tests are not Obsidian-host tests. Использовать только synthetic data и disposable test environments; никогда не обращаться к личному vault/profile/device/data владельца. Stage 8, production release/tags и Community Plugins остаются вне scope.
 
-## Следующая работа — Block 08 (не начат)
-Изолированное тестирование native Obsidian platform modal adapter в disposable host; завершить inspect/preview, conflict variants, category mapping, background/bundle ZIP import, клавиатуру/focus и дополнительные feedback состояния. Не повторять уже прошедшие Block 07 Chromium flows без причины.
+## Следующий шаг после Block 08
+Дождаться Package run [49595776294](https://github.com/MyFajr/2esds/actions/runs/49595776294), проверить точный PR head, затем при PASS завершить PR #56 с post-merge CI/Package. При FAIL исправить только подтверждённую причину.
 
-**Остановка:** Block 07 завершён, handoff обновляется; следующий блок не начинался.
+Далее — оставшиеся scope: native modal/platform adapter in a disposable host only if permitted by active master task; replace/duplicate variants, category mapping, background/full-bundle ZIP, keyboard/focus, warning/partial/error/empty/progress feedback and tablet/desktop viewport matrix. Keep native Obsidian Desktop host E2E NOT VERIFIED until genuinely run.
+
+**Остановка Block 08:** corrected-head CI PASS; Package pending; PR #56 remains open. Следующий блок не начинался.
