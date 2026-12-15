@@ -1,0 +1,46 @@
+# Block 14 checkpoint — nested archive modal resilience — 2026-12-15
+
+## Scope
+Focused Desktop-sized UI/host-contract resilience work on the canonical product branch, continuing Block 13 without claiming native Obsidian runtime coverage.
+
+## Baseline
+- Product repository: MyFajr/2esds
+- Base branch: `delivery/android-installable`
+- Base SHA read from PR #62: `687f7b9f7dae8f5029a608f2f4db7d1ca41509e`
+- Product version: 0.1.3
+- Work branch: `work/stage1-7-block14-modal-resilience-2026-12-15`
+- PR: [#62](https://github.com/MyFajr/2esds/pull/62), OPEN / DRAFT / NOT MERGED
+
+## Finding and change
+Audit of `src/platform/obsidian/persistence/package-file-io.ts` found that nested archive opening handled resolved results but did not handle a rejected promise. An unexpected rejection could leave the modal in its busy state and escape as an unhandled rejection.
+
+Changes:
+- Added a rejection handler that restores the non-busy state and displays an actionable in-modal error.
+- Added settled-state guards to both async completion paths so a dismissed modal is not rendered again.
+- Added regression tests for rejection recovery/retry availability and close-during-open behavior.
+- Reused the existing package test path; no formatter/package allowlist change was needed.
+- No manifest, runtime version, installable inventory or product version change was intended.
+
+## Validation history
+- Initial PR-head SHA: `cfb2c44d10729fdbc5aea4718f21e5f299bab65d`.
+- CI run [49616673863](https://github.com/MyFajr/2esds/actions/runs/49616673863):
+  - Chromium browser UI E2E: PASS.
+  - Quality gate: FAIL at TypeScript typecheck in the new close-during-open test. The test resolver used an incomplete fixture shape.
+- Package run [49616674208](https://github.com/MyFajr/2esds/actions/runs/49616674208):
+  - Formatting and production rebuild steps completed.
+  - Exact-source quality gate failed on the same TypeScript issue; subsequent package integrity checks were skipped.
+- Corrective test typing commit: `39cc998c36f561f30b4335544f8f52572c6dd21e`.
+- This later SHA has been read back from GitHub. At this checkpoint, no new CI or Package run for this final SHA has been observed. Final exact-SHA validation is therefore PENDING / NOT VERIFIED.
+
+## Disposition
+- PR #62 remains OPEN / DRAFT / NOT MERGED.
+- Do not merge until CI and Package both PASS on the same final PR head, with branch head unchanged.
+- Do not report the first failed attempt as success.
+- Native Obsidian Desktop modal/file-picker behavior remains NOT VERIFIED; this work is mocked/automated contract coverage only.
+- Physical Android execution remains NOT VERIFIED.
+- Stage 1–7 remains NOT CERTIFIED.
+- No personal vault, notes, settings, plugin data or device were accessed.
+- No release/tag/Stage 8 action was taken.
+
+## Next action
+Re-trigger or otherwise obtain CI and Package for final head `39cc998c36f561f30b4335544f8f52572c6dd21e`, inspect all job results, correct any further findings, then update this report and MASTER HANDOFF with exact-SHA evidence.
