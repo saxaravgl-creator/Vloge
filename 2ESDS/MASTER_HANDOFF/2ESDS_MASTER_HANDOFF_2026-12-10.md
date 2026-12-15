@@ -1768,6 +1768,7 @@ Execution report: [2ESDS_EXEC_BLOCK_12_DESKTOP_VIEWPORT_KEYBOARD_E2E_2026-12-15.
 - CI [#1317](https://github.com/MyFajr/2esds/actions/runs/49610750670) PASS — TypeScript, ESLint, Prettier, 105/105 test files, 1177/1177 tests, build, package validation and Chromium browser UI E2E.
 - Package [#595](https://github.com/MyFajr/2esds/actions/runs/49610750726) PASS — quality, manifest/version, exact four-file inventory, reproducibility, SHA-256, ZIP structure and ZIP entry comparison.
 - Canonical Package artifact [16914765480](https://github.com/MyFajr/2esds/actions/runs/49610750726/artifacts/16914765480), 465,033 bytes. Plugin version remains 0.1.3; minApp is 1.5.0.
+- Extracted Android install ZIP 0.1.3: SHA-256 4c3dbbbb75429dbf5f8907aa6ee7fd5053ade11256aa7553044c80451e1946e3; ZIP integrity PASS, six entries verified.
 - Post-merge comparison confirms delivery/android-installable is identical to merge SHA: ahead_by=0, behind_by=0.
 
 ### Correction history
