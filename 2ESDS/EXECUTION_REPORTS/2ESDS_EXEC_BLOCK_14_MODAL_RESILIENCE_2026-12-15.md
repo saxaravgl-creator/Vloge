@@ -44,3 +44,17 @@ Changes:
 
 ## Next action
 Re-trigger or otherwise obtain CI and Package for final head `39cc998c36f561f30b4335544f8f52572c6dd21e`, inspect all job results, correct any further findings, then update this report and MASTER HANDOFF with exact-SHA evidence.
+
+## Latest checkpoint update
+- The first two CI/Package attempts exposed test-only defects and were retained as failed evidence:
+  - `cfb2c44d10729fdbc5aea4718f21e5f299bab65d`: TypeScript rejected the incomplete deferred ZIP fixture; Chromium E2E passed.
+  - `39cc998c36f561f30b4335544f8f52572c6dd21e`: TypeScript still rejected the resolver's inferred Promise shape; Chromium E2E passed.
+  - `e25008f86a55251190914e4d53e391284f5276f6`: TypeScript still rejected the test fixture after the previous correction; Chromium E2E passed. The log identified the exact mismatch, and the Promise generic plus fixture cast were corrected afterward.
+  - `272fa80b80c7aff66f3b43b73f8184f818360ab8`: TypeScript passed; ESLint found three no-floating-promises issues (two new test calls and the pre-existing modal-cancellation call) in the updated test file. Chromium E2E passed. These were fixed by explicitly marking the intentionally pending modal promises with `void`.
+- Package workflow refreshed the generated build artifacts and moved the branch tip from `272fa80b80c7aff66f3b43b73f8184f818360ab8` to `e3fbdba84d3fad82957bd39e940a2b6e1b08886c`. New workflows on that generated SHA were action-required and did not execute.
+- A clean PR-open event was used to start fresh exact-head checks from the current branch tip:
+  - PR [#63](https://github.com/MyFajr/2esds/pull/63), OPEN / NOT MERGED, base `delivery/android-installable`.
+  - Final observed head at this checkpoint: `d29ef62ab626c3cacf453ff6f5fbee2269db1125`.
+  - CI [49617354528](https://github.com/MyFajr/2esds/actions/runs/49617354528) and Package [49617354602](https://github.com/MyFajr/2esds/actions/runs/49617354602) are IN PROGRESS at last readback. TypeScript has passed on CI; lint and the remaining gates are not yet confirmed. Package quality gate is also in progress.
+- Earlier failed PR #62 was closed unmerged after the corrected branch was retained and PR #63 opened. No product merge occurred.
+- Block 14 remains OPEN. Do not merge until both workflows finish PASS on the same final head and the PR head is confirmed unchanged.
