@@ -112,3 +112,12 @@ This correction supersedes the package size/hash in §23.4 only. Earlier history
 - Installer ZIP size 124,983 bytes; Git blob `07ffbf25d013f2ab516ad7620eb478f1348e8403`; manifest remains 0.1.3.
 - Deterministic PackageFileIO test adapter stands in for native Obsidian picker and import/export modal components; real Obsidian native modal flows are NOT VERIFIED. Obsidian Desktop host E2E NOT VERIFIED; Stage 1–7 NOT CERTIFIED. Native modal keyboard/focus, inspect/preview, conflict replace/duplicate/category mapping, background/bundle ZIP import and broader feedback/viewport matrix remain open.
 - No personal vault/profile/device was used. Stage 8/release/tags/Community Plugins remain out of scope. Block 07 stopped; Block 08 not started.
+
+
+## 32. New-chat handoff ZIP refresh after Block 07 / 2026-12-15
+
+- Published at the existing path: `2ESDS/HANDOFF_PACKAGES/2026-12-15/2ESDS_NEW_CHAT_HANDOFF_2026-12-15.zip`.
+- Size: **15,395 bytes**; SHA-256: `4177ab1ada5163daca71e1e9f8f301d55db020c0a40c76249f1b6efbb22f8432`; Git blob: `a166fa68e0aa667913273bf71c96ef181d8e8507`.
+- ZIP_STORED; four UTF-8 entries: START_HERE, CURRENT_LIVE_STATE, PROMPT_FOR_NEW_CHAT and SOURCE_LINKS. The new archive is based on the Block 07-updated documents.
+- Git tree readback confirms the exact path, blob SHA and 15,395-byte size. Companion README and CHECKSUMS.sha256 were refreshed with the same size/hash. The binary blob endpoint does not expose ZIP bytes through the connected text fetch interface, so a second byte-for-byte download/readback was not available here.
+- The ZIP is a handoff pointer to exact refs, not a product source archive. Do not overlay it onto a live checkout.
