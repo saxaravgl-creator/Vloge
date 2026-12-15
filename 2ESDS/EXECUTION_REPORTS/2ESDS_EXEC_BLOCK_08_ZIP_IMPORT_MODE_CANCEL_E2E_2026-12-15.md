@@ -25,7 +25,7 @@ The added test does not pretend to exercise native Obsidian modals: it tests the
 - Canonical merge commit / HEAD: `5c518b096899ccc5c9c631e8a736d369e293af47`.
 - PR-head CI [49595776502](https://github.com/MyFajr/2esds/actions/runs/49595776502): PASS; full quality gate and Chromium UI E2E passed.
 - PR-head Package [49595776294](https://github.com/MyFajr/2esds/actions/runs/49595776294): PASS; quality gate, manifest/version, exact dist inventory, source reproducibility, SHA-256 and ZIP integrity passed.
-- Post-merge CI [49596143534](https://github.com/MyFajr/2esds/actions/runs/49596143534) and Package [49596143629](https://github.com/MyFajr/2esds/actions/runs/49596143629) had started and were still in progress at the final checkpoint. Their final results are NOT YET VERIFIED.
+- Post-merge CI [49596143534](https://github.com/MyFajr/2esds/actions/runs/49596143534): PASS — 103/103 test files, 1167/1167 tests; typecheck, lint, Prettier, build and package validation passed. Post-merge Package [49596143629](https://github.com/MyFajr/2esds/actions/runs/49596143629): PASS — manifest/version, exact dist inventory, source reproducibility, SHA-256 and ZIP integrity passed.
 
 ## Validation
 - Chromium browser UI E2E job on corrected head: PASS — CI run [49595776502](https://github.com/MyFajr/2esds/actions/runs/49595776502), browser job succeeded and evidence artifact [16907865675](https://github.com/MyFajr/2esds/actions/runs/49595776502/artifacts/16907865675) was uploaded (107,313 bytes; SHA-256 `6e31d89fe177bd039dd651b09495fe526266f105ef01a28f79469a3715b383cd`).
@@ -42,4 +42,4 @@ The added test does not pretend to exercise native Obsidian modals: it tests the
 - Stage 8, production release/tags and Community Plugins remain out of scope.
 
 ## Stop point
-Block 08 code and docs are recorded; PR #56 is merged. PR-head CI and Package both PASS. Post-merge CI and Package runs were still in progress at the final checkpoint; do not claim their PASS until read back. Block 08 is stopped; no additional block started.
+Block 08 code and docs are recorded; PR #56 is merged. PR-head CI and Package both PASS. Post-merge CI and Package both PASS on the exact canonical merge SHA. Block 08 is stopped; no additional block started.

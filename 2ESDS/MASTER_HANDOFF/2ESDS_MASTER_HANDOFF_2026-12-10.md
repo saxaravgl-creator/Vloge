@@ -1653,6 +1653,6 @@ See [Block 08 execution report](2ESDS/EXECUTION_REPORTS/2ESDS_EXEC_BLOCK_08_ZIP_
 
 - PR [#56](https://github.com/MyFajr/2esds/pull/56) squash-merged successfully; canonical HEAD `5c518b096899ccc5c9c631e8a736d369e293af47`.
 - PR-head CI [49595776502](https://github.com/MyFajr/2esds/actions/runs/49595776502) PASS and Package [49595776294](https://github.com/MyFajr/2esds/actions/runs/49595776294) PASS. Package gate included full quality, manifest/version, exact dist inventory, reproducibility, SHA-256 and ZIP integrity.
-- Post-merge CI [49596143534](https://github.com/MyFajr/2esds/actions/runs/49596143534) and Package [49596143629](https://github.com/MyFajr/2esds/actions/runs/49596143629) were running at the last readback; results remain pending verification.
+- Post-merge CI [49596143534](https://github.com/MyFajr/2esds/actions/runs/49596143534) PASS — 103/103 files, 1167/1167 tests; typecheck, lint, Prettier, build and validation PASS. Post-merge Package [49596143629](https://github.com/MyFajr/2esds/actions/runs/49596143629) PASS — manifest/version, exact dist inventory, reproducibility, SHA-256 and ZIP integrity PASS.
 - Report updated to distinguish pre-merge PASS from post-merge in-progress. No native Obsidian UI/host testing is claimed.
-- **Block 08 stopped after merge and documentation update. No next block started.**
+- **Block 08 stopped after merge, post-merge CI/Package PASS and documentation update. No next block started.**

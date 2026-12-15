@@ -16,7 +16,7 @@
 - Canonical HEAD: `5c518b096899ccc5c9c631e8a736d369e293af47`.
 - Only `tests/browser/e2e-entry.ts` changed; runtime unchanged.
 - PR-head CI [49595776502](https://github.com/MyFajr/2esds/actions/runs/49595776502) PASS; Package [49595776294](https://github.com/MyFajr/2esds/actions/runs/49595776294) PASS.
-- Post-merge CI [49596143534](https://github.com/MyFajr/2esds/actions/runs/49596143534) and Package [49596143629](https://github.com/MyFajr/2esds/actions/runs/49596143629) were still running at last readback; do not claim PASS until checked.
+- Post-merge CI [49596143534](https://github.com/MyFajr/2esds/actions/runs/49596143534): PASS — 103/103 test files, 1167/1167 tests; typecheck, lint, Prettier, build and validation. Post-merge Package [49596143629](https://github.com/MyFajr/2esds/actions/runs/49596143629): PASS — manifest/version, exact dist inventory, reproducibility, SHA-256 and ZIP integrity.
 
 ## Последний checkpoint — Block 08
 [Block 08 — ZIP Import Mode Cancellation E2E](https://github.com/saxaravgl-creator/Vloge/blob/coordination/2esds-master-handoff-2026-12-10/2ESDS/EXECUTION_REPORTS/2ESDS_EXEC_BLOCK_08_ZIP_IMPORT_MODE_CANCEL_E2E_2026-12-15.md)
@@ -57,4 +57,4 @@
 
 Далее — оставшиеся scope: native modal/platform adapter in a disposable host only if permitted by active master task; replace/duplicate variants, category mapping, background/full-bundle ZIP, keyboard/focus, warning/partial/error/empty/progress feedback and tablet/desktop viewport matrix. Keep native Obsidian Desktop host E2E NOT VERIFIED until genuinely run.
 
-**Остановка Block 08:** PR #56 merged; PR-head CI and Package PASS; post-merge CI/Package pending final readback. Следующий блок не начинался.
+**Остановка Block 08:** PR #56 merged; PR-head and post-merge CI/Package all PASS. Следующий блок не начинался.
