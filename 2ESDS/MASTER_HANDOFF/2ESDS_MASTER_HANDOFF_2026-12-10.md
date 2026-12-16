@@ -1929,3 +1929,11 @@ This remediation is explicitly separate from the QA-only assignment in Block 47:
 - Typed CategoryRef / mixed-kind selection proposal added separately; category bulk operations are BLOCKED pending canonical model/action/transaction contract. Favorites/Recents cross-kind filters, Category Contents, full preview query navigation and real Apply/Unapply still incomplete or unverified.
 - No verified latest-head ZIP, no merge, no release/tag, no version bump, no Stage 8, no personal vault/device access. Stage 1–7 remains NOT CERTIFIED.
 - **Block 48 remains OPEN.** Next: verify latest exact-head CI/Package, rebuild and verify package outputs, continue typed category/favorites/recents flows, then obtain independent Obsidian Desktop and Android evidence.
+
+
+### Exact-head run update (2026-12-16)
+
+- Package automation generated commit `adb7a37782bcecbfc32c126da1e46ffcc8522202` from source parent `6f965a9419e176ea3b30ad820fd87af08393f781`, refreshing `main.js`, `dist/2esds/main.js`, `dist/SHA256SUMS.txt` and the install ZIP. Current PR head is `adb7a377`.
+- Chromium Browser UI E2E passed on source parent `6f965a9`; TypeScript, ESLint and Prettier passed; unit tests and Package exact-source quality gate were still running at last observation. Manifest, inventory, reproducibility, SHA-256 and ZIP integrity checks had not completed.
+- Android Appium/UiAutomator2 installation passed and emulator boot/session check was still in progress. A run for generated package commit showed `action_required`; no final Android evidence.
+- **No verified ZIP claim yet.** PR #64 remains OPEN / DRAFT / NOT MERGED. Recheck exact head and final workflow results before acceptance.
