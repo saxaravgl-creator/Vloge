@@ -1985,3 +1985,11 @@ This remediation is explicitly separate from the QA-only assignment in Block 47:
 - Corrected: normal single-kind screens retain legacy IDs; only combined Favorites/Recents type sections use kind-suffixed IDs. New Favorites/Recents test cases passed in that run.
 - Exact-head CI/Package/Android workflows restarted for `9c3bd41`; status was queued/in progress at the time of this note. Do not mark the latest source verified until all relevant jobs complete.
 - PR #64 remains OPEN / DRAFT / NOT MERGED; canonical branch untouched; version 0.1.3 unchanged; no release/tag/merge. Stage 1–7 NOT CERTIFIED.
+
+
+### Block 51 — package refresh and latest exact-head rerun — 2026-12-16
+
+- Package workflow [49817465781](https://github.com/MyFajr/2esds/actions/runs/49817465781) PASS on source `9c3bd41`: exact-source quality gate, manifest/version, four-file installable inventory, reproducibility, SHA-256, ZIP integrity and artifact upload. Artifact size 473,270 bytes.
+- The package workflow formatted `main-view-renderer.ts` and refreshed generated outputs, creating `6f13088`. Latest branch tip after follow-up validation commit: `3b7e3463856db82232e9a51282b5ab11ffb96316`.
+- Fresh CI/Package/Android runs have been queued for `3b7e346`; do not infer success from the package run on `9c3bd41`. Android/Appium session remains unverified.
+- PR #64 OPEN / DRAFT / NOT MERGED; canonical delivery branch unchanged; version 0.1.3 unchanged. No merge/release/tag. Stage 1–7 NOT CERTIFIED.
