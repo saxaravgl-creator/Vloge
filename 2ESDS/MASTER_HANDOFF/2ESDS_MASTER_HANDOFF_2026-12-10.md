@@ -1914,3 +1914,18 @@ This remediation is explicitly separate from the QA-only assignment in Block 47:
 - NOT DONE: category checkbox/typed CategoryRef contract (not present in current registry/model); item/category overflow menus; Recently Added route; Favorites/Recents type filters; Previous/Next over the typed current query snapshot; full sticky Preview action bar; host Modal viewport validation; real-note Apply/Unapply verification; Desktop host and Android emulator E2E. Physical Android NOT TESTED.
 - No merge, release, tag, version bump, Stage 8, force-push or personal vault/device access. Stage 1–7 remains NOT CERTIFIED.
 - **Block 48 remains OPEN.** Next step: fix Prettier/workflow parsing, then obtain CI and Package PASS on one unchanged PR SHA before continuing the remaining P0 implementation. Do not merge PR #64 at this checkpoint.
+
+
+---
+
+## 50. Block 48 continuation checkpoint — Gallery UX PR #64 — 2026-12-16
+
+- Current product branch: `work/gallery-ux-remediation-2026-12-16`; exact current head recorded at checkpoint: `6f965a9419e176ea3b30ad820fd87af08393f781`.
+- PR [#64](https://github.com/MyFajr/2esds/pull/64) remains OPEN / DRAFT / NOT MERGED. Base is canonical `delivery/android-installable` at `12120e727fcab1af2d1f35048552eb8e05a7dab5`; canonical branch untouched; version 0.1.3 unchanged.
+- Continuation report: [2ESDS Gallery UX remediation checkpoint](https://github.com/MyFajr/TZ/blob/main/2ESDS/EXECUTION_REPORTS/2ESDS_GALLERY_UX_REMEDIATION_CHECKPOINT_2026-12-16.md).
+- Additional code: Recently Added route/query ordering; All/Categories/Recently Added tabs; sticky safe-area Preview action toolbar; item overflow menu gated by canonical Action Registry availability; stable test selectors; workspace null guard and lifecycle regression tests.
+- A test failure on intermediate SHA `c3aeddd` was isolated to FakeEl class selector behavior (106 files / 1197 tests passed, one failed). The test was corrected to use stable data attributes. Latest exact-head checks at `6f965a9` were pending/in progress when recorded; CI and Package are therefore NOT YET VERIFIED.
+- Android/Appium run on a superseded SHA was cancelled during emulator boot; no valid session evidence. Latest exact-head Android status NOT VERIFIED.
+- Typed CategoryRef / mixed-kind selection proposal added separately; category bulk operations are BLOCKED pending canonical model/action/transaction contract. Favorites/Recents cross-kind filters, Category Contents, full preview query navigation and real Apply/Unapply still incomplete or unverified.
+- No verified latest-head ZIP, no merge, no release/tag, no version bump, no Stage 8, no personal vault/device access. Stage 1–7 remains NOT CERTIFIED.
+- **Block 48 remains OPEN.** Next: verify latest exact-head CI/Package, rebuild and verify package outputs, continue typed category/favorites/recents flows, then obtain independent Obsidian Desktop and Android evidence.
