@@ -1937,3 +1937,19 @@ This remediation is explicitly separate from the QA-only assignment in Block 47:
 - Chromium Browser UI E2E passed on source parent `6f965a9`; TypeScript, ESLint and Prettier passed; unit tests and Package exact-source quality gate were still running at last observation. Manifest, inventory, reproducibility, SHA-256 and ZIP integrity checks had not completed.
 - Android Appium/UiAutomator2 installation passed and emulator boot/session check was still in progress. A run for generated package commit showed `action_required`; no final Android evidence.
 - **No verified ZIP claim yet.** PR #64 remains OPEN / DRAFT / NOT MERGED. Recheck exact head and final workflow results before acceptance.
+
+
+---
+
+## 51. Block 48 continuation — typed category selection / verification checkpoint — 2026-12-16
+
+- Detailed execution record: [Gallery UX remediation checkpoint](https://github.com/MyFajr/TZ/blob/main/2ESDS/EXECUTION_REPORTS/2ESDS_GALLERY_UX_REMEDIATION_CHECKPOINT_2026-12-16.md).
+- PR [#64](https://github.com/MyFajr/2esds/pull/64) remains OPEN / DRAFT / NOT MERGED; product branch `work/gallery-ux-remediation-2026-12-16`; latest observed source tip `4e756f488b61e21398e987db34f9578ceafe3e81`. Base remains canonical `delivery/android-installable`; no canonical branch change and version remains 0.1.3.
+- Added distinct typed `CategoryRef`, independent Palette/Background-scoped category selection state, visible accessible category checkboxes, selected count/clear UI and regression tests for isolation and redraw persistence.
+- Favorite overflow actions now carry the exact originating item `kind/id`; test harness Stage 6/7 is explicit, and the overflow dispatch test respects the Stage 7 persistent-storage guard.
+- Package run [49810192232](https://github.com/MyFajr/2esds/actions/runs/49810192232) PASSED all package checks on preceding head `9823e7f`: exact-source quality gate, manifest/version, dist inventory, reproducibility, SHA-256 and ZIP integrity. This does NOT verify latest tip `4e756f4`.
+- CI [49810192409](https://github.com/MyFajr/2esds/actions/runs/49810192409) on `9823e7f`: TypeScript, ESLint and Chromium UI E2E PASS; Prettier failed only on the category test file. That test file was simplified in subsequent commit `4e756f4`; fresh exact-head CI not yet available.
+- Android/Appium [49810192141](https://github.com/MyFajr/2esds/actions/runs/49810192141): Appium/UiAutomator2 installation PASS; hosted Android emulator failed to boot/find `emulator-5554` before timeout. No valid Android session evidence.
+- Category selection is currently selection/clear only. Category CRUD/bulk transactions, Favorites/Recents cross-kind filters, complete Preview Previous/Next and real-note Apply/Unapply remain incomplete. Native Obsidian Desktop and Android E2E remain NOT VERIFIED.
+- No merge, release/tag, version bump, Stage 8 or personal vault/device access. Stage 1–7 remains NOT CERTIFIED.
+- **Block 48 remains OPEN.** Next: exact-head CI/Package on `4e756f4`, then continue category contents/actions and Favorites/Recents/Preview, followed by independent Desktop and Android validation. Do not merge PR #64.
