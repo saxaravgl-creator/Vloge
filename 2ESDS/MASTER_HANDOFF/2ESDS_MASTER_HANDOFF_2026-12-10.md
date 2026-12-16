@@ -2126,3 +2126,6 @@ Next: install the verified ZIP in a disposable Obsidian Android test profile, ru
 - No product code changes, merge, release, tag, force-push or canonical branch update. Stage 1–7 NOT CERTIFIED.
 
 Next READY: Block 59 — fix host-surface refresh lifecycle with regression tests, then define an additive validated Palette foreground token. Run real Obsidian Desktop/Android host journeys separately.
+
+
+Block 58 evidence note: the named English Galaxy ZIP was not available in current conversation uploads, accessible Library search, or searched product/task repos. Its payload was NOT inspected; import/token/radial composition acceptance is BLOCKED until the archive or exact repository path is available. See the [audit correction](https://github.com/MyFajr/TZ/blob/main/2ESDS/EXECUTION_REPORTS/2ESDS_RENDER_PIPELINE_AUDIT_2026-12-16.md).
