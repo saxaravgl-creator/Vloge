@@ -1900,3 +1900,17 @@ The owner supplied Android screenshots and requested a comprehensive fix specifi
 This remediation is explicitly separate from the QA-only assignment in Block 47: the independent audit must remain QA-only and must not be retroactively turned into an implementation task. The new implementation work uses a separate feature branch and focused PR; no direct push to the canonical product branch, no release/tag, no Stage 8, no personal vault access and no rewrite of historical reports. The task requires block-by-block progress and a dated execution report/evidence update.
 
 **Next step:** execute Block A in the linked task: verify the current HEAD, fix the CI/Appium preflight baseline, inspect live implementation and reproduce each reported defect in a disposable profile/vault. Do not mark the task complete from source inspection or browser E2E alone.
+
+
+## 49. Block 48 execution checkpoint — Gallery UX remediation PR #64 — 2026-12-16
+
+- Detailed execution record: [2ESDS Gallery UX remediation checkpoint](https://github.com/MyFajr/TZ/blob/main/2ESDS/EXECUTION_REPORTS/2ESDS_GALLERY_UX_REMEDIATION_CHECKPOINT_2026-12-16.md).
+- Product work branch: `work/gallery-ux-remediation-2026-12-16`; PR [#64](https://github.com/MyFajr/2esds/pull/64) OPEN / DRAFT / NOT MERGED.
+- Base remains canonical `delivery/android-installable` SHA `12120e727fcab1af2d1f35048552eb8e05a7dab5`. Exact checkpoint head: `c504e2adbcca3e52eed5de09a43d8cbbac285463`. Canonical delivery branch untouched; version remains 0.1.3.
+- Implemented: open/reuse the main workspace view instead of the right sidebar; pin Appium 2.19.0 + UiAutomator2 4.2.9; add Android preflight PR trigger/path filters and include its YAML in Package formatting; add persistent typed item checkboxes bound to the existing query-scoped SelectionModel; add Grid/List aria-pressed/data attributes; add top and bottom Preview close controls using navigation Back; add regression tests.
+- Exact-head CI [49803845449](https://github.com/MyFajr/2esds/actions/runs/49803845449): TypeScript PASS, ESLint PASS, Chromium Browser UI E2E PASS; overall FAIL at Prettier format check. Unit/build/package validation skipped.
+- Exact-head Package [49803847055](https://github.com/MyFajr/2esds/actions/runs/49803847055): FAIL at formatting step; build refresh, quality, manifest/inventory, reproducibility, SHA-256 and ZIP checks skipped. No verified package artifact.
+- Android/Appium preflight run [49803816834](https://github.com/MyFajr/2esds/actions/runs/49803816834): FAIL before job execution; no emulator or Appium session evidence.
+- NOT DONE: category checkbox/typed CategoryRef contract (not present in current registry/model); item/category overflow menus; Recently Added route; Favorites/Recents type filters; Previous/Next over the typed current query snapshot; full sticky Preview action bar; host Modal viewport validation; real-note Apply/Unapply verification; Desktop host and Android emulator E2E. Physical Android NOT TESTED.
+- No merge, release, tag, version bump, Stage 8, force-push or personal vault/device access. Stage 1–7 remains NOT CERTIFIED.
+- **Block 48 remains OPEN.** Next step: fix Prettier/workflow parsing, then obtain CI and Package PASS on one unchanged PR SHA before continuing the remaining P0 implementation. Do not merge PR #64 at this checkpoint.
