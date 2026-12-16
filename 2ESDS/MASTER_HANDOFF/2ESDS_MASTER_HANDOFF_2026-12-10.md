@@ -1964,3 +1964,15 @@ This remediation is explicitly separate from the QA-only assignment in Block 47:
 - Android/Appium [49812981776](https://github.com/MyFajr/2esds/actions/runs/49812981776): pinned Appium/UiAutomator2 installation PASS; emulator boot/session step still IN PROGRESS at last observation. Android session evidence NOT YET VERIFIED.
 - PR #64 remains OPEN / DRAFT / NOT MERGED; canonical `delivery/android-installable` unchanged; version 0.1.3 unchanged. Stage 1–7 remains NOT CERTIFIED.
 - Next: finish Android preflight; perform native Obsidian Desktop and Android E2E, real-note Preview Apply/Unapply, Favorites/Recents completeness. Category selection remains selection/clear only; category bulk actions must wait for canonical typed action/transaction semantics.
+
+
+### Block 49 — Favorites/Recents typed scopes — 2026-12-16
+
+- Implemented on PR #64 work branch `work/gallery-ux-remediation-2026-12-16`, latest source SHA `0e56927afd25ea793a15a60559d9aa628f5450e3`.
+- Favorites and Recents now expose All / Palettes / Backgrounds type filters. All mode renders independent typed sections. Each section has its own cursor/page context, and typed Select All carries the explicit library kind and section filter into the action handler.
+- Favorites/Recents entry routes reset to All. Shared navigation chrome renders once in combined mode. Correctness follow-ups preserve each section's explicit kind after state refresh.
+- Regression tests cover mixed Favorites, mixed Recents, type switching and typed Select All. Dedicated accessible styling added.
+- CI on intermediate source `f9f797b`: TypeScript and ESLint PASS; Chromium Browser UI E2E PASS; Quality gate FAILED only at Prettier for `main-view-renderer.ts` and `albums-and-selection.test.ts`. Package and Android jobs cancelled/skipped. Later CSS/correctness commits are not yet covered by a confirmed fresh CI/Package run.
+- Latest SHA `0e56927` is NOT VERIFIED by CI/Package/Android. Earlier package success for `4e756f4` does not apply to this newer source.
+- PR #64 remains OPEN / DRAFT / NOT MERGED; base `delivery/android-installable`; canonical branch unchanged; version 0.1.3 unchanged. No release/tag/merge. Stage 1–7 NOT CERTIFIED.
+- Next: fresh exact-head CI/Package; validate cross-section pagination/search; complete real-note Preview Apply/Unapply and native Obsidian Desktop/Android evidence.
