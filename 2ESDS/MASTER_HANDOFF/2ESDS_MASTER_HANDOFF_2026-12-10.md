@@ -2093,3 +2093,22 @@ Next: finish exact-head CI/Package; let the Android emulator run finish and then
 - Canonical `delivery/android-installable` untouched; version 0.1.3 unchanged; no merge/release/tag/force-push; Stage 1–7 NOT CERTIFIED.
 
 Next: finish Android preflight [49832382497], inspect its uploaded evidence, then continue disposable Obsidian Desktop/Android host journeys and remaining category/Preview acceptance.
+
+
+
+
+### Block 57 — Exact-head CI, Package and Android Appium preflight all PASS (2026-12-16)
+
+- Product PR [#64](https://github.com/MyFajr/2esds/pull/64) remains OPEN / DRAFT / NOT MERGED. Exact current HEAD: `f90c059ccf5057277ce46b5b48178941ac52bcad`; branch `work/gallery-ux-remediation-2026-12-16`; canonical base `delivery/android-installable` unchanged.
+- Exact-head CI [49833015794](https://github.com/MyFajr/2esds/actions/runs/49833015794) **PASS**: TypeScript, ESLint, Prettier, unit tests, build, package validation and Chromium Browser UI E2E.
+- Exact-head Package [49833015925](https://github.com/MyFajr/2esds/actions/runs/49833015925) **PASS**: fresh source rebuild, workspace-only generated output assembly for `work/**`, manifest/version, exact dist inventory, reproducibility, SHA-256, ZIP integrity and artifact upload. No bot-generated commit pushed.
+- Exact-head installable ZIP artifact [17016972070](https://github.com/MyFajr/2esds/actions/runs/49833015925/artifacts/17016972070): 474,494 bytes; SHA-256 `96bec1e22fe14a02368f2aca1fbed2783b3eb0b6471bda5d4c5062f996051948`; expires 2026-12-23.
+- Exact-head Android preflight [49833015764](https://github.com/MyFajr/2esds/actions/runs/49833015764) **PASS**: Appium 2.19.0 and UiAutomator2 4.2.9 installed; emulator booted; real UiAutomator2 session created and closed; evidence upload and cleanup passed.
+- Android evidence artifact [17016646612](https://github.com/MyFajr/2esds/actions/runs/49833015764/artifacts/17016646612), SHA-256 `2876ff73b7872eeddccbd0cb4afed74cf49e0ddb722c5292d2e640734f9f7e14`. Extracted result confirms `ANDROID_EMULATOR_READY=1`, `APPIUM_SERVER_READY=1`, `UIAUTOMATOR2_SESSION_CREATED_AND_CLOSED=1`; capabilities show Android 15/API 35 on `sdk_gphone64_x86_64`.
+- Android workflow fixes: KVM permission setup and TCG fallback; standalone Bash preflight script; explicit repository checkout before invoking the script. Earlier attempts exposed emulator acceleration, multiline shell splitting and missing checkout; all are corrected in the passing run.
+- PR comparison: 127 commits ahead, 0 behind; base SHA `12120e727fcab1af2d1f35048552eb8e05a7dab5`. Canonical `delivery/android-installable` untouched; version 0.1.3 unchanged.
+- The Appium PASS is emulator/session readiness, not actual Obsidian Android plugin E2E. Native Obsidian Desktop/Android journeys, real-note Apply/Unapply, category overflow and full Category Index/Contents acceptance remain NOT VERIFIED.
+- Execution detail: [Block 57 report](https://github.com/MyFajr/TZ/blob/main/2ESDS/EXECUTION_REPORTS/2ESDS_GALLERY_UX_REMEDIATION_CHECKPOINT_2026-12-16.md#57-exact-head-android-emulator--appium-uiautomator2-pass--2026-12-16).
+- Stage 1–7 NOT CERTIFIED. No merge, release, tag, force-push or Stage 8 work.
+
+Next: install the verified ZIP in a disposable Obsidian Android test profile, run actual Gallery/Preview/Apply flows, then repeat host journeys on Desktop and finish category/navigation acceptance.
