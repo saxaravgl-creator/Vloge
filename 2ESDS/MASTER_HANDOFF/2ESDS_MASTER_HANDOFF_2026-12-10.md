@@ -2008,3 +2008,16 @@ This remediation is explicitly separate from the QA-only assignment in Block 47:
 - Callout Preview sample uses production Callout v1.2 scoped style generation and matching DOM hooks. Full native host Modal/90%-viewport behavior and real-note Apply/Unapply, Obsidian Desktop/Android plugin journeys remain NOT VERIFIED; browser tests do not substitute for host testing.
 - Canonical delivery branch untouched; version 0.1.3 unchanged; no merge/release/tag/force-push/device/vault access. Stage 1–7 remains NOT CERTIFIED.
 - Next: clear authorized workflow action-required gate on the generated package commit, finish emulator preflight where possible, then continue native viewport and real-note Apply/Unapply coverage. PR #64 stays Draft.
+
+
+## 53. Saved Preview Apply isolation and CI hardening — 2026-12-16
+
+- Detailed evidence: [Execution checkpoint Block 53](https://github.com/MyFajr/TZ/blob/main/2ESDS/EXECUTION_REPORTS/2ESDS_GALLERY_UX_REMEDIATION_CHECKPOINT_2026-12-16.md#block-53--saved-preview-apply-isolation-chromium-startup-hardening-and-ci-workflow-guard-2026-12-16).
+- Fixed a real action-target bug: Details Preview now always applies its focused saved Palette/Background record, never a stale dirty same-kind editor draft. Commit [b3bfa6c](https://github.com/MyFajr/2esds/commit/b3bfa6c2ab75fbe76b724b0850e39d76e76a388d); regression [f06c36e](https://github.com/MyFajr/2esds/commit/f06c36ecbfa7dabfd2f78243568b4043286496ad).
+- Hardened Chromium E2E startup: 30-second DevTools endpoint wait, early-exit detection and bounded stdout/stderr diagnostics. Commit [f04721f](https://github.com/MyFajr/2esds/commit/f04721fc312d5d0e7ce3a8d001e32340cbbc6770). A later Browser E2E run passed.
+- Prevented generated-output bot commits on work branches; package workflow still rebuilds/verifies artifacts but only refreshes/commits outputs on `delivery/**` and `mistral/**`. Commit [2fd3858](https://github.com/MyFajr/2esds/commit/2fd3858578e3e3e3abeb5843237def32797b9679). This prevents the PR from self-triggering approval-gated bot workflows and avoids cancelling Android runs due to generated commits.
+- CI [49821904551](https://github.com/MyFajr/2esds/actions/runs/49821904551) PASS: TypeScript, ESLint, Prettier, unit tests, build, package validation and Chromium Browser UI E2E. Exact run checked the source revision immediately before workflow-only commit `2fd3858`.
+- Package [49821904572](https://github.com/MyFajr/2esds/actions/runs/49821904572): exact-source gate and ZIP integrity completed; artifact upload was in progress at checkpoint. Generated output refresh was skipped as intended on work branch.
+- Android [49821905382](https://github.com/MyFajr/2esds/actions/runs/49821905382): Appium/UiAutomator2 installation PASS; emulator boot/session still running at checkpoint, no Android PASS claimed.
+- PR #64 OPEN / DRAFT / NOT MERGED; current HEAD `2fd3858578e3e3e3abeb5843237def32797b9679`, base `delivery/android-installable` `12120e727fcab1af2d1f35048552eb8e05a7dab5`; 78 ahead, 0 behind. Canonical branch untouched; version 0.1.3 unchanged; no merge/release/tag/force-push.
+- Native Obsidian Desktop/Android and real-note Apply/Unapply remain NOT VERIFIED. Stage 1–7 NOT CERTIFIED.
