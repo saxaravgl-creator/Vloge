@@ -2029,3 +2029,19 @@ This remediation is explicitly separate from the QA-only assignment in Block 47:
 - Installable artifact: [2ESDS-Android-install-2fd3858578e3e3e3abeb5843237def32797b9679](https://github.com/MyFajr/2esds/actions/runs/49821904572/artifacts/17012815031), size 474,310 bytes, SHA-256 digest `af48a0d909466e8613f7ef8fd45df787384468619a569b838caa5224edda1690`, expires 2026-12-23. This is the verified installable ZIP artifact for PR head `2fd3858`; the workflow deliberately did not commit generated outputs onto the work branch.
 - CI [49821904551](https://github.com/MyFajr/2esds/actions/runs/49821904551) completed **SUCCESS** (all quality checks and Chromium Browser UI E2E).
 - Android preflight [49821905382](https://github.com/MyFajr/2esds/actions/runs/49821905382) remained **IN_PROGRESS** in the emulator boot/Appium-session step at last check. Appium/UiAutomator2 installation is successful; emulator/session result is not yet known and is not claimed as PASS.
+
+
+
+
+### Block 54 — Preview query fidelity and Android preflight concurrency (2026-12-16)
+
+- Product PR [#64](https://github.com/MyFajr/2esds/pull/64), branch `work/gallery-ux-remediation-2026-12-16`, remains OPEN / DRAFT / NOT MERGED. Canonical base `delivery/android-installable` unchanged; version 0.1.3 unchanged.
+- Fixed Preview Previous/Next query reconstruction: library-wide search from a category now escapes the category exactly as the catalog does; active Favorites-only and Recents-only filters remain in force when traversing Preview. Commit [6aee367](https://github.com/MyFajr/2esds/commit/6aee36744cbf1acc6e0415de207ec001a7a53686).
+- Added regression tests for filtered Preview boundary isolation and library-wide category-crossing search. Commit [ecd19c7](https://github.com/MyFajr/2esds/commit/ecd19c70baa1626643c6aa881d79c1e1128f6ce4).
+- Changed Android preflight concurrency to queue newer runs rather than cancel an active emulator boot. Commit [8613539](https://github.com/MyFajr/2esds/commit/86135392a5d651fde0afc56813b9d11987e1a28b).
+- Exact HEAD `8613539`: CI [49823678072](https://github.com/MyFajr/2esds/actions/runs/49823678072), Package [49823677886](https://github.com/MyFajr/2esds/actions/runs/49823677886), Android [49823678104](https://github.com/MyFajr/2esds/actions/runs/49823678104) pending/queued at checkpoint. Superseded CI/Package on `6aee367` were cancelled by head advance. Android [49823626039](https://github.com/MyFajr/2esds/actions/runs/49823626039) remained in emulator boot; the older [49821905382](https://github.com/MyFajr/2esds/actions/runs/49821905382) was cancelled by PR update. No Android PASS claimed.
+- Previous CI/Package PASS and ZIP artifact for `2fd3858` do not cover the new Preview code.
+- Execution detail: [Block 54 report](https://github.com/MyFajr/TZ/blob/main/2ESDS/EXECUTION_REPORTS/2ESDS_GALLERY_UX_REMEDIATION_CHECKPOINT_2026-12-16.md#54-preview-neighbor-query-fidelity-and-android-preflight-concurrency--2026-12-16).
+- Native Obsidian Desktop/Android journeys and real-note Apply/Unapply remain NOT VERIFIED. Stage 1–7 NOT CERTIFIED.
+
+Next: validate exact-head CI/Package, finish Android preflight without cancelling it, then continue Category Index/Contents, Preview host integration and disposable Desktop/Android E2E.
