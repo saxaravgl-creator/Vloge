@@ -1878,3 +1878,25 @@ Execution checkpoint: [2ESDS_EXEC_BLOCK_14_MODAL_RESILIENCE_2026-12-15.md](../EX
 - QA-only: the external executor must not change or merge production code, use personal vault data, create releases or tags, or claim untested surfaces as PASS.
 - Required output: complete control matrix, reproducible defects with evidence, desktop/emulator/physical-device status separated, and execution report under `2ESDS/EXECUTION_REPORTS/`.
 - This is a task handoff only; external execution has not yet started. Stage 1–7 remains NOT CERTIFIED until real-host/device evidence is reviewed.
+
+
+---
+
+# Block 48 — Owner-requested Gallery UX and Functional Remediation — 2026-12-16
+
+**Status:** READY FOR IMPLEMENTATION  
+**Task type:** separate implementation/remediation task; not the independent QA-only audit.  
+**Canonical task:** https://github.com/MyFajr/TZ/blob/main/2ESDS/EXECUTION_TASKS/2ESDS_GALLERY_UX_AND_FUNCTIONAL_REMEDIATION_2026-12-16.md  
+**Product baseline checked:** `MyFajr/2esds`, branch `delivery/android-installable`, HEAD `12120e727fcab1af2d1f35048552eb8e05a7dab5`.
+
+The owner supplied Android screenshots and requested a comprehensive fix specification for the Palette/Background library UX and broken workflows. The task covers: separate typed Palette and Background catalogs; All/Categories/Recently Added routes; real Category Index and Category Contents; persistent per-card and per-category checkboxes across catalogs/Favorites/Recents; typed selection and bulk actions; per-item/category overflow menus; object and category sorting; Favorites/Recents type filters; large responsive Preview with Previous/Next, top-right X and sticky bottom actions; distinct semantic Palette preview roles and Callout treatments within accepted contracts; real Background composition; working independent Apply/Unapply; persistent Back and internal route history; main-workspace Command Palette entry; accessibility, lifecycle, Desktop/Android testing and evidence.
+
+**Baseline evidence on SHA `12120e7`:**
+- CI run #1344 (`49625730744`) failed at Prettier on `.github/workflows/android-emulator-appium-preflight.yml`; TypeScript, ESLint and Chromium Browser UI E2E passed, while later unit/build/package steps were skipped.
+- Package run #622 (`49625730716`) failed at the same exact-source quality gate; later manifest/ZIP/hash checks were skipped.
+- Android/Appium preflight (`49625730999`) failed because Appium 2.19.0 was incompatible with the selected UiAutomator2 driver requirement `^4.0.0-beta.8`; emulator startup was not reached.
+- These results are not a product-runtime certification. The task requires restoring the exact-SHA gates and separately proving Obsidian Desktop and Android behavior.
+
+This remediation is explicitly separate from the QA-only assignment in Block 47: the independent audit must remain QA-only and must not be retroactively turned into an implementation task. The new implementation work uses a separate feature branch and focused PR; no direct push to the canonical product branch, no release/tag, no Stage 8, no personal vault access and no rewrite of historical reports. The task requires block-by-block progress and a dated execution report/evidence update.
+
+**Next step:** execute Block A in the linked task: verify the current HEAD, fix the CI/Appium preflight baseline, inspect live implementation and reproduce each reported defect in a disposable profile/vault. Do not mark the task complete from source inspection or browser E2E alone.
