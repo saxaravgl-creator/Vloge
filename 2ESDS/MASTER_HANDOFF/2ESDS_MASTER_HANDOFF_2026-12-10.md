@@ -2112,3 +2112,17 @@ Next: finish Android preflight [49832382497], inspect its uploaded evidence, the
 - Stage 1–7 NOT CERTIFIED. No merge, release, tag, force-push or Stage 8 work.
 
 Next: install the verified ZIP in a disposable Obsidian Android test profile, run actual Gallery/Preview/Apply flows, then repeat host journeys on Desktop and finish category/navigation acceptance.
+
+
+### Block 58 — Render pipeline and host-application source audit (2026-12-16)
+
+- Product PR [#64](https://github.com/MyFajr/2esds/pull/64) remains OPEN / DRAFT / NOT MERGED at exact HEAD `f90c059ccf5057277ce46b5b48178941ac52bcad`; canonical base remains unchanged.
+- Exact-head CI [49833015794], Package [49833015925] and Android Emulator/Appium preflight [49833015764] are SUCCESS. Verified ZIP [17016972070], 474,494 bytes, SHA-256 `96bec1e22fe14a02368f2aca1fbed2783b3eb0b6471bda5d4c5062f996051948`.
+- Source-confirmed P0 candidate: session-change callback clears all ESDS-owned roots, then refreshes only active Live Preview; existing Reading View roots are not synchronously re-applied, and other open roots can be cleared.
+- Source-confirmed Palette contract gap: no global body/heading foreground token is mapped; semantic colours target only `.st-xx` inline spans. Ordinary text may continue inheriting Obsidian theme colours.
+- Callout path is wired through RenderPlan and stylesheet generation; payload fidelity and real host rendering remain unverified. Background engine supports radial/linear/conic effects, opacity/blend/order/budget/fallback; host viewport behavior remains unverified.
+- Android preflight starts UiAutomator2 against Android Settings, not Obsidian. It proves emulator/session readiness only.
+- Detailed report: [Render Pipeline Audit](https://github.com/MyFajr/TZ/blob/main/2ESDS/EXECUTION_REPORTS/2ESDS_RENDER_PIPELINE_AUDIT_2026-12-16.md); execution checkpoint Block 58: [report](https://github.com/MyFajr/TZ/blob/main/2ESDS/EXECUTION_REPORTS/2ESDS_GALLERY_UX_REMEDIATION_CHECKPOINT_2026-12-16.md#58-render-pipeline-and-host-application-source-audit--2026-12-16).
+- No product code changes, merge, release, tag, force-push or canonical branch update. Stage 1–7 NOT CERTIFIED.
+
+Next READY: Block 59 — fix host-surface refresh lifecycle with regression tests, then define an additive validated Palette foreground token. Run real Obsidian Desktop/Android host journeys separately.
