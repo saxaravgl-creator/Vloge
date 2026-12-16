@@ -2074,3 +2074,22 @@ Next: validate exact-head CI/Package, finish Android preflight without cancellin
 - Canonical branch untouched; version 0.1.3 unchanged; no merge/release/tag/force-push; Stage 1–7 NOT CERTIFIED.
 
 Next: finish exact-head CI/Package; let the Android emulator run finish and then inspect the queued current-head preflight; continue category overflow, Category Index/Contents and disposable Obsidian Desktop/Android journeys.
+
+
+
+
+### Block 56 — Exact-head CI/Package PASS, fresh workspace ZIP, Android Appium script repair (2026-12-16)
+
+- Product PR [#64](https://github.com/MyFajr/2esds/pull/64) remains OPEN / DRAFT / NOT MERGED. Latest product head: `5bf0c170b0ead8aadeec240949c1e4b5c3c0b887`; branch `work/gallery-ux-remediation-2026-12-16`; canonical base `delivery/android-installable` unchanged.
+- Exact-head CI [49832382169](https://github.com/MyFajr/2esds/actions/runs/49832382169) **SUCCESS**: TypeScript, ESLint, Prettier, unit tests, build, package validation and Chromium Browser UI E2E all PASS.
+- Exact-head Package [49832382476](https://github.com/MyFajr/2esds/actions/runs/49832382476) **SUCCESS**: source rebuild; fresh package outputs assembled in CI workspace for `work/**` without bot commit; version/manifest consistency; exactly four installable dist files; reproducibility; SHA-256; ZIP structure and entry integrity; artifact upload all PASS.
+- Verified installable artifact: [2ESDS-Android-install-5bf0c170b0ead8aadeec240949c1e4b5c3c0b887](https://github.com/MyFajr/2esds/actions/runs/49832382476/artifacts/17016286691), 474,494 bytes, SHA-256 `83b40eb8cd8f50dbfa602cd9bec86cf52f905cbfaeb8d98518083375786949a3`, expires 2026-12-23. This is the first verified ZIP for the current PR head.
+- Package pipeline now assembles generated package files in the CI workspace on remediation branches, then runs the full reproducibility and integrity gates. It does not push generated bot commits into the work branch; canonical generated files are not changed.
+- Android workflow root cause found and corrected: emulator needed KVM permissions and explicit permission for TCG fallback; the emulator then booted Android 15/API 35 successfully. A second issue was that the emulator action split a multiline Appium script into individual shell commands, breaking the `for` loop. The script now lives in `scripts/android-appium-preflight.sh` and is invoked as one Bash file. The workflow now uses a 35-minute job timeout, 1200-second emulator boot timeout, KVM permissions where available and `ANDROID_I_WANT_MY_TCG=yes`.
+- Exact-head Android preflight [49832382497](https://github.com/MyFajr/2esds/actions/runs/49832382497) is IN PROGRESS at checkpoint: Appium 2.19.0 and UiAutomator2 4.2.9 installation PASS; KVM permission step PASS; emulator boot/Appium session script still running. No Android preflight PASS claimed until the session is created and closed and evidence uploaded.
+- Earlier Android run [49832027394](https://github.com/MyFajr/2esds/actions/runs/49832027394) failed only at the old multiline script after the emulator had booted; it is not the latest workflow implementation. The new exact-head run contains the standalone Bash script.
+- Native Obsidian Desktop/Android plugin journeys, real-note Apply/Unapply, category overflow menu and full Category Index/Contents acceptance remain NOT VERIFIED. Appium preflight is only emulator/session readiness, not 2ESDS host E2E.
+- Preview neighbor query fidelity and category UI action tests remain included: library-wide search clears category constraint; Favorites/Recents filters are preserved; category pin action is read back from persistence; delete choices and cancel behavior are exercised from a real seeded category.
+- Canonical `delivery/android-installable` untouched; version 0.1.3 unchanged; no merge/release/tag/force-push; Stage 1–7 NOT CERTIFIED.
+
+Next: finish Android preflight [49832382497], inspect its uploaded evidence, then continue disposable Obsidian Desktop/Android host journeys and remaining category/Preview acceptance.
