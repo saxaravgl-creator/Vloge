@@ -2056,3 +2056,21 @@ Next: validate exact-head CI/Package, finish Android preflight without cancellin
 - Fixed both fixture values to `"uncategorized"` in [71856ee](https://github.com/MyFajr/2esds/commit/71856ee5a09035928dc0dd5e903e5486d4f9ae2f). Latest PR HEAD is `71856ee5a09035928dc0dd5e903e5486d4f9ae2f`; fresh CI/Package results not yet visible at checkpoint.
 - Android [49823626039](https://github.com/MyFajr/2esds/actions/runs/49823626039) remained active in emulator boot on superseded source `6aee367`; queued preflight on `8613539` was cancelled while pending after PR advanced. No Android PASS.
 - Updated execution report: [Block 54 validation correction](https://github.com/MyFajr/TZ/blob/main/2ESDS/EXECUTION_REPORTS/2ESDS_GALLERY_UX_REMEDIATION_CHECKPOINT_2026-12-16.md).
+
+
+
+
+### Block 55 — Category UI action coverage and exact-head formatting repair (2026-12-16)
+
+- Product PR [#64](https://github.com/MyFajr/2esds/pull/64) remains OPEN / DRAFT / NOT MERGED. Current product branch head at checkpoint: `7bf8fa508981306df4f175c77fd3db15591bdfcb`; base `delivery/android-installable` remains `12120e727fcab1af2d1f35048552eb8e05a7dab5`.
+- Preview Previous/Next now reconstructs the same effective catalog query: library-wide search clears the category constraint; Favorites-only and Recents-only remain enforced. The two test fixtures now use valid `uncategorized` category IDs.
+- The `a3ccb5b` CI/Package attempt confirmed TypeScript PASS, ESLint PASS and Chromium Browser UI E2E PASS, but Prettier failed only on `main-view-renderer.ts`. Package rebuilt production output but stopped at exact-source quality gate; no manifest/inventory/reproducibility/checksum/ZIP integrity PASS and no verified artifact. Diagnostic artifact [17013856086](https://github.com/MyFajr/2esds/actions/runs/49826559249/artifacts/17013856086) is not installable evidence.
+- Fixed Preview ternary formatting in [73a082c](https://github.com/MyFajr/2esds/commit/73a082c9555f90901bfd04f6b1ea77eeb6a60437), clarified scope comments in [7bf8fa5](https://github.com/MyFajr/2esds/commit/7bf8fa508981306df4f175c77fd3db15591bdfcb).
+- Improved category UI tests: pin control is exercised through the card and checked by durable readback; delete disposition panel is opened from a real seeded category, its choices are asserted, and cancellation is verified not to trash the category. Commits [a3ccb5b](https://github.com/MyFajr/2esds/commit/a3ccb5b8355d3d154e0e36d187f0fe8f4ab8304) and [3e3d85e](https://github.com/MyFajr/2esds/commit/3e3d85e0b2f9ab013431ee7ef89fa238372d3c61).
+- Exact current-head checks on `7bf8fa5`: CI [49826997611](https://github.com/MyFajr/2esds/actions/runs/49826997611) and Package [49826997946](https://github.com/MyFajr/2esds/actions/runs/49826997946) are IN PROGRESS at checkpoint. Chromium E2E is running; Package rebuild passed and exact-source quality gate is running.
+- Android run [49823965001](https://github.com/MyFajr/2esds/actions/runs/49823965001) continues emulator boot on superseded `71856ee`; exact-current-head Android run [49826997637](https://github.com/MyFajr/2esds/actions/runs/49826997637) is queued. Appium/UiAutomator2 installation passed on the older run; emulator session readiness is not yet established. No Android PASS claimed.
+- No verified ZIP exists for current head `7bf8fa5`. Do not reuse the previous `2fd3858` artifact or diagnostic artifact `17013856086`.
+- Remaining NOT VERIFIED: category overflow menu, complete Category Index/Contents acceptance, real-note Apply/Unapply, native Obsidian Desktop/Android user journeys. Appium preflight and Chromium Browser E2E are not host E2E.
+- Canonical branch untouched; version 0.1.3 unchanged; no merge/release/tag/force-push; Stage 1–7 NOT CERTIFIED.
+
+Next: finish exact-head CI/Package; let the Android emulator run finish and then inspect the queued current-head preflight; continue category overflow, Category Index/Contents and disposable Obsidian Desktop/Android journeys.
