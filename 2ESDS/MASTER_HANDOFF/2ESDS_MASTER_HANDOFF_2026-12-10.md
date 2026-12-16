@@ -1976,3 +1976,12 @@ This remediation is explicitly separate from the QA-only assignment in Block 47:
 - Latest SHA `0e56927` is NOT VERIFIED by CI/Package/Android. Earlier package success for `4e756f4` does not apply to this newer source.
 - PR #64 remains OPEN / DRAFT / NOT MERGED; base `delivery/android-installable`; canonical branch unchanged; version 0.1.3 unchanged. No release/tag/merge. Stage 1–7 NOT CERTIFIED.
 - Next: fresh exact-head CI/Package; validate cross-section pagination/search; complete real-note Preview Apply/Unapply and native Obsidian Desktop/Android evidence.
+
+
+### Block 50 — stable filter-ID regression correction — 2026-12-16
+
+- Latest source checkpoint: `9c3bd41e9b3d549fed11564e6ffd32e9e2ae4103`.
+- CI on preceding `0e56927`: TypeScript, ESLint, Prettier and Chromium Browser UI E2E PASS; unit tests FAILED (4/1202) because per-kind suffixes changed stable filter/date input DOM IDs in ordinary single-library views.
+- Corrected: normal single-kind screens retain legacy IDs; only combined Favorites/Recents type sections use kind-suffixed IDs. New Favorites/Recents test cases passed in that run.
+- Exact-head CI/Package/Android workflows restarted for `9c3bd41`; status was queued/in progress at the time of this note. Do not mark the latest source verified until all relevant jobs complete.
+- PR #64 remains OPEN / DRAFT / NOT MERGED; canonical branch untouched; version 0.1.3 unchanged; no release/tag/merge. Stage 1–7 NOT CERTIFIED.
