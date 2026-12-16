@@ -1953,3 +1953,14 @@ This remediation is explicitly separate from the QA-only assignment in Block 47:
 - Category selection is currently selection/clear only. Category CRUD/bulk transactions, Favorites/Recents cross-kind filters, complete Preview Previous/Next and real-note Apply/Unapply remain incomplete. Native Obsidian Desktop and Android E2E remain NOT VERIFIED.
 - No merge, release/tag, version bump, Stage 8 or personal vault/device access. Stage 1–7 remains NOT CERTIFIED.
 - **Block 48 remains OPEN.** Next: exact-head CI/Package on `4e756f4`, then continue category contents/actions and Favorites/Recents/Preview, followed by independent Desktop and Android validation. Do not merge PR #64.
+
+
+### Exact-head CI + Package verification update — 2026-12-16
+
+- Exact PR #64 source SHA `4e756f488b61e21398e987db34f9578ceafe3e81`.
+- CI [49812981850](https://github.com/MyFajr/2esds/actions/runs/49812981850) PASS on exact SHA: TypeScript, ESLint, Prettier, full unit test command, production build and package validation; Chromium Browser UI E2E PASS.
+- Package [49812981795](https://github.com/MyFajr/2esds/actions/runs/49812981795) PASS on the same exact SHA: exact-source quality gate, manifest/version, exactly four dist files, reproducibility, SHA-256, ZIP structure/entry integrity and artifact upload.
+- Installable ZIP is VERIFIED for `4e756f4`; do not infer native Obsidian host/device acceptance from this package result.
+- Android/Appium [49812981776](https://github.com/MyFajr/2esds/actions/runs/49812981776): pinned Appium/UiAutomator2 installation PASS; emulator boot/session step still IN PROGRESS at last observation. Android session evidence NOT YET VERIFIED.
+- PR #64 remains OPEN / DRAFT / NOT MERGED; canonical `delivery/android-installable` unchanged; version 0.1.3 unchanged. Stage 1–7 remains NOT CERTIFIED.
+- Next: finish Android preflight; perform native Obsidian Desktop and Android E2E, real-note Preview Apply/Unapply, Favorites/Recents completeness. Category selection remains selection/clear only; category bulk actions must wait for canonical typed action/transaction semantics.
